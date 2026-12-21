@@ -1,0 +1,282 @@
+/* Toolbox retro skin for the Convert Anything engine (p2r3/convert).
+   Loaded after the converter's own CSS; selectors start with `html` so they
+   win over the originals. Matches assets/retro.css exactly. */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: light;
+  --tb-sys: "ChicagoFLF", "Chicago", "Charcoal", "Geneva", "Segoe UI", Tahoma, sans-serif;
+  --tb-mono: "Monaco", "Cascadia Mono", Consolas, "Courier New", monospace;
+  --tb-g0: #f5f5f5; --tb-g1: #e4e4e4; --tb-g2: #c9c9c9; --tb-g3: #6e6e6e;
+  --tb-dither: radial-gradient(#9d9d9d 1px, transparent 1.2px) 0 0 / 5px 5px;
+  --tb-stripes: repeating-linear-gradient(#000 0 1px, transparent 1px 3px);
+  /* striped title bar with a close box, drawn as background layers */
+  --tb-titlebar:
+    linear-gradient(#fff, #fff) 16px 8px / 11px 11px no-repeat,
+    linear-gradient(#000, #000) 14px 6px / 15px 15px no-repeat,
+    linear-gradient(#fff, #fff) 11px 3px / 21px 21px no-repeat,
+    var(--tb-stripes) 6px 8px / calc(100% - 12px) 13px no-repeat,
+    #fff;
+
+  /* the converter's own colour variables, remapped */
+  --primary: #000;
+  --primary-transparent: rgba(0, 0, 0, 0.22);
+  --selection-color: #000;
+  --danger: #000;
+  --danger-transparent: #e4e4e4;
+  --success: #000;
+  --success-transparent: rgba(0, 0, 0, 0.22);
+  --warning: #000;
+  --log-plugin: #000;
+  --bg-page: #fff;
+  --bg-card: #fff;
+  --bg-card-alt: #fff;
+  --bg-card-alt-hover: #e4e4e4;
+  --bg-section: #e4e4e4;
+  --bg-input: #fff;
+  --bg-light: #c9c9c9;
+  --bg-overlay: rgba(255, 255, 255, 0.6);
+  --text-on-primary: #fff;
+  --text-primary: #000;
+  --text-secondary: #000;
+  --text-tertiary: #6e6e6e;
+  --text-muted: #6e6e6e;
+  --border-primary: #000;
+  --border-secondary: #000;
+  --btn-border: #000;
+}
+
+/* ---------- page ---------- */
+html, html body { font-family: "Geneva", "Verdana", "Segoe UI", sans-serif !important; }
+html { background: #fff; }
+html body { background: #fff var(--tb-dither) !important; color: #000; padding-top: 46px !important; }
+html ::selection { background: #000; color: #fff; }
+html button, html input, html select { font-family: inherit; }
+html button:focus-visible, html [role="button"]:focus-visible,
+html input:focus-visible, html select:focus-visible { outline: 2px dotted #000 !important; outline-offset: 2px; box-shadow: none !important; }
+html h1, html h2, html h3,
+html .upload-cta, html .format-card-ext, html .fromto-ext, html .loading-format-ext,
+html .settings-panel-heading, html .loading-title, html .full-page-drop-overlay-title { font-family: var(--tb-sys); }
+
+/* ---------- menu bar (shared with the rest of Toolbox) ---------- */
+#toolbox-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+  display: flex; align-items: center; gap: 18px; height: 46px; padding: 0 20px;
+  background: #e4e4e4; border-bottom: 2px solid #000; font-family: var(--tb-sys);
+}
+#toolbox-bar a { color: #000; text-decoration: none; font-weight: 700; font-size: 14px; }
+#toolbox-bar .tb-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+#toolbox-bar .tb-logo svg { width: 30px; height: 30px; display: block; }
+#toolbox-bar nav { margin-left: auto; display: flex; gap: 2px; flex-wrap: wrap; }
+#toolbox-bar nav a { padding: 5px 11px; }
+#toolbox-bar nav a:hover, #toolbox-bar nav a.on { background: #000; color: #fff; }
+@media (max-width: 640px) { #toolbox-bar nav a:not(.on) { display: none; } }
+
+/* full-height layouts sit below the menu bar */
+html .upload-page { min-height: calc(100dvh - 46px); background: transparent; }
+html .conversion-body { height: calc(100dvh - 46px); background: transparent; color: #000; }
+
+/* ---------- upload page ---------- */
+html .upload-page::before {
+  content: "Any file in.\A Any format out.";
+  white-space: pre; display: block; width: 100%; max-width: 1240px; margin: 0 auto;
+  padding: 30px 24px 0; font-family: var(--tb-sys); font-weight: 800;
+  font-size: clamp(40px, 6vw, 72px); line-height: .95; letter-spacing: -.025em;
+}
+html .upload-card {
+  position: relative; border: 2px solid #000; border-radius: 0; box-shadow: 4px 4px 0 #000;
+  background: #fff; padding-top: 30px; margin: 30px auto auto;
+}
+html .upload-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 30px;
+  background: var(--tb-titlebar); border-bottom: 2px solid #000;
+}
+html .upload-card::after {
+  content: "Convert Anything"; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+  background: #fff; padding: 0 12px; font-family: var(--tb-sys); font-weight: 800; font-size: 13px; line-height: 15px; white-space: nowrap;
+}
+html .upload-card .upload-card-header img, html .upload-card .upload-card-header svg { filter: grayscale(1) contrast(1.4); }
+html .upload-card .upload-dropzone {
+  background: #fff; border: 2px dashed #000; border-radius: 0;
+}
+html .upload-card .upload-dropzone:hover { background: var(--tb-dither), #e4e4e4; border-color: #000; }
+html .upload-card .upload-dropzone:active:not(.upload-dropzone--pending) { transform: none; }
+html .upload-card .upload-dropzone .upload-icon-wrap {
+  color: #000; background: #fff; border: 2px solid #000; border-radius: 0; box-shadow: 2px 2px 0 #000;
+}
+html .upload-card .upload-dropzone:hover .upload-icon-wrap { transform: none; }
+html .upload-card .upload-dropzone .upload-cta { color: #000; font-weight: 800; font-size: 18px; letter-spacing: 0; }
+html .upload-card .upload-dropzone .upload-hint { color: #000; }
+
+/* ---------- buttons ---------- */
+html .styled-button,
+html .loading-screen .loading-action-btn,
+html .explorer-dialog .explorer-dialog-btn,
+html #popup button {
+  background: #e4e4e4; color: #000; border: 2px solid #000; border-radius: 6px;
+  box-shadow: 2px 2px 0 #000; font-family: var(--tb-sys); font-weight: 800; opacity: 1; filter: none;
+  transition: background .1s;
+}
+html .styled-button:enabled:hover, html .styled-button:enabled:focus-visible,
+html .loading-screen .loading-action-btn:not(:disabled):hover,
+html .explorer-dialog .explorer-dialog-btn:hover,
+html #popup button:hover { background: #fff; color: #000; border-color: #000; opacity: 1; filter: none; }
+html .styled-button:enabled:active,
+html .loading-screen .loading-action-btn:not(:disabled):active,
+html #popup button:active { background: #000; color: #fff; box-shadow: none; transform: translate(2px, 2px); }
+html .styled-button.primary,
+html .loading-screen .loading-action-btn.primary,
+html .loading-screen .loading-action-btn.success,
+html #popup button { background: #000; color: #fff; border-color: #000; }
+html .styled-button.primary:enabled:hover,
+html .loading-screen .loading-action-btn.primary:not(:disabled):hover,
+html .loading-screen .loading-action-btn.success:not(:disabled):hover,
+html #popup button:hover { background: #2b2b2b; color: #fff; }
+html .styled-button.compact, html .styled-button.icon { color: #000; border-radius: 4px; }
+html .styled-button.compact:enabled:hover { color: #000; }
+html .styled-button:disabled, html .loading-screen .loading-action-btn:disabled { opacity: .35; box-shadow: none; }
+html .loading-screen .loading-action-btn.danger:hover { background: #000; color: #fff; border-color: #000; }
+
+/* ---------- chips ---------- */
+html .chip {
+  background: #e4e4e4; color: #000; border: 2px solid #000; border-radius: 4px; font-weight: 700;
+}
+html .chip .chip-icon { color: #000; }
+html .chip:hover { background: #000; color: #fff; }
+html .chip:hover .chip-icon { color: #fff; }
+html .chip.chip-active { background: #000; color: #fff; border-color: #000; }
+html .chip.chip-active .chip-icon { color: #fff; }
+html .chip.chip-active:hover { opacity: 1; }
+
+/* ---------- conversion page frame ---------- */
+html .conversion-header {
+  background: #e4e4e4; border-block-end: 2px solid #000; top: 0;
+}
+html .conversion-header .header-left .header-step-label {
+  background: #000; color: #fff; border-radius: 0; font-family: var(--tb-mono); letter-spacing: .04em;
+}
+html .conversion-header .conversion-settings-toggle.active { background: #000; color: #fff; border-color: #000; }
+html .conversion-header .conversion-settings-badge { background: #fff; color: #000; border: 1.5px solid #000; line-height: 13px; }
+html .conversion-action-bar { background: #e4e4e4; border-top: 2px solid #000; }
+html .format-browser { background: transparent; }
+
+/* ---------- search + inputs ---------- */
+html .search-container .search-input-wrapper input,
+html .settings-field-input input,
+html .settings-field-input select {
+  background: #fff; color: #000; border: 2px solid #000; border-radius: 0; box-shadow: 3px 3px 0 #000;
+}
+html .search-container .search-input-wrapper input:focus,
+html .settings-field-input input:focus,
+html .settings-field-input select:focus { background: #fff; border-color: #000; box-shadow: 3px 3px 0 #000; outline: 2px dotted #000; outline-offset: 2px; }
+html .search-container .search-input-wrapper .search-icon { color: #000; }
+html .search-container .search-input-wrapper .search-clear:hover { background: #000; color: #fff; }
+html .category-toggle { background: #e4e4e4; color: #000; border: 2px solid #000; border-radius: 0; }
+html .format-list-container .list-header span { color: #000; font-family: var(--tb-mono); }
+
+/* ---------- format cards (look like the app tiles) ---------- */
+html .format-card {
+  background: #fff; border: 2px solid #000; border-radius: 0; box-shadow: 3px 3px 0 #000;
+  transition: transform .08s;
+}
+html .format-card:hover { border-color: #000; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #000; }
+html .format-card.active { background: #000; border-color: #000; box-shadow: 3px 3px 0 #000; }
+html .format-card.active .format-card-ext,
+html .format-card.active .format-card-name,
+html .format-card.active .format-card-check { color: #fff; }
+html .format-card .format-card-ext { color: #000; font-weight: 800; }
+html .format-card .format-card-name { color: #6e6e6e; }
+html .format-card .format-card-check { color: #000; border-radius: 0; }
+html .format-card .format-card-mime { background: #fff; color: #000; border: 1px solid #000; border-radius: 0; font-family: var(--tb-mono); }
+html .format-card .format-card-plugin { background: #000; color: #fff; border-radius: 0; font-family: var(--tb-mono); }
+html .format-card.active .format-card-mime { background: #000; color: #fff; border-color: #fff; }
+html .format-card.active .format-card-plugin { background: #fff; color: #000; }
+
+/* ---------- from → to pills ---------- */
+html .fromto-pill {
+  background: #fff; color: #000; border: 2px solid #000; border-radius: 0; box-shadow: 3px 3px 0 #000;
+}
+html .fromto-pill:hover { background: #e4e4e4; border-color: #000; }
+html .fromto-pill.active { border-color: #000; box-shadow: 3px 3px 0 #000; background: #000; color: #fff; }
+html .fromto-pill.active .fromto-count { color: #fff; }
+html .fromto-pill.is-placeholder { background: #fff; border-style: dashed; border-color: #000; box-shadow: none; }
+html .fromto-arrow, html .fromto-count { color: #000; }
+
+/* ---------- file badges ---------- */
+html .file-info-badge { background: #fff; border: 2px solid #000; border-radius: 0; box-shadow: 2px 2px 0 #000; }
+html .file-info-badge:hover { border-color: #000; }
+html .file-info-badge.file-info-add { border: 2px dashed #000; box-shadow: none; }
+html .file-info-badge .file-info-size { color: #6e6e6e; font-family: var(--tb-mono); }
+html .file-info-badge .file-info-remove { color: #000; border-radius: 0; }
+html .file-info-badge .file-info-remove:hover { background: #000; color: #fff; }
+
+/* ---------- settings panel ---------- */
+html .settings-panel { background: #fff; border-inline-start: 2px solid #000; }
+html .settings-panel-header {
+  position: relative; padding-top: calc(30px + .75rem);
+}
+html .settings-panel-header::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 30px;
+  background: var(--tb-titlebar); border-bottom: 2px solid #000;
+}
+html .settings-panel-reset { color: #000; text-decoration: underline; border-radius: 0; }
+html .settings-panel-reset:hover { background: #000; color: #fff; text-decoration: none; }
+html .settings-panel-section h3 { color: #000; font-family: var(--tb-sys); font-weight: 800; }
+html .settings-panel-note, html .settings-panel-empty { color: #6e6e6e; }
+html .settings-field-choices { background: #e4e4e4; border: 2px solid #000; border-radius: 0; padding: 0; gap: 0; }
+html .settings-field-choices label { border-radius: 0; color: #000; font-family: var(--tb-sys); font-weight: 800; }
+html .settings-field-choices label + label { border-left: 2px solid #000; }
+html .settings-field-choices label:hover { background: #fff; color: #000; }
+html .settings-field-choices label:has(input:checked),
+:root[data-theme="dark"] .settings-field-choices label:has(input:checked) { background: #000; color: #fff; box-shadow: none; }
+html .settings-panel-footer { border-top: 2px solid #000; }
+
+/* ---------- progress / result screen ---------- */
+html .loading-screen { --bar-color: #000; --bar-color-transparent: rgba(0, 0, 0, .18); }
+html .loading-screen.state-done, html .loading-screen.state-error { --bar-color: #000; --bar-color-transparent: rgba(0, 0, 0, .18); }
+html .loading-screen .loading-title { font-weight: 800; color: #000; }
+html .loading-screen .loading-metrics-card {
+  position: relative; border: 2px solid #000; border-radius: 0; box-shadow: 4px 4px 0 #000; padding-top: calc(30px + 1rem);
+}
+html .loading-screen .loading-metrics-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 30px;
+  background: var(--tb-titlebar); border-bottom: 2px solid #000;
+}
+html .loading-screen:is(.state-done, .state-error) .loading-metrics-card,
+html .loading-screen:is(.state-done, .state-error) .loading-conversion-info { border-color: #000; }
+html .loading-screen .loading-conversion-info { border: 2px solid #000; border-radius: 0; }
+html .loading-screen .loading-format-pill { background: #fff; color: #000; border: 2px solid #000; border-radius: 0; }
+html .loading-screen .loading-arrow { color: #000; }
+html .loading-screen .loading-detail { color: #000; font-family: var(--tb-mono); font-size: 12.5px; }
+html .loading-screen .loading-download-menu { border: 2px solid #000; border-radius: 0; box-shadow: 4px 4px 0 #000; padding: 0; }
+html .loading-screen .loading-download-menu button { border-radius: 0; color: #000; }
+html .loading-screen .loading-download-menu button:hover,
+html .loading-screen .loading-download-menu button:focus-visible { background: #000; color: #fff; }
+html .loading-screen .loading-download-group { gap: 0; }
+
+/* ---------- popup ---------- */
+html #popup {
+  position: relative; border: 2px solid #000; border-radius: 0; box-shadow: 4px 4px 0 #000;
+  background: #fff; color: #000; padding-top: calc(30px + 1.5rem);
+}
+html #popup::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 30px;
+  background: var(--tb-titlebar); border-bottom: 2px solid #000;
+}
+html #popup h1, html #popup h2 { color: #000; }
+html #popup p, html #popup ol, html #popup ul { color: #000; }
+html #popup .help-content .help-subtitle { color: #000; text-decoration: underline; }
+html #popup::backdrop { backdrop-filter: none; background: rgba(255, 255, 255, .55) var(--tb-dither); }
+
+/* ---------- drag-anywhere overlay ---------- */
+html .full-page-drop-overlay { background: rgba(255, 255, 255, .55) var(--tb-dither); backdrop-filter: none; }
+html .full-page-drop-overlay-card { border: 3px dashed #000; border-radius: 0; box-shadow: 6px 6px 0 #000; background: #fff; }
+html .full-page-drop-overlay-icon { color: #000; }
+html .full-page-drop-overlay-title { color: #000; font-weight: 800; }
+html .full-page-drop-overlay-subtitle { color: #000; }
+html .full-page-drop-overlay-chip { background: #e4e4e4; color: #000; border: 2px solid #000; border-radius: 4px; font-family: var(--tb-mono); }
+
+/* ---------- footer (keeps the converter's credits) ---------- */
+html footer { background: #e4e4e4; border-top: 2px solid #000; color: #000; font-family: var(--tb-mono); }
+html footer .footer-item { color: #000; }
+html footer .footer-item:hover { color: #000; text-decoration: underline; }

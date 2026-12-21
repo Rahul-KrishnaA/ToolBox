@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolbox · Every little app in one place</title>
+<link rel="stylesheet" href="assets/retro.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/resize.css">
+<link rel="stylesheet" href="assets/img2pdf.css">
+<link rel="stylesheet" href="assets/pdf2img.css">
+<link rel="stylesheet" href="assets/tool.css">
+<link rel="stylesheet" href="assets/apps.css">
+</head>
+<body>
+<div class="menubar">
+  <button type="button" class="logo" data-open="home" title="All apps" style="background:none;border:0;padding:0">
+    <svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2.4"><rect x="5" y="2" width="22" height="23" rx="3" fill="#fff"/><rect x="9" y="6" width="14" height="11" fill="#fff"/><path d="M10 15l4-4 3 3 2-2 3 3" stroke-width="1.8"/><circle cx="19.5" cy="9" r="1.3" fill="#000" stroke="none"/><path d="M17 21h6"/><rect x="7" y="25" width="18" height="5" fill="#fff"/></svg>
+    Toolbox
+  </button>
+  <button type="button" class="back" id="back" data-open="home" hidden>◂ All apps</button>
+  <span class="crumb" id="crumb" hidden></span>
+  <nav id="topnav">
+    <button type="button" data-jump="all" class="on">All apps</button>
+    <button type="button" data-jump="image">Image</button>
+    <button type="button" data-jump="pdf">PDF</button>
+    <button type="button" data-jump="utility">Utility</button>
+    <button type="button" data-scroll="#about">About</button>
+  </nav>
+</div>
+
+<!-- ===================== HOME ===================== -->
+<main id="view-home">
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Hello.<br>I'm Toolbox.</h1>
+      <p>A drawer of small, honest apps for resizing, converting and fixing files. Everything runs <u>right in your browser</u>, so your files never get uploaded.</p>
+    </div>
+    <svg viewBox="0 0 320 290" fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round" aria-hidden="true">
+      <defs><pattern id="dz" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fff" stroke="none"/><circle cx="2.5" cy="2.5" r="1" fill="#000" stroke="none"/></pattern></defs>
+      <rect x="70" y="14" width="180" height="196" rx="16"/>
+      <rect x="92" y="36" width="136" height="108" rx="10" fill="url(#dz)"/>
+      <rect x="106" y="50" width="108" height="80" fill="#fff" stroke-width="3"/>
+      <path d="M106 62h108" stroke-width="3"/>
+      <rect x="111" y="54" width="5" height="5" stroke-width="2"/>
+      <rect x="118" y="70" width="34" height="26" stroke-width="3"/>
+      <path d="M121 92l9-9 6 6 4-4 9 7" stroke-width="2.5" fill="none"/>
+      <path d="M160 74h42M160 82h30M160 90h38" stroke-width="3"/>
+      <rect x="118" y="104" width="84" height="16" fill="#000" stroke-width="0"/>
+      <rect x="122" y="108" width="40" height="8" fill="#fff" stroke-width="0"/>
+      <rect class="blink" x="196" y="104" width="4" height="16" fill="#fff" stroke-width="0"/>
+      <rect x="160" y="166" width="66" height="8" rx="2" fill="#000"/>
+      <path d="M96 172h30" stroke-width="3"/>
+      <path d="M84 210h152l10 22H74z" fill="url(#dz)"/>
+      <path d="M40 246h240l14 30H26z"/>
+      <path d="M48 256h224M42 266h236" stroke-width="2.5"/>
+      <path d="M80 246v30M120 246v30M160 246v30M200 246v30M240 246v30" stroke-width="2"/>
+      <path d="M294 216c-6-26-20-22-36-14" fill="none" stroke-width="3"/>
+      <rect x="282" y="214" width="26" height="38" rx="12"/>
+      <path d="M282 230h26M295 214v16" stroke-width="3"/>
+    </svg>
+  </section>
+
+  <h2 class="sec">Quick links</h2>
+  <nav class="quick" id="quick"></nav>
+
+  <div id="recentWrap" hidden>
+    <h2 class="sec">Recently used</h2>
+    <div class="recent" id="recent"></div>
+  </div>
+
+  <h2 class="sec" id="apps">All apps <small id="count"></small></h2>
+  <div class="toolbar">
+    <label class="search"><span>⌕</span><input id="q" type="text" placeholder="Search apps… e.g. pdf, compress, crop"><kbd>/</kbd></label>
+    <div class="filters" id="filters">
+      <button type="button" data-cat="all" class="on">All</button>
+      <button type="button" data-cat="image">Image</button>
+      <button type="button" data-cat="pdf">PDF</button>
+      <button type="button" data-cat="utility">Utility</button>
+    </div>
+  </div>
+  <div class="apps" id="appsGrid"></div>
+
+  <footer id="about">
+    <span>Toolbox · private by design · no uploads, no accounts</span>
+    <span>Apps marked SOON are on the roadmap</span>
+  </footer>
+</div>
+</main>
+
+<!-- ===================== PHOTO RESIZER ===================== -->
+<section id="view-resize" hidden>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Hello.<br>Let's resize.</h1>
+      <p>Shrink any photo to an exact file size, exact pixels, or both at once. Built for form uploads, sharing, and the web.</p>
+    </div>
+    <div class="badge"><b>PRIVATE</b>Your photos never leave this computer. Nothing is uploaded.</div>
+  </section>
+
+  <div class="layout">
+    <aside class="win ticket">
+      <div class="titlebar"><i></i><span>Settings</span></div>
+      <div class="sec">
+        <div class="lab"><span class="n">01</span> What do you need?</div>
+        <div class="tabs">
+          <button type="button" data-mode="size">File size<small>e.g. 50 KB</small></button>
+          <button type="button" data-mode="dims">Pixels<small>e.g. 500×500</small></button>
+          <button type="button" data-mode="both">Both<small>KB + pixels</small></button>
+        </div>
+        <p class="hint" id="modeHint"></p>
+      </div>
+
+      <div class="sec" id="secSize">
+        <div class="lab"><span class="n">02</span> Max file size</div>
+        <div class="big">
+          <input type="number" min="1" step="any" data-k="kb" aria-label="Target size">
+          <select data-k="unit" aria-label="Unit"><option>KB</option><option>MB</option></select>
+        </div>
+        <div class="chips" id="sizeChips">
+          <button type="button" class="chip" data-kb="20">20 KB</button>
+          <button type="button" class="chip" data-kb="50">50 KB</button>
+          <button type="button" class="chip" data-kb="100">100 KB</button>
+          <button type="button" class="chip" data-kb="200">200 KB</button>
+          <button type="button" class="chip" data-kb="500">500 KB</button>
+          <button type="button" class="chip" data-mb="1">1 MB</button>
+          <button type="button" class="chip" data-mb="2">2 MB</button>
+        </div>
+        <label class="check" id="shrinkWrap"><input type="checkbox" data-k="shrink"><span>Allow fewer pixels if quality alone can't reach the size</span></label>
+        <label class="check" id="bothShrinkWrap"><input type="checkbox" data-k="bothShrink"><span>If the size can't be reached at these pixels, shrink pixels too</span></label>
+        <div class="row" id="preferRow"><span>Prefer</span>
+          <select class="sel" data-k="prefer">
+            <option value="pixels">More pixels, lower quality</option>
+            <option value="balanced">Balanced</option>
+            <option value="quality">Sharper, fewer pixels</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sec" id="secDims">
+        <div class="lab" style="justify-content:space-between"><span style="display:flex;gap:8px;align-items:center"><span class="n">03</span> Dimensions</span>
+          <span class="seg" id="dimUnitSeg"><button type="button" data-du="px">px</button><button type="button" data-du="pct">%</button></span>
+        </div>
+        <div id="pxBox">
+          <div class="dims">
+            <div class="field"><label>Width<input type="number" min="1" data-k="w" placeholder="auto"></label></div>
+            <button type="button" class="swap" id="swap" title="Swap width and height">⇄</button>
+            <div class="field"><label>Height<input type="number" min="1" data-k="h" placeholder="auto"></label></div>
+          </div>
+          <div class="chips" id="dimChips">
+            <button type="button" class="chip" data-w="413" data-h="531">Passport<small>35×45mm</small></button>
+            <button type="button" class="chip" data-w="200" data-h="230">Photo<small>200×230</small></button>
+            <button type="button" class="chip" data-w="140" data-h="60">Signature<small>140×60</small></button>
+            <button type="button" class="chip" data-w="1080" data-h="1080">Square<small>1080</small></button>
+            <button type="button" class="chip" data-w="1080" data-h="1350">Portrait<small>4:5</small></button>
+            <button type="button" class="chip" data-w="1080" data-h="1920">Story<small>9:16</small></button>
+            <button type="button" class="chip" data-w="1920" data-h="1080">Full HD</button>
+            <button type="button" class="chip" data-w="1280" data-h="">Web<small>1280w</small></button>
+          </div>
+          <div class="fits" id="fits">
+            <button type="button" data-fit="crop"><i class="f-crop"></i>Crop to fill</button>
+            <button type="button" data-fit="pad"><i class="f-pad"></i>Fit + pad</button>
+            <button type="button" data-fit="inside"><i class="f-inside"></i>Fit inside</button>
+            <button type="button" data-fit="stretch"><i class="f-stretch"></i>Stretch</button>
+          </div>
+          <p class="hint" id="fitHint"></p>
+        </div>
+        <div id="pctBox">
+          <div class="row" style="margin-top:0"><span>Scale</span><input type="range" min="5" max="200" step="1" data-k="pct"><b class="mono" id="pctOut"></b></div>
+          <div class="chips" id="pctChips">
+            <button type="button" class="chip" data-pct="75">25% smaller</button>
+            <button type="button" class="chip" data-pct="50">50% smaller</button>
+            <button type="button" class="chip" data-pct="25">75% smaller</button>
+            <button type="button" class="chip" data-pct="200">2× bigger</button>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" data-k="noEnlarge"><span>Don't enlarge images that are already smaller</span></label>
+      </div>
+
+      <div class="sec">
+        <div class="lab"><span class="n">04</span> Output</div>
+        <div class="row" style="margin-top:0"><span>Format</span>
+          <select class="sel" data-k="format">
+            <option value="image/jpeg">JPG (smallest for photos)</option>
+            <option value="image/webp">WebP (modern, small)</option>
+            <option value="image/png">PNG (lossless)</option>
+            <option value="keep">Same as original</option>
+          </select>
+        </div>
+        <div class="row" id="qualityRow"><span>Quality</span><input type="range" min="10" max="100" data-k="quality"><b class="mono" id="qOut"></b></div>
+        <div class="row"><span>Rename</span><input class="txt" data-k="suffix" placeholder="_resized"></div>
+      </div>
+
+      <div class="sec">
+        <div class="lab"><span class="n">05</span> Extras</div>
+        <div class="tools">
+          <button type="button" class="tool" id="rotL" title="Rotate left">↺ Left</button>
+          <button type="button" class="tool" id="rotR" title="Rotate right">↻ Right</button>
+          <button type="button" class="tool" data-toggle="flipH">⇋ Flip</button>
+          <button type="button" class="tool" data-toggle="flipV">⇵ Flip</button>
+          <button type="button" class="tool" data-toggle="gray">B&amp;W</button>
+        </div>
+        <div class="row"><span>Rotation</span><b class="mono" id="rotOut">0°</b></div>
+        <div class="row"><span>Background</span><input type="color" data-k="bg">
+          <label class="check" id="transWrap" style="margin:0"><input type="checkbox" data-k="transparent"><span>Transparent</span></label>
+        </div>
+        <div class="row"><button type="button" class="btn ghost" id="reset" style="padding:4px 10px;font-size:12.5px">Reset settings</button></div>
+      </div>
+    </aside>
+
+    <div class="win" style="min-width:0">
+      <div class="titlebar"><i></i><span id="winTitle">Photos</span></div>
+      <div class="workbody">
+        <div class="drop" id="drop" tabindex="0">
+          <svg viewBox="0 0 64 64" fill="#fff" stroke="#000" stroke-width="3"><path d="M8 6h40l8 8v44H8z"/><rect x="18" y="6" width="24" height="16"/><rect x="33" y="9" width="5" height="10" fill="#000" stroke="none"/><rect x="15" y="32" width="34" height="22"/><path d="M20 40h24M20 46h18" stroke-width="2.4"/></svg>
+          <div class="txt-l">
+            <h2>Drop photos here</h2>
+            <p>or click to choose · or paste with <kbd>Ctrl</kbd> <kbd>V</kbd> · as many as you like</p>
+          </div>
+          <input type="file" id="file" accept="image/*" multiple hidden>
+        </div>
+        <div class="empty" id="empty">
+          <div><b>“Under 50 KB”</b><p>Pick File size, type 50. Quality is tuned to land just under it.</p></div>
+          <div><b>“Exactly 500×500”</b><p>Pick Pixels, enter both sides, choose crop, pad, or stretch.</p></div>
+          <div><b>Exam &amp; form uploads</b><p>Use Both: e.g. 200×230 px and under 50 KB in one go.</p></div>
+        </div>
+        <div class="summary" id="summary" hidden>
+          <div class="stat" id="stat"></div>
+          <div style="display:flex;gap:10px">
+            <button type="button" class="btn ghost" id="clear">Clear all</button>
+            <button type="button" class="btn primary" id="dlAll">Download all</button>
+          </div>
+        </div>
+        <div class="list" id="list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="modal" hidden>
+  <div class="win mbox">
+    <div class="titlebar"><i id="mX" style="cursor:pointer" title="Close"></i><span id="mName"></span></div>
+    <div class="mtools"><button type="button" class="tool" id="zoomBtn">1:1 pixels</button><button type="button" class="tool" id="mClose">Close ✕</button></div>
+    <div class="cmp">
+      <img id="cA" alt="Before"><img id="cB" alt="After">
+      <div class="line" id="cLine"></div>
+      <span class="tagL" id="tagL">Before</span><span class="tagR" id="tagR">After</span>
+      <input type="range" min="0" max="100" value="50" id="cR" aria-label="Compare slider">
+    </div>
+    <div class="mbar"><span class="mono" id="mInfo"></span><button type="button" class="btn primary" id="mDl">Download</button></div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== IMAGE TO PDF ===================== -->
+<section id="view-img2pdf" hidden>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Images in.<br>One PDF out.</h1>
+      <p>Drop your photos or scans, drag them into order, and get a clean PDF. Defaults work for most people: A4, small margin, one file.</p>
+    </div>
+    <div class="badge"><b>PRIVATE</b>The PDF is built on this computer. Nothing is uploaded.</div>
+  </section>
+
+  <div class="layout">
+    <aside class="win ticket">
+      <div class="titlebar"><i></i><span>PDF options</span></div>
+      <div class="sec">
+        <div class="lab"><span class="n">01</span> Page size</div>
+        <select class="sel" id="size">
+          <option value="a4">A4 (210 × 297 mm)</option>
+          <option value="letter">US Letter (8.5 × 11 in)</option>
+          <option value="legal">US Legal (8.5 × 14 in)</option>
+          <option value="a3">A3 (297 × 420 mm)</option>
+          <option value="a5">A5 (148 × 210 mm)</option>
+          <option value="fit">Fit: page = image size</option>
+        </select>
+      </div>
+      <div class="sec" id="orientSec">
+        <div class="lab"><span class="n">02</span> Orientation</div>
+        <div class="seg" id="orient">
+          <button type="button" data-v="auto"><i class="o-a"></i>Auto<small>per image</small></button>
+          <button type="button" data-v="portrait"><i class="o-p"></i>Portrait</button>
+          <button type="button" data-v="landscape"><i class="o-l"></i>Landscape</button>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="lab"><span class="n">03</span> Margin</div>
+        <div class="seg" id="margin">
+          <button type="button" data-v="none"><i class="m-0"></i>None</button>
+          <button type="button" data-v="small"><i class="m-1"></i>Small</button>
+          <button type="button" data-v="big"><i class="m-2"></i>Big</button>
+        </div>
+      </div>
+      <div class="sec">
+        <label class="check"><input type="checkbox" id="merge"><span><b>Merge all images into one PDF</b><br><span style="color:var(--g3)">Untick to get one PDF per image (as a .zip)</span></span></label>
+      </div>
+      <details>
+        <summary>More options</summary>
+        <div class="in">
+          <div class="row" style="margin-top:0"><span>Quality</span>
+            <select class="sel" id="quality" style="flex:1">
+              <option value="original">Best (largest file)</option>
+              <option value="balanced">Balanced (print-ready)</option>
+              <option value="small">Small file (email, uploads)</option>
+            </select>
+          </div>
+          <div class="row"><span>Placement</span>
+            <select class="sel" id="place" style="flex:1">
+              <option value="fit">Fit whole image</option>
+              <option value="fill">Fill page (crop edges)</option>
+            </select>
+          </div>
+          <div class="row"><span>File name</span><input class="txt" id="fname" placeholder="images"></div>
+          <p class="hint">Transparent areas become white. HEIC photos from iPhone aren't supported yet; export as JPG first.</p>
+        </div>
+      </details>
+      <div class="go"><button type="button" class="btn primary" id="convert" disabled>Convert to PDF</button></div>
+    </aside>
+
+    <div class="win" style="min-width:0">
+      <div class="titlebar"><i></i><span id="winTitle">Pages</span></div>
+      <div class="workbody">
+        <div class="drop" id="drop" tabindex="0">
+          <svg viewBox="0 0 64 64" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"><rect x="6" y="10" width="28" height="22"/><path d="M9 28l7-7 5 5 4-3 6 5" stroke-width="2.4"/><path d="M28 24h20l10 10v26H28z"/><path d="M48 24v10h10"/><rect x="33" y="40" width="20" height="10" fill="#000" stroke="none"/></svg>
+          <div>
+            <h2>Drop images here</h2>
+            <p>JPG, PNG, WebP, GIF, BMP · click to choose · or paste with <kbd>Ctrl</kbd> <kbd>V</kbd></p>
+          </div>
+          <input type="file" id="file" accept="image/*" multiple hidden>
+        </div>
+        <div id="pagesWrap" hidden>
+          <div class="bar">
+            <div class="stat" id="stat"></div>
+            <div class="tools">
+              <button type="button" class="tool" id="sortAZ" title="Sort by name A to Z">A→Z</button>
+              <button type="button" class="tool" id="sortZA" title="Sort by name Z to A">Z→A</button>
+              <button type="button" class="tool" id="reverse">Reverse</button>
+              <button type="button" class="tool" id="rotAll">↻ Rotate all</button>
+              <button type="button" class="tool" id="clear">Clear</button>
+            </div>
+          </div>
+          <div class="grid" id="grid"></div>
+          <div class="result" id="result" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== PDF TO IMAGE ===================== -->
+<section id="view-pdf2img" hidden>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>PDF in.<br>Pictures out.</h1>
+      <p>Turn every page into an image, or pull out the photos inside a PDF. Defaults work for most people: JPG, normal quality, all pages.</p>
+    </div>
+    <div class="badge"><b>PRIVATE</b>Your PDFs are read on this computer. Nothing is uploaded.</div>
+  </section>
+
+  <div class="layout">
+    <aside class="win ticket">
+      <div class="titlebar"><i></i><span>Image options</span></div>
+      <div class="sec">
+        <div class="lab"><span class="n">01</span> What do you want?</div>
+        <div class="modes">
+          <button type="button" data-v="pages">
+            <svg viewBox="0 0 40 40" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round"><path d="M8 3h16l8 8v26H8z"/><path d="M24 3v8h8"/><path d="M13 19h14M13 25h14M13 31h9"/></svg>
+            <span><b>Page to image</b><small>Every page becomes one image</small></span>
+          </button>
+          <button type="button" data-v="extract">
+            <svg viewBox="0 0 40 40" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round"><rect x="4" y="8" width="24" height="20"/><path d="M7 25l6-6 4 4 3-3 6 5"/><path d="M24 22l12 0M31 17l5 5-5 5"/></svg>
+            <span><b>Extract images</b><small>Save the photos inside the PDF</small></span>
+          </button>
+        </div>
+        <p class="hint" id="modeHint"></p>
+      </div>
+      <div class="sec">
+        <div class="lab"><span class="n">02</span> Format</div>
+        <div class="seg" id="fmtSeg">
+          <button type="button" data-v="image/jpeg">JPG<small>small files</small></button>
+          <button type="button" data-v="image/png">PNG<small>sharpest text</small></button>
+          <button type="button" data-v="image/webp">WebP<small>modern</small></button>
+        </div>
+      </div>
+      <div class="sec" id="qSec">
+        <div class="lab"><span class="n">03</span> Image quality</div>
+        <div class="seg" id="qSeg">
+          <button type="button" data-v="normal">Normal<small>150 DPI</small></button>
+          <button type="button" data-v="high">High<small>300 DPI</small></button>
+          <button type="button" data-v="custom">Custom<small>you pick</small></button>
+        </div>
+        <div class="row" id="dpiRow"><span>DPI</span><input class="num" type="number" id="dpi" min="36" max="600" step="1"></div>
+      </div>
+      <details>
+        <summary>More options</summary>
+        <div class="in">
+          <div class="lab" style="margin-top:2px">Pages</div>
+          <div class="seg" id="pgSeg">
+            <button type="button" data-v="all">All pages</button>
+            <button type="button" data-v="range">Choose pages</button>
+          </div>
+          <div class="row" id="rangeRow"><span>Pages</span><input class="txt" type="text" id="range" placeholder="e.g. 1-3, 5, 8-"></div>
+          <label class="check"><input type="checkbox" id="gray"><span>Black &amp; white</span></label>
+          <p class="hint">Password-protected PDFs ask for the password after you add them.</p>
+        </div>
+      </details>
+      <div class="go"><button type="button" class="btn primary" id="convert" disabled>Convert to JPG</button></div>
+    </aside>
+
+    <div class="win" style="min-width:0">
+      <div class="titlebar"><i></i><span id="winTitle">PDFs</span></div>
+      <div class="workbody">
+        <div class="drop" id="drop" tabindex="0">
+          <svg viewBox="0 0 64 64" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"><path d="M6 4h22l8 8v28H6z"/><path d="M28 4v8h8"/><rect x="10" y="22" width="22" height="10" fill="#000" stroke="none"/><rect x="30" y="30" width="28" height="28"/><path d="M33 52l7-7 5 5 4-3 6 5" stroke-width="2.4"/></svg>
+          <div>
+            <h2>Drop PDFs here</h2>
+            <p>or click to choose · several at once is fine</p>
+          </div>
+          <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+        </div>
+        <div class="notice" id="engineNote" hidden><b>The PDF engine couldn't load here.</b> This app uses Mozilla's pdf.js, which this preview blocks. It works on your live GitHub site, and when you open <code>index.html</code> from your computer while online.</div>
+        <div class="docs" id="docs"></div>
+        <div class="result" id="result" hidden></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== MORE TOOLS (each fills its own section from assets/apps/*.js) ===================== -->
+<section id="view-merge" class="tv" hidden></section>
+<section id="view-split" class="tv" hidden></section>
+<section id="view-compress" class="tv" hidden></section>
+<section id="view-crop" class="tv" hidden></section>
+<section id="view-mark" class="tv" hidden></section>
+<section id="view-meta" class="tv" hidden></section>
+<section id="view-qr" class="tv" hidden></section>
+<section id="view-palette" class="tv" hidden></section>
+<section id="view-sign" class="tv" hidden></section>
+
+<!-- ===================== CONVERT ANYTHING (preview placeholder) ===================== -->
+<section id="view-anything" hidden>
+<div class="wrap">
+  <div class="win box">
+    <div class="titlebar"><i></i><span>Convert Anything</span></div>
+    <div class="in">
+      <h1>Any file in.<br>Any format out.</h1>
+      <p>The universal converter (images, audio, video, documents, PDFs and hundreds more) is built from the open-source <b>p2r3/convert</b> engine and dressed in the Toolbox theme.</p>
+      <p>It's compiled automatically when the site is published, so it can't run in this preview. To switch it on:</p>
+      <ol>
+        <li>Push the <code>toolbox</code> folder to GitHub (include the hidden <code>.github</code> folder).</li>
+        <li>In the repo: <b>Settings → Pages → Source: GitHub Actions</b>.</li>
+        <li>Open the <b>Actions</b> tab; the first build takes about 5–10 minutes.</li>
+      </ol>
+      <div class="note">On the live site, this button opens the real converter at <code>yourname.github.io/toolbox/convert/</code>, with the same menu bar. Files are still converted on your device.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="toast" id="toast"></div>
+<script src="assets/build.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/resize.js"></script>
+<script src="assets/img2pdf.js"></script>
+<script src="assets/pdf2img.js"></script>
+<script src="assets/apps/merge.js"></script>
+<script src="assets/apps/split.js"></script>
+<script src="assets/apps/compress.js"></script>
+<script src="assets/apps/crop.js"></script>
+<script src="assets/apps/mark.js"></script>
+<script src="assets/apps/meta.js"></script>
+<script src="assets/apps/qr.js"></script>
+<script src="assets/apps/palette.js"></script>
+<script src="assets/apps/sign.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

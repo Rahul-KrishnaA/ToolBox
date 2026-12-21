@@ -1,0 +1,67 @@
+/* Shared retro monochrome theme for every app in the suite */
+:root{
+  --w:#fff; --g0:#f5f5f5; --g1:#e4e4e4; --g2:#c9c9c9; --g3:#6e6e6e; --k:#000;
+  --sys:"ChicagoFLF","Chicago","Charcoal","Geneva","Segoe UI",Tahoma,sans-serif;
+  --body:"Geneva","Verdana","Segoe UI",sans-serif;
+  --mono:"Monaco","Cascadia Mono",Consolas,"Courier New",monospace;
+  --dither:radial-gradient(#9d9d9d 1px,transparent 1.2px) 0 0/5px 5px;
+  --checker:repeating-conic-gradient(#e2e2e2 0 25%,#fff 0 50%) 0 0/14px 14px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--w) var(--dither);color:var(--k);font-family:var(--body);font-size:14px;line-height:1.45;padding-bottom:84px}
+::selection{background:#000;color:#fff}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:#000}
+
+/* menu bar */
+.menubar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:18px;height:46px;padding:0 20px;background:var(--g1);border-bottom:2px solid #000}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--sys);font-weight:800;font-size:16px;text-decoration:none;color:#000}
+.logo svg{width:30px;height:30px;display:block}
+.menubar nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.menubar nav a{padding:5px 11px;text-decoration:none;font-family:var(--sys);font-weight:700;font-size:14px}
+.menubar nav a:hover,.menubar nav a.on{background:#000;color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:30px 24px 0}
+/* inside the dashboard the dashboard's own menu bar is used */
+.embedded .menubar{display:none}
+.embedded .ticket{top:16px!important}
+
+/* windows */
+.win{background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #000}
+.titlebar{position:relative;height:30px;border-bottom:2px solid #000;display:flex;align-items:center;justify-content:center;background:#fff}
+.titlebar::before{content:"";position:absolute;left:6px;right:6px;top:8px;bottom:8px;background:repeating-linear-gradient(#000 0 1px,transparent 1px 3px)}
+.titlebar span{position:relative;background:#fff;padding:0 12px;font-family:var(--sys);font-weight:800;font-size:13px;white-space:nowrap}
+.titlebar i{position:absolute;left:14px;top:6px;width:15px;height:15px;background:#fff;border:2px solid #000;z-index:1;box-shadow:0 0 0 3px #fff}
+
+/* controls */
+.btn{background:var(--g1);border:2px solid #000;border-radius:6px;padding:8px 16px;font-family:var(--sys);font-weight:800;box-shadow:2px 2px 0 #000;transition:background .1s}
+.btn:hover{background:#fff}
+.btn:active{background:#000;color:#fff;box-shadow:none;transform:translate(2px,2px)}
+.btn.primary{background:#000;color:#fff}
+.btn.primary:hover{background:#2b2b2b}
+.btn.ghost{background:#fff;box-shadow:none}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.chip{border:2px solid #000;background:var(--g1);border-radius:4px;padding:3px 9px;font-size:12.5px;font-weight:700}
+.chip:hover{background:#000;color:#fff}
+.chip small{font-weight:400;opacity:.7;margin-left:4px}
+.tool{border:2px solid #000;background:#fff;padding:5px 10px;font-size:13px;font-weight:700}
+.tool:hover{background:var(--g1)}
+.tool.on{background:#000;color:#fff}
+input[type=number],input[type=text],input.txt,select{border:2px solid #000;background:#fff;border-radius:0}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px dotted #000;outline-offset:2px}
+input[type=range],input[type=checkbox]{accent-color:#000}
+.mono{font-family:var(--mono);font-size:12.5px}
+
+/* quick links bar */
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid #000;box-shadow:4px 4px 0 #000}
+.quick a{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:var(--g1);border-left:2px solid #000;text-decoration:none;font-family:var(--sys);font-weight:800;font-size:17px}
+.quick a:first-child{border-left:0}
+.quick a:hover{background:#000;color:#fff}
+@media (max-width:700px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick a:nth-child(3){border-left:0}.quick a:nth-child(n+3){border-top:2px solid #000}}
+
+.toast{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);background:#000;color:#fff;padding:9px 16px;font-family:var(--sys);font-weight:700;z-index:30;opacity:0;transition:.2s;pointer-events:none;border:2px solid #fff;box-shadow:0 0 0 2px #000}
+.toast.show{opacity:1}
+
+@media print{.menubar,.toast{display:none!important}body{padding-bottom:0}}

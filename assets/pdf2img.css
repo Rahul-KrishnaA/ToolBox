@@ -1,0 +1,84 @@
+/* PDF to Image styles, scoped to its view */
+#view-pdf2img{
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+.hero h1{font-family:var(--sys);font-weight:800;font-size:clamp(42px,6.5vw,76px);line-height:.95;margin:0;letter-spacing:-.025em}
+.hero p{margin:12px 0 0;font-size:16px;max-width:540px}
+.badge{border:2px solid #000;background:#fff;padding:9px 12px;font-family:var(--mono);font-size:12px;max-width:290px;box-shadow:3px 3px 0 #000}
+.badge b{background:#000;color:#fff;padding:0 4px;margin-right:4px}
+.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:30px;align-items:start}
+.ticket{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow-y:auto}
+@media (max-width:920px){.layout{grid-template-columns:minmax(0,1fr)}.ticket{position:static;max-height:none;overflow:visible}}
+.sec{padding:14px 16px;border-top:2px solid #000}
+.sec:first-of-type{border-top:0}
+.lab{display:flex;align-items:center;gap:8px;font-family:var(--sys);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.lab .n{background:#000;color:#fff;font-family:var(--mono);font-size:11px;padding:1px 5px}
+.modes{display:grid;gap:8px}
+.modes button{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:2px solid #000;padding:10px 12px;box-shadow:2px 2px 0 #000}
+.modes button:hover{background:var(--g1)}
+.modes button.on{background:#000;color:#fff}
+.modes b{font-family:var(--sys);font-size:15px;display:block}
+.modes small{font-size:12px;opacity:.8}
+.modes svg{width:34px;height:34px;flex:none}
+.modes button.on svg *{stroke:#fff}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:2px solid #000}
+.seg button{background:var(--g1);border:0;border-left:2px solid #000;padding:8px 4px;font-family:var(--sys);font-weight:800;font-size:13px;line-height:1.15}
+.seg button:first-child{border-left:0}
+.seg button:hover{background:#fff}
+.seg button.on{background:#000;color:#fff}
+.seg button small{display:block;font-family:var(--body);font-weight:400;font-size:10.5px;opacity:.75}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;cursor:pointer;margin-top:12px}
+.check input{width:16px;height:16px;margin-top:2px}
+.hint{font-size:12.5px;color:var(--g3);margin:8px 0 0}
+.row{display:flex;gap:10px;align-items:center;margin-top:10px}
+.row > span{font-size:13px;min-width:66px;font-weight:700}
+input.txt,input.num{flex:1;padding:6px 8px;font-family:var(--mono);font-size:13px;min-width:0}
+input.bad{outline:2px dashed #000;outline-offset:2px;background:var(--g1)}
+details{border-top:2px solid #000}
+details summary{padding:12px 16px;cursor:pointer;font-family:var(--sys);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;list-style:none;display:flex;justify-content:space-between}
+details summary::after{content:"▸"}
+details[open] summary::after{content:"▾"}
+details .in{padding:0 16px 14px}
+.go{padding:14px 16px;border-top:2px solid #000;background:var(--g1)}
+.go .btn{width:100%;font-size:17px;padding:12px}
+.workbody{padding:18px}
+.drop{border:2px dashed #000;background:#fff;padding:30px 24px;cursor:pointer;display:flex;gap:22px;align-items:center;justify-content:center}
+.drop:hover,.drop.over{background:var(--dither),var(--g1)}
+.drop.over{border-style:solid}
+.drop svg{width:64px;height:64px;flex:none}
+.drop h2{font-family:var(--sys);font-weight:800;font-size:28px;margin:0 0 4px}
+.drop p{margin:0}
+.drop kbd{font-family:var(--mono);font-size:11.5px;border:1.5px solid #000;padding:0 5px;background:var(--g1);box-shadow:1px 1px 0 #000}
+.drop.compact{padding:14px}
+.drop.compact svg{width:40px;height:40px}
+.drop.compact h2{font-size:20px}
+.notice{margin-top:14px;border:2px solid #000;background:var(--g1);padding:12px 14px;font-size:13.5px}
+.notice b{font-family:var(--sys)}
+.docs{display:grid;gap:12px;margin-top:16px}
+.doc{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid #000;box-shadow:3px 3px 0 #000;padding:10px 12px;min-width:0;animation:tb-pop .25s steps(4) both}
+.doc .th{width:54px;height:70px;flex:none;border:1.5px solid #000;background:var(--dither),var(--g0);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.doc .th img{max-width:100%;max-height:100%;display:block;background:#fff}
+.doc .info{flex:1;min-width:0}
+.doc .nm{font-family:var(--sys);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc .meta{font-family:var(--mono);font-size:12px;margin-top:2px}
+.doc .lock{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.doc .lock input{flex:1;min-width:120px;padding:4px 8px;font-family:var(--mono);font-size:13px}
+.doc .rm{border:2px solid #000;background:var(--g1);width:32px;height:32px;font-weight:800;flex:none}
+.doc .rm:hover{background:#000;color:#fff}
+.err{font-weight:700;font-size:12.5px;margin-top:4px}
+.err::before{content:"⚠ "}
+.result{margin-top:18px;border:2px solid #000;background:#fff;box-shadow:4px 4px 0 #000;padding:16px 18px}
+.result .head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.result .head .info{flex:1;min-width:200px}
+.result b.t{font-family:var(--sys);font-size:20px;display:block}
+.result .mono{display:block;margin-top:2px}
+.progress{height:16px;border:2px solid #000;background:#fff;margin-top:8px;position:relative;overflow:hidden}
+.progress i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(-45deg,#000 0 5px,#fff 5px 10px);background-size:28px 28px;animation:tb-barber .6s linear infinite;transition:width .15s}
+.outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:16px}
+.out{border:2px solid #000;background:#fff;box-shadow:3px 3px 0 #000;display:flex;flex-direction:column;min-width:0}
+.out .pic{height:150px;display:flex;align-items:center;justify-content:center;background:var(--checker);border-bottom:2px solid #000;overflow:hidden}
+.out .pic img{max-width:100%;max-height:100%;display:block}
+.out .cap{padding:6px 8px;font-family:var(--mono);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.out button{border:0;border-top:2px solid #000;background:var(--g1);padding:6px;font-family:var(--sys);font-weight:800;font-size:12.5px}
+.out button:hover{background:#000;color:#fff}
+@media print{.ticket,.drop,.doc .rm,.out button{display:none!important}.layout{grid-template-columns:1fr}}
+}
