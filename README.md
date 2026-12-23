@@ -16,12 +16,13 @@ so the site works even where moving between pages is blocked.
 | Merge, Split, Compress, Sign PDF | `assets/apps/merge.js`, `split.js`, `compress.js`, `sign.js` (pdf-lib 1.17.1, MIT, + pdf.js) |
 | Crop & Rotate, Watermark, Metadata Cleaner, Colour Picker | `assets/apps/crop.js`, `mark.js`, `meta.js`, `palette.js` (no libraries) |
 | QR Maker | `assets/apps/qr.js` (qrcode-generator 1.4.4, MIT) |
+| Image Metadata & Signal Cleaner | `assets/synthid.js`, `assets/synthid.css` (pixel changes cannot guarantee watermark removal) |
 | Shared layout for these tools | `assets/tool.css`, `assets/apps.css`, helpers in `assets/kit.js` (`tvShell`, `tvDrop`, library loaders) |
 | Shared helpers (zip, PDF, downloads) | `assets/kit.js` |
 | Convert Anything | built from [p2r3/convert](https://github.com/p2r3/convert) into `convert/` at deploy time |
 
-Direct links: `index.html#/resize`, `index.html#/img2pdf`, `index.html#/anything`.
-`resize/` and `img2pdf/` only redirect to those for old links.
+Direct links: `index.html#/resize`, `index.html#/img2pdf`, `index.html#/synthid`, `index.html#/anything`.
+`resize/`, `img2pdf/`, and `synthid/` redirect to those for old links.
 
 ## Adding an app
 

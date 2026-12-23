@@ -19,10 +19,10 @@ async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Cop
 function tvScope(id){const root=document.getElementById(id);return{root,$:s=>root.querySelector(s),$$:s=>[...root.querySelectorAll(s)],on:()=>!root.hidden};}
 const TV_ICON='<svg viewBox="0 0 64 64" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"><path d="M12 4h28l12 12v44H12z"/><path d="M40 4v12h12"/><path d="M32 46V26M24 34l8-8 8 8" fill="none"/></svg>';
 function tvDropHTML(title,sub,accept,multiple=true,icon=TV_ICON){
-  return `<div class="drop" tabindex="0">${icon}<div><h2>${title}</h2><p>${sub}</p></div><input type="file" accept="${accept}" ${multiple?'multiple':''} hidden></div>`;
+  return `<div class="drop" role="button" aria-label="${esc(title)}" tabindex="0">${icon}<div><h2>${title}</h2><p>${sub}</p></div><input type="file" accept="${accept}" ${multiple?'multiple':''} hidden></div>`;
 }
 function tvShell(o){
-  return `<div class="wrap"><section class="hero"><div><h1>${o.h1}</h1><p>${o.p}</p></div><div class="badge"><b>PRIVATE</b>${o.badge||'Your files never leave this computer. Nothing is uploaded.'}</div></section>
+  return `<div class="wrap"><section class="hero"><div><h1>${o.h1}</h1>${o.p?`<p>${o.p}</p>`:''}</div><div class="badge"><b>PRIVATE</b>${o.badge||'Your files never leave this computer. Nothing is uploaded.'}</div></section>
   <div class="layout"><aside class="win ticket"><div class="titlebar"><i></i><span>${o.panelTitle||'Options'}</span></div>${o.panel}</aside>
   <div class="win" style="min-width:0"><div class="titlebar"><i></i><span class="wt">${o.workTitle||'Files'}</span></div><div class="workbody">${o.work}</div></div></div></div>`;
 }
@@ -63,9 +63,10 @@ function loadGlobal(name,srcs){
   _libs[name]=p;p.catch(()=>{delete _libs[name];});
   return p;
 }
+const assetUrl=p=>(window.TOOLBOX_ASSETS&&window.TOOLBOX_ASSETS[p])||p;
 const PDFJS_VERSION='4.10.38';
 let _pdfjs=null;
-function pdfjsLib(){
+function getPdfJs(){
   if(!_pdfjs){
     _pdfjs=(async()=>{
       const srcs=[['assets/vendor/pdfjs/pdf.min.mjs','assets/vendor/pdfjs/pdf.worker.min.mjs'],
@@ -86,6 +87,7 @@ function pdfjsLib(){
 }
 const pdfLib=()=>loadGlobal('PDFLib',['assets/vendor/pdf-lib/pdf-lib.min.js','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js']);
 const qrLib=()=>loadGlobal('qrcode',['assets/vendor/qrcode/qrcode.js','https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js']);
+const heicLib=()=>loadGlobal('heic2any',['assets/vendor/heic2any/heic2any.min.js','https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js']);
 /* render a pdf.js page onto a white canvas */
 async function renderPdfPage(page,scale){
   const base=page.getViewport({scale:1});

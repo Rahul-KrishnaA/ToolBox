@@ -3,7 +3,7 @@
 const sc=tvScope('view-merge'),{root,$,$$}=sc;
 root.innerHTML=tvShell({
   h1:'Many PDFs in.<br>One PDF out.',
-  p:'Drop your PDFs, drag them into order, and get one combined file. Photos and scans can go in too; each becomes a page.',
+  p:'',
   panelTitle:'Merge options',
   panel:`<div class="sec"><div class="lab"><span class="n">01</span> Order</div>
       <div class="tools"><button type="button" class="tool" data-sort="az">A→Z</button><button type="button" class="tool" data-sort="za">Z→A</button><button type="button" class="tool" data-sort="rev">Reverse</button></div>
@@ -12,14 +12,13 @@ root.innerHTML=tvShell({
     <div class="go"><button type="button" class="btn primary" data-go disabled>Merge PDFs</button></div>`,
   workTitle:'Files',
   work:tvDropHTML('Drop PDFs here','or click to choose · images become pages too','application/pdf,.pdf,image/*')+
-    `<div class="notice" data-note hidden><b>The PDF engine couldn't load here.</b> Merging uses pdf-lib, which this preview blocks. It works on your live GitHub site.</div>
+    `<div class="notice" data-note hidden><b>Couldn't load the PDF engine.</b> Check your internet connection and try again.</div>
      <div class="bar" data-bar hidden><div class="stat" data-stat></div><div class="tools"><button type="button" class="tool" data-clear>Clear</button></div></div>
      <div class="cards" data-cards></div><div class="result" data-result hidden></div>`
 });
 const items=[];let uid=0;
 const cards=$('[data-cards]'),res=$('[data-result]');
 tvDrop(sc,addFiles);
-tvOnShow(sc,()=>pdfLib().then(()=>$('[data-note]').hidden=true,()=>$('[data-note]').hidden=false));
 
 async function thumbFor(it){
   try{
@@ -28,7 +27,7 @@ async function thumbFor(it){
       c.width=Math.max(1,b.width*k);c.height=Math.max(1,b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close?.();
       return c.toDataURL('image/jpeg',.8);
     }
-    const pdfjs=await pdfjsLib(),doc=await pdfjs.getDocument({data:it.bytes.slice()}).promise;
+    const pdfjs=await getPdfJs(),doc=await pdfjs.getDocument({data:it.bytes.slice()}).promise;
     const page=await doc.getPage(1),vp=page.getViewport({scale:1}),c=await renderPdfPage(page,160/Math.max(vp.width,vp.height));
     const url=c.toDataURL('image/jpeg',.8);doc.destroy();return url;
   }catch(e){return null;}
@@ -42,7 +41,11 @@ async function addFiles(files){
     items.push(it);
   }
   clearResult();draw();
-  let lib=null;try{lib=await pdfLib();}catch(e){}
+  let lib=null;
+  if(items.some(x=>x.kind==='pdf')){
+    tvMessage(res,'Loading PDF engine…','This happens once per visit.');
+    try{lib=await pdfLib();$('[data-note]').hidden=true;clearResult();}catch(e){$('[data-note]').hidden=false;clearResult();}
+  }
   for(const it of items.filter(x=>x.thumb===undefined)){
     it.thumb=null;
     if(it.kind==='pdf'&&lib){

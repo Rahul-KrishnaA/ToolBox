@@ -6,36 +6,8 @@ const root=document.getElementById('view-pdf2img');
 const $=s=>root.querySelector(s), $$=s=>[...root.querySelectorAll(s)];
 const on=()=>!root.hidden;
 
-/* ---------- engine ---------- */
-const PDFJS_VER='4.10.38';
-const SOURCES=[
-  ['assets/vendor/pdfjs/pdf.min.mjs','assets/vendor/pdfjs/pdf.worker.min.mjs'],
-  [`https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VER}/build/pdf.min.mjs`,`https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VER}/build/pdf.worker.min.mjs`],
-];
-let enginePromise=null;
-function engine(){
-  if(!enginePromise){
-    enginePromise=(async()=>{
-      let last;
-      for(const [lib,worker] of SOURCES){
-        try{
-          const libUrl=new URL(lib,location.href).href, workerUrl=new URL(worker,location.href).href;
-          const m=await import(libUrl);
-          // a worker from another site must be wrapped, browsers only start same-site workers
-          m.GlobalWorkerOptions.workerSrc=new URL(workerUrl).origin===location.origin?workerUrl
-            :URL.createObjectURL(new Blob([`import ${JSON.stringify(workerUrl)};`],{type:'text/javascript'}));
-          return m;
-        }catch(e){last=e;}
-      }
-      throw last||new Error('PDF engine unavailable');
-    })();
-    enginePromise.catch(()=>{enginePromise=null;});
-  }
-  return enginePromise;
-}
+/* ---------- engine (lazy-loaded on first file via kit.js getPdfJs) ---------- */
 function engineReady(ok){$('#engineNote').hidden=ok;}
-new MutationObserver(()=>{if(on())engine().then(()=>engineReady(true),()=>engineReady(false));}).observe(root,{attributes:true,attributeFilter:['hidden']});
-if(on())engine().then(()=>engineReady(true),()=>engineReady(false));
 
 /* ---------- settings ---------- */
 const DEF={mode:'pages',fmt:'image/jpeg',quality:'normal',dpi:'200',pages:'all',range:'',gray:false};
@@ -102,7 +74,9 @@ async function addFiles(list){
 }
 async function openDoc(d){
   let pdfjs;
-  try{pdfjs=await engine();}catch(e){d.status='noengine';drawDocs();return;}
+  d.status='engine';drawDocs();
+  try{pdfjs=await getPdfJs();engineReady(true);}catch(e){engineReady(false);d.status='noengine';drawDocs();return;}
+  d.status='loading';drawDocs();
   try{
     d.doc?.destroy?.();
     d.doc=await pdfjs.getDocument({data:d.buf.slice(0),password:d.pass||undefined}).promise;
@@ -117,9 +91,9 @@ async function openDoc(d){
 }
 function drawDocs(){
   $('#docs').innerHTML=docs.map(d=>{
-    const meta=d.status==='ready'?`${d.pages} page${d.pages>1?'s':''} · ${fmt(d.size)}`:d.status==='loading'?'Opening…':fmt(d.size);
+    const meta=d.status==='ready'?`${d.pages} page${d.pages>1?'s':''} · ${fmt(d.size)}`:d.status==='engine'?'Loading PDF engine…':d.status==='loading'?'Opening…':fmt(d.size);
     const lock=d.status==='locked'?`<div class="lock"><input type="password" placeholder="This PDF has a password" data-pass="${d.id}" value="${esc(d.pass)}"><button type="button" class="tool" data-unlock="${d.id}">Unlock</button></div>`:'';
-    const err=d.err?`<div class="err">${esc(d.err)}</div>`:d.status==='noengine'?'<div class="err">PDF engine not loaded (see note above).</div>':'';
+    const err=d.err?`<div class="err">${esc(d.err)}</div>`:d.status==='noengine'?'<div class="err">Couldn\'t load the PDF engine. Check your connection and try again.</div>':'';
     return `<div class="doc" data-id="${d.id}"><div class="th">${d.thumb?`<img src="${d.thumb}" alt="">`:''}</div>
       <div class="info"><div class="nm" title="${esc(d.name)}">${esc(d.name)}</div><div class="meta">${meta}</div>${lock}${err}</div>
       <button type="button" class="rm" data-rm="${d.id}" title="Remove">✕</button></div>`;
@@ -208,7 +182,7 @@ $('#convert').onclick=async()=>{
   const ready=docs.filter(d=>d.status==='ready');if(!ready.length)return;
   const btn=$('#convert');btn.disabled=true;clearResult();
   try{
-    const pdfjs=await engine(),ext=EXT[S.fmt],scale=DPI()/72;
+    const pdfjs=await getPdfJs(),ext=EXT[S.fmt],scale=DPI()/72;
     const jobs=ready.flatMap(d=>pagesFor(d).map(p=>({d,p})));
     const raw=[];let k=0;
     for(const {d,p} of jobs){

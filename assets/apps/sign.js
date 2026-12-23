@@ -4,7 +4,7 @@ const sc=tvScope('view-sign'),{root,$,$$}=sc;
 const SIG_FONTS=[['"Segoe Script","Brush Script MT","Lucida Handwriting",cursive','Script'],['"Lucida Handwriting","Segoe Print","Comic Sans MS",cursive','Hand'],['"Brush Script MT","Segoe Script",cursive','Brush']];
 root.innerHTML=tvShell({
   h1:'Sign it.<br>Without printing it.',
-  p:'Draw, type or upload your signature, drop it on the page, add a date, and download the signed PDF.',
+  p:'',
   badge:'Your PDF and signature stay on this computer. Nothing is uploaded.',
   panelTitle:'Signature',
   panel:`<div class="sec"><div class="lab"><span class="n">01</span> Your signature</div>
@@ -20,7 +20,7 @@ root.innerHTML=tvShell({
     <div class="go"><button type="button" class="btn primary" data-go disabled>Download signed PDF</button></div>`,
   workTitle:'Document',
   work:tvDropHTML('Drop a PDF here','or click to choose · one file','application/pdf,.pdf',false)+
-    `<div class="notice" data-note hidden><b>The PDF engine couldn't load here.</b> Signing uses pdf.js and pdf-lib, which this preview blocks. It works on your live GitHub site.</div>
+    `<div class="notice" data-note hidden><b>Couldn't load the PDF engine.</b> Check your internet connection and try again.</div>
      <div class="pages" data-pages></div><div class="result" data-result hidden></div>`
 });
 let S=loadSettings('toolbox_sign',{sm:'draw',pen:'#111111',name:'',fi:0,white:true});
@@ -28,11 +28,11 @@ const save=()=>saveSettings('toolbox_sign',S);
 let doc=null,pages=[],items=[],uid=0,selId=null,curPage=0,upload=null;
 const pagesEl=$('[data-pages]'),res=$('[data-result]');
 tvDrop(sc,files=>{const f=files.find(isPdf);if(f)load(f);else toast('That isn\'t a PDF');});
-tvOnShow(sc,()=>{sizePad();Promise.all([pdfjsLib(),pdfLib()]).then(()=>$('[data-note]').hidden=true,()=>$('[data-note]').hidden=false);if(doc)relayout();});
 
 /* ---------- signature sources ---------- */
 const pad=$('[data-pad]'),px=pad.getContext('2d');let inked=false,stroke=null;
 function sizePad(){const r=pad.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;if(pad.width===Math.round(r.width*d))return;pad.width=Math.round(r.width*d);pad.height=Math.round(r.height*d);inked=false;updateAdd();}
+tvOnShow(sc,()=>{sizePad();if(doc)relayout();});
 pad.addEventListener('pointerdown',e=>{sizePad();pad.setPointerCapture(e.pointerId);const r=pad.getBoundingClientRect(),d=pad.width/r.width;stroke={d,pts:[[(e.clientX-r.left)*d,(e.clientY-r.top)*d]]};});
 pad.addEventListener('pointermove',e=>{
   if(!stroke)return;const r=pad.getBoundingClientRect(),p=[(e.clientX-r.left)*stroke.d,(e.clientY-r.top)*stroke.d],q=stroke.pts[stroke.pts.length-1];
@@ -84,8 +84,9 @@ $('[data-upfile]').onchange=async e=>{const f=e.target.files[0];e.target.value='
 /* ---------- document ---------- */
 async function load(f){
   res.hidden=true;items=[];selId=null;pagesEl.innerHTML='';
+  tvMessage(res,'Loading PDF engine…','This happens once per visit.');
   let pdfjs;
-  try{pdfjs=await pdfjsLib();await pdfLib();}catch(e){$('[data-note]').hidden=false;return;}
+  try{pdfjs=await getPdfJs();$('[data-note]').hidden=true;res.hidden=true;}catch(e){$('[data-note]').hidden=false;res.hidden=true;return;}
   const bytes=new Uint8Array(await f.arrayBuffer());
   try{doc?.pdf?.destroy?.();doc={name:f.name,bytes,pdf:await pdfjs.getDocument({data:bytes.slice()}).promise};}
   catch(e){doc=null;tvMessage(res,'Couldn\'t open this PDF',e?.name==='PasswordException'?'It is password-protected. Unlock it first.':'The file may be damaged.');updateAdd();return;}
@@ -174,7 +175,10 @@ function textPng(it,hPt){
 $('[data-go]').onclick=async()=>{
   if(!doc||!items.length)return;const btn=$('[data-go]');btn.disabled=true;
   try{
-    const {PDFDocument,degrees}=await pdfLib(),pdf=await PDFDocument.load(doc.bytes);
+    tvMessage(res,'Loading PDF engine…','Preparing signed PDF…');
+    const {PDFDocument,degrees}=await pdfLib();
+    res.hidden=true;
+    const pdf=await PDFDocument.load(doc.bytes);
     pagesEl.querySelectorAll('.tx').forEach(t=>t.blur());
     for(const it of items){
       const page=pdf.getPage(it.page),cb=page.getCropBox(),W=cb.width,H=cb.height,r=((page.getRotation().angle%360)+360)%360;

@@ -13,7 +13,7 @@ const FIELDS={
 };
 root.innerHTML=tvShell({
   h1:'Type it.<br>Scan it.',
-  p:'Make QR codes for links, Wi-Fi, UPI payments and contacts. Crisp enough to print.',
+  p:'',
   badge:'Made on this computer. Nothing is sent anywhere, and the codes never expire.',
   panelTitle:'QR code',
   panel:`<div class="sec"><div class="lab"><span class="n">01</span> What's in it?</div>
@@ -30,14 +30,14 @@ root.innerHTML=tvShell({
       <p class="hint">Higher survives scratches and smudges, but makes a denser code.</p></div></details>
     <div class="go"><button type="button" class="btn primary" data-png disabled>Download PNG</button><button type="button" class="btn ghost" data-svg disabled style="width:100%">Download SVG</button><button type="button" class="btn ghost" data-copy disabled style="width:100%;margin-top:8px">Copy image</button></div>`,
   workTitle:'Preview',
-  work:`<div class="notice" data-note hidden><b>The QR engine couldn't load here.</b> This app uses the open-source qrcode-generator library, which this preview blocks. It works on your live GitHub site.</div>
+  work:`<div class="notice" data-note hidden><b>Couldn't load the QR engine.</b> Check your internet connection and try again.</div>
     <div class="stage" style="background:#fff;min-height:380px;flex-direction:column;gap:12px;padding:20px"><canvas data-cv style="max-width:100%;image-rendering:pixelated"></canvas><div class="mono" data-info></div></div>`
 });
 const DEF={t:'url',fg:'#000000',bg:'#ffffff',size:1024,margin:4,dots:false,ec:'M',v:{}};
 let S=loadSettings('toolbox_qr',DEF);S.v=S.v||{};
 const save=()=>saveSettings('toolbox_qr',S);
 let lib=null,last=null;
-tvOnShow(sc,()=>qrLib().then(q=>{lib=q;q.stringToBytes=q.stringToBytesFuncs['UTF-8'];$('[data-note]').hidden=true;render();},()=>{$('[data-note]').hidden=false;}));
+tvOnShow(sc,()=>{if(!lib)$('[data-info]').textContent='Loading QR engine…';qrLib().then(q=>{lib=q;q.stringToBytes=q.stringToBytesFuncs['UTF-8'];$('[data-note]').hidden=true;render();},()=>{$('[data-note]').hidden=false;$('[data-info]').textContent='';});});
 
 function fieldsHTML(){
   return FIELDS[S.t].map(([k,label,ph,kind])=>{

@@ -4,7 +4,7 @@ const sc=tvScope('view-mark'),{root,$,$$}=sc;
 const POS=['tl','tc','tr','ml','mc','mr','bl','bc','br'];
 root.innerHTML=tvShell({
   h1:'Stamp it.<br>Every photo at once.',
-  p:'Add your name, a copyright line or your logo across a whole batch of photos.',
+  p:'',
   panelTitle:'Watermark',
   panel:`<div class="sec"><div class="lab"><span class="n">01</span> Type</div>
       <div class="seg" data-kind><button type="button" data-v="text">Text</button><button type="button" data-v="logo">Logo image</button></div>

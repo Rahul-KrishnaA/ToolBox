@@ -3,7 +3,7 @@
 const sc=tvScope('view-split'),{root,$,$$}=sc;
 root.innerHTML=tvShell({
   h1:'One PDF in.<br>Just the pages you need.',
-  p:'Split a PDF into parts, or pull out only the pages you want. Click pages to pick them.',
+  p:'',
   panelTitle:'Split options',
   panel:`<div class="sec"><div class="lab"><span class="n">01</span> How?</div>
       <div class="modes">
@@ -26,7 +26,7 @@ root.innerHTML=tvShell({
     <div class="go"><button type="button" class="btn primary" data-go disabled>Split PDF</button></div>`,
   workTitle:'Pages',
   work:tvDropHTML('Drop a PDF here','or click to choose · one file at a time','application/pdf,.pdf',false)+
-    `<div class="notice" data-note hidden><b>The PDF engine couldn't load here.</b> Splitting uses pdf-lib and pdf.js, which this preview blocks. It works on your live GitHub site.</div>
+    `<div class="notice" data-note hidden><b>Couldn't load the PDF engine.</b> Check your internet connection and try again.</div>
      <div class="bar" data-bar hidden><div class="stat" data-stat></div><div class="tools"><button type="button" class="tool" data-clear>Remove</button></div></div>
      <div class="cards" data-cards></div><div class="result" data-result hidden></div>`
 });
@@ -35,7 +35,6 @@ let S=loadSettings('toolbox_split',DEF);
 let doc=null;const sel=new Set();
 const cards=$('[data-cards]'),res=$('[data-result]');
 tvDrop(sc,files=>{const f=files.find(isPdf);if(f)load(f);else toast('That isn\'t a PDF');});
-tvOnShow(sc,()=>pdfLib().then(()=>$('[data-note]').hidden=true,()=>$('[data-note]').hidden=false));
 
 function sync(){
   $$('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));
@@ -81,13 +80,18 @@ function update(){
 
 async function load(f){
   clearResult();sel.clear();
+  tvMessage(res,'Loading PDF engine…','This happens once per visit.');
   const bytes=new Uint8Array(await f.arrayBuffer());
   try{
-    const {PDFDocument}=await pdfLib(),d=await PDFDocument.load(bytes,{updateMetadata:false});
+    const {PDFDocument}=await pdfLib();
+    $('[data-note]').hidden=true;
+    const d=await PDFDocument.load(bytes,{updateMetadata:false});
     doc={file:f,name:f.name,size:f.size,bytes,pages:d.getPageCount()};
+    clearResult();
   }catch(e){
     doc=null;cards.innerHTML='';$('[data-bar]').hidden=true;
-    tvMessage(res,'Couldn\'t open this PDF',/encrypt/i.test(e.message)?'It is password-protected. Unlock it first.':e.message.includes('could not load')?'The PDF engine is unavailable in this preview.':'The file may be damaged.');
+    if(/could not load/i.test(e.message))$('[data-note]').hidden=false;
+    tvMessage(res,'Couldn\'t open this PDF',/encrypt/i.test(e.message)?'It is password-protected. Unlock it first.':/could not load/i.test(e.message)?'Check your internet connection and try again.':'The file may be damaged.');
     return;
   }
   $('[data-bar]').hidden=false;$('.drop').classList.add('compact');
@@ -97,7 +101,7 @@ async function load(f){
   // thumbnails, one at a time
   const mine=doc;
   try{
-    const pdfjs=await pdfjsLib(),pd=await pdfjs.getDocument({data:bytes.slice()}).promise;
+    const pdfjs=await getPdfJs(),pd=await pdfjs.getDocument({data:bytes.slice()}).promise;
     for(let i=1;i<=Math.min(pd.numPages,300)&&doc===mine;i++){
       const page=await pd.getPage(i),vp=page.getViewport({scale:1}),c=await renderPdfPage(page,150/Math.max(vp.width,vp.height));
       const pic=cards.querySelector(`.card[data-pg="${i}"] .pic`);if(pic)pic.prepend(c);page.cleanup();

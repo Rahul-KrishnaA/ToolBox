@@ -4,7 +4,7 @@ const sc=tvScope('view-palette'),{root,$,$$}=sc;
 const canEye='EyeDropper' in window;
 root.innerHTML=tvShell({
   h1:'Point at it.<br>Get the colour.',
-  p:'Drop an image to pick any pixel and get its main colours. Click a colour to copy it.',
+  p:'',
   panelTitle:'Colours',
   panel:`<div class="sec"><div class="lab"><span class="n">01</span> Picked</div>
       <div class="sw" data-picked><p class="hint" style="margin:0">Click the image to pick colours.</p></div>

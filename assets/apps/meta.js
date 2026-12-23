@@ -4,7 +4,7 @@
 const sc=tvScope('view-meta'),{root,$,$$}=sc;
 root.innerHTML=tvShell({
   h1:'See what\'s hidden.<br>Then wipe it.',
-  p:'Photos carry hidden details: where they were taken, the phone, the date. See them, then remove them before you share.',
+  p:'',
   panelTitle:'Clean options',
   panel:`<div class="sec"><div class="lab"><span class="n">01</span> Remove</div>
       <p class="hint" style="margin-top:0">Everything hidden: GPS location, camera and phone model, dates, software, comments, thumbnails.</p>

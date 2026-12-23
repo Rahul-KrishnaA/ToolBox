@@ -1,11 +1,12 @@
 /* Dashboard (home) styles, scoped to its view */
 #view-home{
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:30px;background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #000;padding:44px 48px}
-@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr);padding:30px 24px}.hero svg{max-width:300px;margin:0 auto}}
-.hero h1{font-family:var(--sys);font-weight:800;font-size:clamp(48px,8vw,96px);line-height:.92;margin:0;letter-spacing:-.03em}
-.hero p{font-size:17px;max-width:460px;margin:18px 0 0}
+.hero{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:24px;background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #000;padding:28px 36px}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 18px}.hero .mascot{max-width:150px;margin:0 auto}}
+.hero h1{font-family:var(--sys);font-weight:800;font-size:clamp(42px,6.5vw,76px);line-height:.92;margin:0;letter-spacing:-.03em}
+.hero p{font-size:16px;width:100%;max-width:460px;margin:14px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero p u{text-decoration-thickness:2px;text-underline-offset:3px}
-.hero svg{width:100%;height:auto;display:block}
+.hero .mascot{width:100%;max-width:230px;height:auto;display:block;margin-left:auto;mix-blend-mode:multiply}
+@media (max-width:820px){.hero h1{font-size:clamp(38px,11vw,52px)}.hero p{font-size:14px}}
 .blink{animation:tb-blink 1.1s steps(1) infinite}
 h2.sec{font-family:var(--sys);font-weight:800;font-size:28px;margin:44px 0 14px;display:flex;align-items:center;gap:12px}
 h2.sec small{font-family:var(--mono);font-weight:400;font-size:12px;background:#000;color:#fff;padding:2px 7px}
@@ -25,7 +26,8 @@ h2.sec small{font-family:var(--mono);font-weight:400;font-size:12px;background:#
 .app .ico svg{width:64px;height:64px}
 .app .txt{padding:12px 14px 14px;flex:1}
 .app b{font-family:var(--sys);font-size:18px;display:block}
-.app p{margin:4px 0 0;font-size:13px}
+.app p{margin:4px 0 0;font-size:13px;color:#000;opacity:1}
+.app[data-open="synthid"] p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .app .foot{display:flex;justify-content:space-between;align-items:center;border-top:2px solid #000;padding:6px 12px;font-family:var(--mono);font-size:11.5px;background:var(--g1)}
 .pill{border:1.5px solid #000;padding:0 6px;background:#fff}
 .pill.live{background:#000;color:#fff}
@@ -40,26 +42,19 @@ h2.sec small{font-family:var(--mono);font-weight:400;font-size:12px;background:#
 .recent{display:flex;gap:10px;flex-wrap:wrap}
 .recent button{border:2px solid #000;background:#fff;padding:6px 12px;font-family:var(--sys);font-weight:800;box-shadow:2px 2px 0 #000}
 .recent button:hover{background:#000;color:#fff}
-.quick button{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:var(--g1);border:0;border-left:2px solid #000;font-family:var(--sys);font-weight:800;font-size:17px;text-align:left}
-.quick button:first-child{border-left:0}
+.quick button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:var(--g1);border:2px solid #000;box-shadow:3px 3px 0 #000;font-family:var(--sys);font-weight:800;font-size:16px;text-align:left;min-width:0}
+.quick button .quick-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .quick button:hover{background:#000;color:#fff}
-@media (max-width:700px){.quick button:nth-child(3){border-left:0}.quick button:nth-child(n+3){border-top:2px solid #000}}
+.quick button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+@media (max-width:700px){.quick button{padding:12px 14px;font-size:15px}.quick button:last-child:nth-child(odd){grid-column:1 / -1}}
+.about{margin-top:44px;background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #000;padding:20px 24px}
+.about h2{font-family:var(--sys);font-weight:800;font-size:20px;margin:0 0 8px}
+.about p{margin:0 0 8px;font-size:14px;max-width:740px}
+.about p:last-child{margin-bottom:0}
 footer{margin-top:48px;border-top:2px solid #000;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:12px}
 @media print{.toolbar{display:none}.app{break-inside:avoid}}
 }
 @keyframes tb-blink{50%{opacity:0}}
-
-/* converter placeholder view */
-#view-anything{
-.box{max-width:760px;margin:0 auto}
-.box .in{padding:28px 30px}
-h1{font-family:var(--sys);font-weight:800;font-size:clamp(40px,6vw,64px);line-height:.95;margin:0 0 14px;letter-spacing:-.02em}
-p{font-size:15.5px;margin:0 0 12px}
-ol{margin:6px 0 16px;padding-left:22px;font-size:15px}
-li{margin:4px 0}
-code{font-family:var(--mono);font-size:13px;background:var(--g1);border:1.5px solid #000;padding:0 5px}
-.note{border:2px solid #000;background:var(--g1);padding:12px 14px;font-size:13.5px}
-}
 
 /* menu bar while an app is open */
 .crumb{font-family:var(--sys);font-weight:800;border:2px solid #000;background:#fff;padding:2px 10px;font-size:14px}

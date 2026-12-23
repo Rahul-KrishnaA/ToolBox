@@ -15,29 +15,33 @@ rm -rf "$OUT" "$WORK"
 mkdir -p "$OUT" "$WORK"
 
 echo "==> Copying Toolbox apps"
-for item in index.html assets resize img2pdf convert; do
+for item in index.html 404.html favicon.png favicon.svg favicon-32.png favicon-16.png apple-touch-icon.png patch-hero-1200x630.png robots.txt sitemap.xml assets resize img2pdf synthid convert; do
   cp -R "$ROOT/$item" "$OUT/"
 done
 echo 'window.TOOLBOX_BUILT=false;' > "$OUT/assets/build.js"
 
 echo "==> Downloading libraries"
 cd "$WORK"
-npm pack pdfjs-dist@4.10.38 pdf-lib@1.17.1 qrcode-generator@1.4.4 --silent > /dev/null
-mkdir -p pdfjs pdflib qr
+npm pack pdfjs-dist@4.10.38 pdf-lib@1.17.1 qrcode-generator@1.4.4 heic2any@0.0.4 --silent > /dev/null
+mkdir -p pdfjs pdflib qr heic
 tar -xzf pdfjs-dist-4.10.38.tgz -C pdfjs
 tar -xzf pdf-lib-1.17.1.tgz -C pdflib
 tar -xzf qrcode-generator-1.4.4.tgz -C qr
+tar -xzf heic2any-0.0.4.tgz -C heic
 V="$OUT/assets/vendor"
-mkdir -p "$V/pdfjs" "$V/pdf-lib" "$V/qrcode"
+mkdir -p "$V/pdfjs" "$V/pdf-lib" "$V/qrcode" "$V/heic2any"
 cp pdfjs/package/build/pdf.min.mjs pdfjs/package/build/pdf.worker.min.mjs "$V/pdfjs/"
 cp pdflib/package/dist/pdf-lib.min.js "$V/pdf-lib/"
 cp qr/package/qrcode.js "$V/qrcode/"
+cp heic/package/dist/heic2any.min.js "$V/heic2any/"
 cp pdfjs/package/LICENSE "$V/pdfjs/LICENSE.txt" 2>/dev/null || true
 cp pdflib/package/LICENSE.md "$V/pdf-lib/LICENSE.md" 2>/dev/null || true
 cp qr/package/LICENSE "$V/qrcode/LICENSE.txt" 2>/dev/null || true
+cp heic/package/LICENSE "$V/heic2any/LICENSE.txt" 2>/dev/null || true
 
-if [ "${SKIP_CONVERT:-0}" = "1" ]; then
-  echo "==> Skipping Convert Anything (SKIP_CONVERT=1)"
+if [ "${ENABLE_P2R3_CONVERT:-0}" != "1" ]; then
+  echo "==> Using built-in Convert Anything (set ENABLE_P2R3_CONVERT=1 to build p2r3/convert instead)"
+  node "$ROOT/scripts/hash-assets.mjs" "$OUT"
   exit 0
 fi
 
@@ -64,3 +68,5 @@ if git clone --depth 1 --branch "$CONVERT_REF" --recurse-submodules https://gith
 else
   echo "warning: Convert Anything failed to build; deploying the rest of the site without it"
 fi
+
+node "$ROOT/scripts/hash-assets.mjs" "$OUT"

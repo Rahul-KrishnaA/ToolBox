@@ -4,7 +4,7 @@ const sc=tvScope('view-crop'),{root,$,$$}=sc;
 const RATIOS=[['free','Free'],['orig','Original'],['1:1','1:1'],['4:3','4:3'],['3:4','3:4'],['16:9','16:9'],['9:16','9:16'],['3:2','3:2'],['4:5','4:5'],['35:45','Passport']];
 root.innerHTML=tvShell({
   h1:'Crop it.<br>Turn it. Straighten it.',
-  p:'Drag the box to crop, pick a shape, or type exact pixels. Rotate, flip and level wonky horizons.',
+  p:'',
   panelTitle:'Crop & rotate',
   panel:`<div class="sec"><div class="lab"><span class="n">01</span> Shape</div>
       <div class="chips" style="margin-top:0" data-ratios>${RATIOS.map(([k,l])=>`<button type="button" class="chip" data-r="${k}">${l}</button>`).join('')}</div></div>

@@ -13,12 +13,15 @@ const I={
  qr:'<rect x="8" y="8" width="18" height="18"/><rect x="38" y="8" width="18" height="18"/><rect x="8" y="38" width="18" height="18"/><rect x="14" y="14" width="6" height="6" class="f" fill="#000"/><rect x="44" y="14" width="6" height="6" class="f" fill="#000"/><rect x="14" y="44" width="6" height="6" class="f" fill="#000"/><path d="M38 38h6v6h-6zM50 38h6M38 50h6v6M50 50h6v6h-6"/>',
  meta:'<rect x="8" y="12" width="40" height="32"/><path d="M12 38l10-10 8 8 6-5 8 7"/><circle cx="46" cy="44" r="10" class="f" fill="#fff"/><path d="M42 40l8 8M50 40l-8 8"/>',
  mark:'<rect x="8" y="10" width="48" height="40"/><path d="M14 40l10-12 8 8 6-6 12 10"/><path d="M30 18h20" stroke-dasharray="3 3"/>',
- palette:'<path d="M32 6C16 6 6 18 6 30c0 14 12 26 26 26 6 0 6-6 2-9s-2-9 4-9h8c10 0 14-6 14-12C60 14 48 6 32 6z"/><circle cx="20" cy="26" r="4" class="f" fill="#000"/><circle cx="30" cy="16" r="4" class="f" fill="#000"/><circle cx="44" cy="18" r="4" class="f" fill="#000"/>'
+ palette:'<path d="M32 6C16 6 6 18 6 30c0 14 12 26 26 26 6 0 6-6 2-9s-2-9 4-9h8c10 0 14-6 14-12C60 14 48 6 32 6z"/><circle cx="20" cy="26" r="4" class="f" fill="#000"/><circle cx="30" cy="16" r="4" class="f" fill="#000"/><circle cx="44" cy="18" r="4" class="f" fill="#000"/>',
+ heic:'<rect x="6" y="10" width="32" height="28"/><path d="M10 32l8-8 6 6 5-5 5 7"/><rect x="26" y="26" width="32" height="28" class="f" fill="#fff"/><path d="M36 40h12M43 34l6 6-6 6"/>',
+ synthid:'<path d="M32 5l23 9v16c0 14-9 23-23 29C18 53 9 44 9 30V14z"/><path d="M20 33l8 8 17-19"/>'
 };
+const HOSTED=window.TOOLBOX_BUILT===true; // set by scripts/build.sh when the real converter is built
 const APPS=[
  {id:'resize',name:'Photo Resizer',desc:'Hit an exact KB, exact pixels, or both. Batch + zip.',cat:'image',icon:'resize',live:true,kw:'kb compress pixels passport exam form'},
  {id:'img2pdf',name:'Image to PDF',desc:'Photos and scans into one PDF. Page size, margins, order.',cat:'pdf',icon:'topdf',live:true,kw:'jpg png convert scan document merge'},
- {id:'anything',name:'Convert Anything',desc:'Any file to any format: images, audio, video, docs, PDFs.',cat:'utility',icon:'convert',live:true,kw:'convert format heic webp mp4 mp3 docx pdf video audio any'},
+ {id:'anything',name:'Convert Anything',desc:'Convert images, HEIC, PDF, audio, JSON, CSV, YAML, XML & Markdown right in your browser.',cat:'utility',icon:'convert',live:true,kw:'convert format heic jpg png webp bmp ico pdf wav audio json csv tsv yaml xml html md markdown txt base64 any'},
  {id:'pdf2img',name:'PDF to Image',desc:'Pages to JPG/PNG, or pull out the photos inside a PDF.',cat:'pdf',icon:'toimg',live:true,kw:'convert extract pages jpg png images dpi'},
  {id:'merge',name:'Merge PDF',desc:'Join PDFs (and images) into one. Drag to reorder.',cat:'pdf',icon:'merge',live:true,kw:'combine join pdf images'},
  {id:'split',name:'Split PDF',desc:'Cut by page ranges, or keep only the pages you pick.',cat:'pdf',icon:'split',live:true,kw:'pages extract range separate'},
@@ -29,9 +32,56 @@ const APPS=[
  {id:'meta',name:'Metadata Cleaner',desc:'See and remove hidden GPS location, camera and dates.',cat:'image',icon:'meta',live:true,kw:'exif gps privacy location strip remove'},
  {id:'qr',name:'QR Maker',desc:'Links, Wi-Fi, UPI and contacts as crisp QR codes.',cat:'utility',icon:'qr',live:true,kw:'qrcode wifi upi link vcard contact'},
  {id:'palette',name:'Colour Picker',desc:'Pick any pixel and get an image\'s main colours.',cat:'utility',icon:'palette',live:true,kw:'color colour hex rgb eyedropper palette'},
+ {id:'heic',name:'HEIC to JPG',desc:'Turn iPhone HEIC/HEIF photos into JPG, PNG or WebP. Batch + zip.',cat:'image',icon:'heic',live:true,kw:'heic heif iphone apple photo jpg png webp convert'},
+ {id:'synthid',name:'SynthID & Metadata Cleaner',desc:'Clear image metadata; watermarks may remain.',cat:'image',icon:'synthid',live:true,kw:'synthid ai watermark c2pa exif xmp metadata image privacy'},
 ];
-const VIEWS=['home','resize','img2pdf','pdf2img','merge','split','compress','sign','crop','mark','meta','qr','palette','anything'];
-const HOSTED=window.TOOLBOX_BUILT===true; // set by scripts/build.sh when the real converter is built
+const VIEWS=['home','resize','img2pdf','pdf2img','merge','split','compress','sign','crop','mark','meta','qr','palette','heic','synthid','anything'];
+const APP_ASSETS={
+ resize:{css:['assets/resize.css'],js:'assets/resize.js'},
+ img2pdf:{css:['assets/img2pdf.css'],js:'assets/img2pdf.js'},
+ pdf2img:{css:['assets/pdf2img.css'],js:'assets/pdf2img.js'},
+ merge:{css:['assets/tool.css','assets/apps.css'],js:'assets/apps/merge.js'},
+ split:{css:['assets/tool.css','assets/apps.css'],js:'assets/apps/split.js'},
+ compress:{css:['assets/tool.css','assets/apps.css'],js:'assets/apps/compress.js'},
+ sign:{css:['assets/tool.css','assets/apps.css'],js:'assets/apps/sign.js'},
+ crop:{css:['assets/tool.css','assets/apps.css'],js:'assets/apps/crop.js'},
+ mark:{css:['assets/tool.css','assets/apps.css'],js:'assets/apps/mark.js'},
+ meta:{css:['assets/tool.css','assets/apps.css'],js:'assets/apps/meta.js'},
+ qr:{css:['assets/tool.css','assets/apps.css'],js:'assets/apps/qr.js'},
+ palette:{css:['assets/tool.css','assets/apps.css'],js:'assets/apps/palette.js'},
+ heic:{css:['assets/tool.css','assets/apps.css'],js:'assets/apps/heic.js'},
+ anything:{css:['assets/tool.css','assets/apps.css'],js:'assets/apps/anything.js'},
+ synthid:{css:['assets/synthid.css'],js:'assets/synthid.js'},
+};
+const _loadedCss={},_loadedApps={};
+function loadCss(p){
+  if(_loadedCss[p])return _loadedCss[p];
+  _loadedCss[p]=new Promise(res=>{
+    const el=document.createElement('link');el.rel='stylesheet';el.href=assetUrl(p);
+    el.onload=el.onerror=res;document.head.appendChild(el);
+  });
+  return _loadedCss[p];
+}
+function loadScript(p){
+  return new Promise((res,rej)=>{
+    const el=document.createElement('script');el.src=assetUrl(p);
+    el.onload=res;el.onerror=()=>{el.remove();rej(new Error('Failed to load '+p));};
+    document.head.appendChild(el);
+  });
+}
+function ensureApp(id){
+  const spec=APP_ASSETS[id];
+  if(!spec)return Promise.resolve();
+  if(_loadedApps[id])return _loadedApps[id];
+  const el=document.getElementById('view-'+id);
+  const app=APPS.find(a=>a.id===id);
+  const isTv=el&&el.classList.contains('tv');
+  if(isTv&&!el.children.length)el.innerHTML=`<div class="wrap"><div class="win app-loading">Loading ${esc(app?.name||'app')}…</div></div>`;
+  const p=Promise.all([...spec.css.map(loadCss),loadScript(spec.js)]);
+  _loadedApps[id]=p;
+  p.catch(()=>{delete _loadedApps[id];if(el)el.innerHTML=`<div class="wrap"><div class="win app-loading">Couldn't load ${esc(app?.name||'app')}. Check your connection and refresh.</div></div>`;});
+  return p;
+}
 let cat='all',current='home';
 const svg=k=>`<svg viewBox="0 0 64 64" fill="none" stroke="#000" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">${I[k]}</svg>`;
 
@@ -40,11 +90,13 @@ function draw(){
   const q=$('#q').value.trim().toLowerCase();
   const list=APPS.filter(a=>(cat==='all'||a.cat===cat)&&(!q||(a.name+' '+a.desc+' '+a.kw+' '+a.cat).toLowerCase().includes(q)))
     .sort((a,b)=>(b.live?1:0)-(a.live?1:0));
-  $('#count').textContent=`${APPS.filter(a=>a.live).length} LIVE · ${APPS.length} TOTAL`;
+  const liveCount=APPS.filter(a=>a.live).length,soonCount=APPS.length-liveCount;
+  $('#count').textContent=(q||cat!=='all')?`${list.length} OF ${APPS.length} SHOWN`:`${liveCount} LIVE${soonCount?` · ${soonCount} SOON`:''} · ${APPS.length} TOTAL`;
+  const fn=$('#footerNote');if(fn)fn.textContent=soonCount?`${liveCount} tools live · ${soonCount} coming soon`:`All ${liveCount} tools run locally in your browser`;
   $('#appsGrid').innerHTML=list.length?list.map(a=>{
     const inner=`<div class="titlebar"><i></i><span>${a.cat.toUpperCase()}</span></div><div class="ico">${svg(a.icon)}</div>
       <div class="txt"><b>${a.name}</b><p>${a.desc}</p></div>
-      <div class="foot"><span>${a.live?'Open ↗':'On the roadmap'}</span><span class="pill ${a.live?'live':''}">${a.live?'LIVE':'SOON'}</span></div>`;
+      <div class="foot"><span>${a.live?'Open ↗':'Coming soon'}</span><span class="pill ${a.live?'live':''}">${a.live?'LIVE':'SOON'}</span></div>`;
     return a.live?`<button type="button" class="app live" data-open="${a.id}">${inner}</button>`:`<div class="app soon" data-soon="${a.name}">${inner}</div>`;
   }).join(''):`<div class="none">No apps match “${esc($('#q').value)}”. Maybe that's the next one to build.</div>`;
 }
@@ -66,23 +118,42 @@ function renderRecent(){
   $('#recent').innerHTML=list.map(a=>`<button type="button" data-open="${a.id}">${a.name} ↗</button>`).join('');
 }
 function remember(id){try{const r=JSON.parse(localStorage.getItem('toolbox_recent')||'[]').filter(x=>x!==id);r.unshift(id);localStorage.setItem('toolbox_recent',JSON.stringify(r.slice(0,4)));}catch(e){}renderRecent();}
-$('#quick').innerHTML=['resize','img2pdf','anything','pdf2img'].map(id=>APPS.find(a=>a.id===id)).map(a=>
-  a.live?`<button type="button" data-open="${a.id}">${a.name} <span>↗</span></button>`:`<button type="button" data-soon="${a.name}">${a.name} <span>soon</span></button>`).join('');
+$('#quick').innerHTML=['resize','img2pdf','synthid','pdf2img','heic'].map(id=>APPS.find(a=>a.id===id)).map(a=>{
+  const label=a.id==='resize'?'Photo Resizer (custom)':a.id==='synthid'?'BYPASS AI':a.name;
+  return a.live?`<button type="button" data-open="${a.id}"><span class="quick-label">${label}</span><span>↗</span></button>`:`<button type="button" data-soon="${a.name}"><span class="quick-label">${label}</span><span>soon</span></button>`;
+}).join('');
+
+/* ---------- mobile menu ---------- */
+const bar=$('.menubar'),navToggle=$('#navToggle');
+function setNav(open){if(!bar||!navToggle)return;bar.classList.toggle('nav-open',open);navToggle.setAttribute('aria-expanded',String(open));}
+if(navToggle)navToggle.onclick=e=>{e.stopPropagation();setNav(!bar.classList.contains('nav-open'));};
+document.addEventListener('click',e=>{if(bar?.classList.contains('nav-open')&&!bar.contains(e.target))setNav(false);});
 
 /* ---------- views ---------- */
 function show(id,push=true){
   if(!VIEWS.includes(id))id='home';
-  if(id==='anything'&&HOSTED){location.href='convert/index.html';return;} // real converter is its own page on the live site
-  current=id;
-  VIEWS.forEach(v=>{document.getElementById('view-'+v).hidden=v!==id;});
+  current=id;setNav(false);
+  document.body.classList.toggle('in-app',id!=='home');
   const app=APPS.find(a=>a.id===id);
   $('#back').hidden=id==='home';$('#crumb').hidden=id==='home';
   if(app)$('#crumb').textContent=app.name;
   document.title=app?app.name+' · Toolbox':'Toolbox · Every little app in one place';
-  setCat(cat);
-  window.scrollTo(0,0);
+  const reveal=()=>{
+    if(current!==id)return;
+    VIEWS.forEach(v=>{document.getElementById('view-'+v).hidden=v!==id;});
+    setCat(cat);
+    window.scrollTo(0,0);
+  };
+  if(APP_ASSETS[id]&&!_loadedApps[id]){
+    VIEWS.forEach(v=>{document.getElementById('view-'+v).hidden=v!==id;});
+    const el=document.getElementById('view-'+id);
+    if(el&&!el.classList.contains('tv'))el.style.visibility='hidden';
+    ensureApp(id).then(()=>{if(el)el.style.visibility='';reveal();},()=>{if(el)el.style.visibility='';});
+  }else{
+    reveal();
+  }
   if(push){try{history.pushState({v:id},'',id==='home'?location.pathname+location.search:'#/'+id);}catch(e){}}
-  if(app)remember(id);
+  if(app&&app.live)remember(id);
 }
 function route(){const m=location.hash.match(/^#\/([\w-]+)/);show(m?m[1]:'home',false);}
 window.addEventListener('popstate',route);
@@ -100,6 +171,7 @@ document.addEventListener('click',e=>{
   if(sc){e.preventDefault();if(current!=='home')show('home');requestAnimationFrame(()=>scrollToEl($(sc.dataset.scroll)));}
 });
 document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&bar?.classList.contains('nav-open')){setNav(false);return;}
   if(e.key==='Escape'&&current!=='home'){show('home');return;}
   if(e.key==='/'&&current==='home'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus();}
 });
