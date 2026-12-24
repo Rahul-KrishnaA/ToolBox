@@ -52,10 +52,24 @@
           <p>A drawer of small, honest apps for resizing, converting and fixing files. Everything runs <u>right in your
               browser</u>, so your files never get uploaded.</p>
         </div>
-        <picture>
-          <source srcset="assets/mascot.webp" type="image/webp">
-          <img class="mascot" src="assets/mascot.png" width="600" height="562" alt="Toolbox mascot" decoding="async">
-        </picture>
+        <div class="mascot-wrap">
+          <picture>
+            <source srcset="assets/mascot.webp" type="image/webp">
+            <img class="mascot" src="assets/mascot.png" width="600" height="562" alt="Toolbox mascot" decoding="async">
+          </picture>
+          <svg class="mascot-eyes" viewBox="0 0 600 562" aria-hidden="true">
+            <circle class="eye-cover" cx="239" cy="82" r="31"/>
+            <circle class="eye-cover" cx="381" cy="82" r="31"/>
+            <g class="eye-pupil eye-pupil-left">
+              <circle cx="239" cy="82" r="14"/>
+              <circle class="eye-glint" cx="234" cy="77" r="4"/>
+            </g>
+            <g class="eye-pupil eye-pupil-right">
+              <circle cx="381" cy="82" r="14"/>
+              <circle class="eye-glint" cx="376" cy="77" r="4"/>
+            </g>
+          </svg>
+        </div>
       </section>
 
       <h2 class="sec">Quick links</h2>
@@ -598,8 +612,35 @@
 
   <div class="toast" id="toast"></div>
   <script src="assets/build.js"></script>
-  <script src="assets/kit.js"></script>
   <script src="assets/home.js"></script>
+  <script>
+    (() => {
+      const wrap = document.querySelector('.mascot-wrap');
+      const eyes = document.querySelector('.mascot-eyes');
+      if (!wrap || !eyes) return;
+      let frame = 0;
+      const move = (x, y) => {
+        frame = 0;
+        const r = wrap.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const dx = (x - r.left) / r.width - .5;
+        const dy = (y - r.top) / r.height - .5;
+        const length = Math.hypot(dx, dy) || 1;
+        const amount = 12 * Math.min(1, length * 2);
+        const tx = dx / length * amount;
+        const ty = dy / length * amount;
+        eyes.querySelectorAll('.eye-pupil').forEach(pupil =>
+          pupil.setAttribute('transform', `translate(${tx.toFixed(2)} ${ty.toFixed(2)})`));
+      };
+      window.addEventListener('pointermove', e => {
+        if (frame) return;
+        frame = requestAnimationFrame(() => move(e.clientX, e.clientY));
+      }, { passive: true });
+      document.documentElement.addEventListener('mouseleave', () =>
+        eyes.querySelectorAll('.eye-pupil').forEach(pupil =>
+          pupil.setAttribute('transform', 'translate(0 0)')));
+    })();
+  </script>
 </body>
 
 </html>

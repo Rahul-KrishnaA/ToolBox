@@ -46,48 +46,36 @@ function tvMessage(el,title,msg){el.hidden=false;el.innerHTML=`<div class="head"
 /* run a callback whenever the view becomes visible */
 function tvOnShow(sc,fn){new MutationObserver(()=>{if(sc.on())fn();}).observe(sc.root,{attributes:true,attributeFilter:['hidden']});if(sc.on())fn();}
 
-/* ---------- trusted libraries: copied into assets/vendor by the deploy build, CDN as fallback ---------- */
+/* ---------- trusted libraries: copied into assets/vendor by the deploy build ---------- */
 const _libs={};
-function loadGlobal(name,srcs){
+function loadGlobal(name,src){
   if(window[name])return Promise.resolve(window[name]);
   if(_libs[name])return _libs[name];
   const p=(async()=>{
-    for(const s of srcs){
-      try{
-        await new Promise((res,rej)=>{const el=document.createElement('script');el.src=s;el.onload=res;el.onerror=()=>{el.remove();rej(new Error(s));};document.head.appendChild(el);});
-        if(window[name])return window[name];
-      }catch(e){}
-    }
+    await new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.onload=res;el.onerror=()=>{el.remove();rej(new Error(src));};document.head.appendChild(el);});
+    if(window[name])return window[name];
     throw new Error(name+' could not load');
   })();
   _libs[name]=p;p.catch(()=>{delete _libs[name];});
   return p;
 }
 const assetUrl=p=>(window.TOOLBOX_ASSETS&&window.TOOLBOX_ASSETS[p])||p;
-const PDFJS_VERSION='4.10.38';
 let _pdfjs=null;
 function getPdfJs(){
   if(!_pdfjs){
     _pdfjs=(async()=>{
-      const srcs=[['assets/vendor/pdfjs/pdf.min.mjs','assets/vendor/pdfjs/pdf.worker.min.mjs'],
-        [`https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build/pdf.min.mjs`,`https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build/pdf.worker.min.mjs`]];
-      let last;
-      for(const [lib,worker] of srcs){
-        try{
-          const lu=new URL(lib,location.href).href,wu=new URL(worker,location.href).href,m=await import(lu);
-          m.GlobalWorkerOptions.workerSrc=new URL(wu).origin===location.origin?wu:URL.createObjectURL(new Blob([`import ${JSON.stringify(wu)};`],{type:'text/javascript'}));
-          return m;
-        }catch(e){last=e;}
-      }
-      throw last||new Error('pdf.js could not load');
+      const lib='assets/vendor/pdfjs/pdf.min.mjs',worker='assets/vendor/pdfjs/pdf.worker.min.mjs';
+      const lu=new URL(assetUrl(lib),location.href).href,wu=new URL(assetUrl(worker),location.href).href,m=await import(lu);
+      m.GlobalWorkerOptions.workerSrc=wu;
+      return m;
     })();
     _pdfjs.catch(()=>{_pdfjs=null;});
   }
   return _pdfjs;
 }
-const pdfLib=()=>loadGlobal('PDFLib',['assets/vendor/pdf-lib/pdf-lib.min.js','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js']);
-const qrLib=()=>loadGlobal('qrcode',['assets/vendor/qrcode/qrcode.js','https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js']);
-const heicLib=()=>loadGlobal('heic2any',['assets/vendor/heic2any/heic2any.min.js','https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js']);
+const pdfLib=()=>loadGlobal('PDFLib',assetUrl('assets/vendor/pdf-lib/pdf-lib.min.js'));
+const qrLib=()=>loadGlobal('qrcode',assetUrl('assets/vendor/qrcode/qrcode.js'));
+const heicLib=()=>loadGlobal('heic2any',assetUrl('assets/vendor/heic2any/heic2any.min.js'));
 /* render a pdf.js page onto a white canvas */
 async function renderPdfPage(page,scale){
   const base=page.getViewport({scale:1});

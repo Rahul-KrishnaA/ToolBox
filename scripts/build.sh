@@ -47,8 +47,9 @@ fi
 
 echo "==> Building Convert Anything from p2r3/convert ($CONVERT_REF)"
 if ! command -v bun > /dev/null 2>&1; then
-  curl -fsSL https://bun.sh/install | bash > /dev/null
-  export PATH="$HOME/.bun/bin:$PATH"
+  echo "error: Bun is required when ENABLE_P2R3_CONVERT=1" >&2
+  echo "Install Bun using the official installer, then rerun this build." >&2
+  exit 1
 fi
 
 # If the converter fails to build, the rest of the site still deploys

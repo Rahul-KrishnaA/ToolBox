@@ -1,5 +1,8 @@
 /* Dashboard + router. Everything lives on one page; buttons switch views. */
 (()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const assetUrl=p=>(window.TOOLBOX_ASSETS&&window.TOOLBOX_ASSETS[p])||p;
 const I={
  resize:'<rect x="8" y="8" width="48" height="48" stroke-dasharray="5 4"/><rect x="8" y="30" width="26" height="26"/><path d="M38 26l14-14M42 12h10v10"/>',
  toimg:'<path d="M8 6h22l8 8v26H8z"/><rect x="28" y="26" width="28" height="30"/><path d="M31 50l7-7 5 5 4-3 6 5"/>',
@@ -54,6 +57,13 @@ const APP_ASSETS={
  synthid:{css:['assets/synthid.css'],js:'assets/synthid.js'},
 };
 const _loadedCss={},_loadedApps={};
+let _kitLoad=null;
+function loadKit(){
+  if(_kitLoad)return _kitLoad;
+  _kitLoad=loadScript(assetUrl('assets/kit.js'));
+  _kitLoad.catch(()=>{_kitLoad=null;});
+  return _kitLoad;
+}
 function loadCss(p){
   if(_loadedCss[p])return _loadedCss[p];
   _loadedCss[p]=new Promise(res=>{
@@ -77,7 +87,10 @@ function ensureApp(id){
   const app=APPS.find(a=>a.id===id);
   const isTv=el&&el.classList.contains('tv');
   if(isTv&&!el.children.length)el.innerHTML=`<div class="wrap"><div class="win app-loading">Loading ${esc(app?.name||'app')}…</div></div>`;
-  const p=Promise.all([...spec.css.map(loadCss),loadScript(spec.js)]);
+  const p=(async()=>{
+    await loadKit();
+    await Promise.all([...spec.css.map(loadCss),loadScript(spec.js)]);
+  })();
   _loadedApps[id]=p;
   p.catch(()=>{delete _loadedApps[id];if(el)el.innerHTML=`<div class="wrap"><div class="win app-loading">Couldn't load ${esc(app?.name||'app')}. Check your connection and refresh.</div></div>`;});
   return p;
@@ -174,6 +187,17 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&bar?.classList.contains('nav-open')){setNav(false);return;}
   if(e.key==='Escape'&&current!=='home'){show('home');return;}
   if(e.key==='/'&&current==='home'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus();}
+});
+let hoverPrefetch=null;
+document.addEventListener('pointerover',e=>{
+  const link=e.target.closest('[data-open]');
+  if(!link||link.dataset.open==='home'||hoverPrefetch===link)return;
+  hoverPrefetch=link;
+  ensureApp(link.dataset.open);
+},{passive:true});
+document.addEventListener('focusin',e=>{
+  const link=e.target.closest('[data-open]');
+  if(link&&link.dataset.open!=='home')ensureApp(link.dataset.open);
 });
 
 renderRecent();draw();route();

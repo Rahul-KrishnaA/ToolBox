@@ -11,7 +11,7 @@
 [hidden]{display:none!important}
 html,body{margin:0}
 body{background:#f3f3f3;color:var(--k);font-family:var(--body);font-size:14px;line-height:1.45;padding-bottom:84px;position:relative;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 18% 12%,rgba(255,255,255,.78),transparent 48%),radial-gradient(circle at 82% 80%,rgba(255,255,255,.68),transparent 50%),var(--dither);filter:blur(.6px);opacity:.9}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 18% 12%,rgba(255,255,255,.78),transparent 48%),radial-gradient(circle at 82% 80%,rgba(255,255,255,.68),transparent 50%),var(--dither);opacity:.9}
 ::selection{background:#000;color:#fff}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
