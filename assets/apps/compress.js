@@ -31,15 +31,15 @@ const LEVELS={extreme:[72,.45],recommended:[110,.62],less:[150,.78]};
 const LADDER=[[150,.78],[130,.7],[110,.62],[96,.55],[85,.48],[72,.42],[60,.36],[50,.3],[40,.25]];
 const DEF={lv:'recommended',useT:false,tval:'1',tunit:'MB',gray:false};
 let S=loadSettings('toolbox_compress',DEF);
-const docs=[];let uid=0;const rows=$('[data-rows]'),res=$('[data-result]');
+const docs=[];let uid=0,busy=false;const rows=$('[data-rows]'),res=$('[data-result]');
 tvDrop(sc,addFiles);
 const save=()=>saveSettings('toolbox_compress',S);
 function sync(){
   $$('[data-lv]').forEach(b=>b.classList.toggle('on',b.dataset.lv===S.lv));
   $('[data-useT]').checked=S.useT;$('[data-tval]').value=S.tval;$('[data-tunit]').value=S.tunit;$('[data-gray]').checked=S.gray;
   $$('[data-trow]').forEach(r=>r.hidden=!S.useT);
-  const n=docs.filter(d=>!d.err).length,go=$('[data-go]');go.disabled=!n;
-  go.textContent=n>1?`Compress ${n} PDFs`:'Compress PDF';
+  const n=docs.length,go=$('[data-go]');go.disabled=busy||!n;
+  go.textContent=busy?'Compressing…':n>1?`Compress ${n} PDFs`:'Compress PDF';
 }
 $$('[data-lv]').forEach(b=>b.onclick=()=>{S.lv=b.dataset.lv;save();sync();});
 $('[data-useT]').onchange=e=>{S.useT=e.target.checked;save();sync();};
@@ -87,17 +87,18 @@ async function rebuild(pdf,dpi,q,gray,onPage){
 }
 async function structurePreservingSave(bytes){
   const {PDFDocument}=await pdfLib();
-  const pdf=await PDFDocument.load(bytes,{updateMetadata:false});
+  const pdf=await PDFDocument.load(bytes,{updateMetadata:false,ignoreEncryption:true});
   const saved=await pdf.save({useObjectStreams:true,updateFieldAppearances:false});
   return new Blob([saved],{type:'application/pdf'});
 }
 $('[data-go]').onclick=async()=>{
-  const btn=$('[data-go]');btn.disabled=true;res.hidden=true;
+  if(busy)return;
+  const btn=$('[data-go]');busy=true;btn.disabled=true;res.hidden=true;sync();
   let pdfjs;
   const target=S.useT?Math.max(1,(+S.tval||1)*(S.tunit==='MB'?1048576:1024)):0;
   if(target){
     tvMessage(res,'Loading PDF engine…','This happens once per visit.');
-    try{pdfjs=await getPdfJs();$('[data-note]').hidden=true;res.hidden=true;}catch(e){$('[data-note]').hidden=false;res.hidden=true;btn.disabled=false;return;}
+    try{pdfjs=await getPdfJs();$('[data-note]').hidden=true;res.hidden=true;}catch(e){$('[data-note]').hidden=false;res.hidden=true;busy=false;sync();return;}
   }
   for(const d of docs){
     d.err='';d.out=null;
@@ -105,7 +106,9 @@ $('[data-go]').onclick=async()=>{
       if(!target){
         d.status='Structure-preserving re-save';
         draw();
-        const saved=await structurePreservingSave(d.bytes);
+        let saved;
+        try{saved=await structurePreservingSave(d.bytes);}
+        catch(e){d.status='';d.out={blob:new Blob([d.bytes],{type:'application/pdf'}),name:baseName(d.name)+'_compressed.pdf',kept:true,method:'structure-preserving re-save'};d.err='The structure-preserving re-save could not read or process this PDF; original retained.';draw();continue;}
         d.status='';
         const name=baseName(d.name)+'_compressed.pdf';
         if(saved.size<d.size){d.out={blob:saved,name,method:'structure-preserving re-save'};}
@@ -113,20 +116,35 @@ $('[data-go]').onclick=async()=>{
         draw();
         continue;
       }
+      d.status='Structure-preserving re-save';
+      draw();
+      let structure=null;
+      try{
+        const saved=await structurePreservingSave(d.bytes);
+        if(saved.size<d.size)structure=saved;
+        if(structure&&structure.size<=target){d.status='';d.out={blob:structure,name:baseName(d.name)+'_compressed.pdf',method:'structure-preserving re-save'};draw();continue;}
+      }catch(e){}
+      d.status='';
+      if(!pdfjs){
+        tvMessage(res,'Loading PDF engine…','This happens once per visit.');
+        try{pdfjs=await getPdfJs();$('[data-note]').hidden=true;res.hidden=true;}catch(e){$('[data-note]').hidden=false;res.hidden=true;busy=false;sync();return;}
+      }
       const pdf=await pdfjs.getDocument({data:d.bytes.slice()}).promise;
-      const tries=LADDER.slice(Math.max(0,LADDER.findIndex(([dpi])=>dpi<=LEVELS[S.lv][0])));
-      let best=null;
+      const tries=target?LADDER.slice(Math.max(0,LADDER.findIndex(([dpi])=>dpi<=LEVELS[S.lv][0]))):[LEVELS[S.lv]];
+      let raster=null;
       for(let t=0;t<tries.length;t++){
         const [dpi,q]=tries[t];
         const pages=await rebuild(pdf,dpi,q,S.gray,i=>{d.status=`page ${i}/${pdf.numPages}${tries.length>1?` · try ${t+1}`:''}`;draw();});
         const blob=buildPDF(pages,baseName(d.name));
-        if(!best||blob.size<best.size)best=blob;
+        if(!raster||blob.size<raster.size)raster=blob;
         if(blob.size<=target)break;
       }
       pdf.destroy();
       const name=baseName(d.name)+'_compressed.pdf';
-      if(best.size>=d.size){d.out={blob:new Blob([d.bytes],{type:'application/pdf'}),name,kept:true,method:'rasterized compression'};d.err=target&&d.size>target?'Rasterized compression could not beat or fit the original; original retained.':'Rasterized compression could not beat the original; original retained.';}
-      else{d.out={blob:best,name};if(target&&best.size>target)d.err=`Smallest possible was ${fmt(best.size)}, still over the limit.`;}
+      let best=structure;
+      if(raster&&(!best||raster.size<best.size))best=raster;
+      if(!best||best.size>=d.size){d.out={blob:new Blob([d.bytes],{type:'application/pdf'}),name,kept:true,method: raster?'rasterized compression':'structure-preserving re-save'};d.err='Compression could not beat the original; original retained.';}
+      else{d.out={blob:best,name,method:best===structure?'structure-preserving re-save':'rasterized compression'};if(target&&best.size>target)d.err=`Smallest possible was ${fmt(best.size)}, still over the limit.`;}
     }catch(e){d.err=e?.name==='PasswordException'?'Password-protected. Unlock it first.':'Couldn\'t read this PDF.';}
     d.status='';draw();
   }
@@ -138,7 +156,7 @@ $('[data-go]').onclick=async()=>{
     const all=async()=>done.length===1?download(done[0].out.blob,done[0].out.name):download(await makeZip(done.map(d=>({name:d.out.name,blob:d.out.blob}))),'compressed-pdfs.zip');
     res.querySelector('[data-all]').onclick=all;await all();
   }
-  btn.disabled=false;sync();
+  busy=false;sync();
 };
 sync();draw();
 })();
