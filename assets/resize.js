@@ -183,7 +183,7 @@ function cardHTML(it){
       const ratio=Math.min(1,r.blob.size/r.target);
       meter=`<div class="meter ${r.missed?'miss':''}"><i style="width:${(ratio*100).toFixed(1)}%"></i></div>`;
       note=r.missed?`<div class="note warn">Couldn't get under ${fmt(r.target)}. ${r.type==='image/png'?'PNG is lossless; try JPG or WebP.':'Allow fewer pixels, or pick a bigger size.'}</div>`
-        :`<div class="note ok">✓ Under ${fmt(r.target)}${r.shrunk?' · pixels reduced to fit':''}</div>`;
+        :`<div class="note ok">✓ Under ${fmt(r.target)}${r.shrunk?` · pixels reduced from ${it.w}×${it.h} to ${r.w}×${r.h} to fit — review output`:''}</div>`;
     }
   }
   if(it.status==='error')note=`<div class="note err">${esc(it.err||'Something went wrong')}</div>`;

@@ -90,6 +90,10 @@ function ensureApp(id){
   const p=(async()=>{
     await loadKit();
     await Promise.all([...spec.css.map(loadCss),loadScript(spec.js)]);
+    setTimeout(()=>{
+      if(['pdf2img','merge','split','compress','sign','anything'].includes(id)&&typeof getPdfJs==='function')getPdfJs().catch(()=>{});
+      if(['merge','split','sign'].includes(id)&&typeof pdfLib==='function')pdfLib().catch(()=>{});
+    },50);
   })();
   _loadedApps[id]=p;
   p.catch(()=>{delete _loadedApps[id];if(el)el.innerHTML=`<div class="wrap"><div class="win app-loading">Couldn't load ${esc(app?.name||'app')}. Check your connection and refresh.</div></div>`;});
@@ -132,7 +136,7 @@ function renderRecent(){
 }
 function remember(id){try{const r=JSON.parse(localStorage.getItem('toolbox_recent')||'[]').filter(x=>x!==id);r.unshift(id);localStorage.setItem('toolbox_recent',JSON.stringify(r.slice(0,4)));}catch(e){}renderRecent();}
 $('#quick').innerHTML=['resize','img2pdf','synthid','pdf2img','heic'].map(id=>APPS.find(a=>a.id===id)).map(a=>{
-  const label=a.id==='resize'?'Photo Resizer (custom)':a.id==='synthid'?'BYPASS AI':a.name;
+  const label=a.id==='resize'?'Photo Resizer (custom)':a.id==='synthid'?'Strip metadata':a.name;
   return a.live?`<button type="button" data-open="${a.id}"><span class="quick-label">${label}</span><span>↗</span></button>`:`<button type="button" data-soon="${a.name}"><span class="quick-label">${label}</span><span>soon</span></button>`;
 }).join('');
 
@@ -165,10 +169,15 @@ function show(id,push=true){
   }else{
     reveal();
   }
-  if(push){try{history.pushState({v:id},'',id==='home'?location.pathname+location.search:'#/'+id);}catch(e){}}
+  if(push){try{history.pushState({v:id},'',id==='home'?'/':`/${id}`);}catch(e){}}
   if(app&&app.live)remember(id);
 }
-function route(){const m=location.hash.match(/^#\/([\w-]+)/);show(m?m[1]:'home',false);}
+function route(){
+  const hash=location.hash.match(/^#\/([\w-]+)/);
+  const path=location.pathname.match(/^\/([a-z0-9-]+)\/?$/i);
+  const id=hash?hash[1]:path&&VIEWS.includes(path[1])?path[1]: 'home';
+  show(id,false);
+}
 window.addEventListener('popstate',route);
 window.addEventListener('hashchange',route);
 

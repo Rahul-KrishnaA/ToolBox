@@ -5,4 +5,19 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url><loc>https://toolboxxes.vercel.app/resize</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolboxxes.vercel.app/img2pdf</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolboxxes.vercel.app/anything</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolboxxes.vercel.app/pdf2img</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolboxxes.vercel.app/merge</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolboxxes.vercel.app/split</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolboxxes.vercel.app/compress</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolboxxes.vercel.app/sign</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolboxxes.vercel.app/crop</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolboxxes.vercel.app/mark</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolboxxes.vercel.app/meta</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolboxxes.vercel.app/qr</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolboxxes.vercel.app/palette</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolboxxes.vercel.app/heic</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolboxxes.vercel.app/synthid</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

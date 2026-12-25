@@ -30,8 +30,9 @@ root.innerHTML=tvShell({
      <div class="bar" data-bar hidden><div class="stat" data-stat></div><div class="tools"><button type="button" class="tool" data-clear>Remove</button></div></div>
      <div class="cards" data-cards></div><div class="result" data-result hidden></div>`
 });
-const DEF={mode:'range',rk:'custom',ranges:'',every:'2',mergeall:false,sep:false};
+const DEF={mode:'range',rk:'custom',ranges:'1-',every:'2',mergeall:false,sep:false};
 let S=loadSettings('toolbox_split',DEF);
+if(!S.ranges.trim()){S.ranges='1-';saveSettings('toolbox_split',S);}
 let doc=null;const sel=new Set();
 const cards=$('[data-cards]'),res=$('[data-result]');
 tvDrop(sc,files=>{const f=files.find(isPdf);if(f)load(f);else toast('That isn\'t a PDF');});

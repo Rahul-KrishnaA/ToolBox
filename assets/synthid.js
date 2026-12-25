@@ -170,7 +170,7 @@
       <div class="info"><b>${esc(name)}</b><span class="mono">${summary}</span></div>
       <div class="acts"><button class="btn primary" data-dl>Download again</button></div>`;
             R.querySelector('[data-dl]').onclick = () => download(blob, name);
-            download(blob, name); toast('Images re-encoded');
+            toast('Images re-encoded — download ready');
         } catch (e) {
             $('#result').hidden = false;
             $('#result').innerHTML = `<div class="info"><b>Something went wrong</b><span class="mono">${esc(e.message || e)}</span></div>`;

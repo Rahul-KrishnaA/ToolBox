@@ -4,6 +4,23 @@
   "installCommand": "echo 'no install step needed'",
   "buildCommand": "bash scripts/build.sh",
   "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/resize", "destination": "/resize/index.html" },
+    { "source": "/img2pdf", "destination": "/img2pdf/index.html" },
+    { "source": "/anything", "destination": "/anything/index.html" },
+    { "source": "/pdf2img", "destination": "/pdf2img/index.html" },
+    { "source": "/merge", "destination": "/merge/index.html" },
+    { "source": "/split", "destination": "/split/index.html" },
+    { "source": "/compress", "destination": "/compress/index.html" },
+    { "source": "/sign", "destination": "/sign/index.html" },
+    { "source": "/crop", "destination": "/crop/index.html" },
+    { "source": "/mark", "destination": "/mark/index.html" },
+    { "source": "/meta", "destination": "/meta/index.html" },
+    { "source": "/qr", "destination": "/qr/index.html" },
+    { "source": "/palette", "destination": "/palette/index.html" },
+    { "source": "/heic", "destination": "/heic/index.html" },
+    { "source": "/synthid", "destination": "/synthid/index.html" }
+  ],
   "headers": [
     {
       "source": "/convert/(.*)",
@@ -43,7 +60,8 @@
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" }
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; media-src 'self' blob: data:; worker-src 'self' blob:;" }
       ]
     }
   ]

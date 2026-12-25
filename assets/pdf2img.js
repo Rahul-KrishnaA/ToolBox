@@ -214,7 +214,8 @@ $('#convert').onclick=async()=>{
     const all=async()=>{if(outs.length===1)download(outs[0].blob,outs[0].name);else download(await makeZip(outs.map(o=>({name:o.name,blob:o.blob}))),zipName);};
     R.querySelector('[data-all]').onclick=all;
     R.querySelectorAll('[data-one]').forEach(b=>b.onclick=()=>{const o=outs[+b.dataset.one];download(o.blob,o.name);});
-    await all();toast(outs.length>1?'Zipped '+outs.length+' images':'Image ready');
+    if(outs.length>1)toast(`${outs.length} images ready · ${fmt(total)} uncompressed output`);
+    else toast('Image ready');
   }catch(e){$('#result').hidden=false;$('#result').innerHTML=`<div class="head"><div class="info"><b class="t">Something went wrong</b><span class="mono">${esc(e.message||String(e))}</span></div></div>`;}
   btn.disabled=false;updateButton();
 };

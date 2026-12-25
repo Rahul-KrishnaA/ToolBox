@@ -42,6 +42,7 @@ cp heic/package/LICENSE "$V/heic2any/LICENSE.txt" 2>/dev/null || true
 if [ "${ENABLE_P2R3_CONVERT:-0}" != "1" ]; then
   echo "==> Using built-in Convert Anything (set ENABLE_P2R3_CONVERT=1 to build p2r3/convert instead)"
   node "$ROOT/scripts/hash-assets.mjs" "$OUT"
+  node "$ROOT/scripts/app-pages.mjs" "$OUT"
   exit 0
 fi
 
@@ -71,3 +72,4 @@ else
 fi
 
 node "$ROOT/scripts/hash-assets.mjs" "$OUT"
+node "$ROOT/scripts/app-pages.mjs" "$OUT"

@@ -60,7 +60,7 @@ function draw(){
   $('.wt').textContent=docs.length?`PDFs (${docs.length})`:'PDFs';
   rows.innerHTML=docs.map(d=>`<div class="line" data-id="${d.id}"><span class="nm" title="${esc(d.name)}">${esc(d.name)}</span>
     <span class="mono">${fmt(d.size)}${d.out?` → <b>${fmt(d.out.blob.size)}</b>`:''}</span>
-    ${d.out?`<span class="delta">${d.out.kept?'kept':'−'+Math.max(0,Math.round((1-d.out.blob.size/d.size)*100))+'%'}</span><button type="button" class="tool" data-dl="${d.id}">Download</button>`:''}
+    ${d.out?`<span class="delta" title="${esc(d.out.method||'compression')}">${d.out.kept?(d.out.method||'retained'):'−'+Math.max(0,Math.round((1-d.out.blob.size/d.size)*100))+'%'}</span><button type="button" class="tool" data-dl="${d.id}">Download</button>`:''}
     ${d.status?`<span class="mono">${esc(d.status)}</span>`:''}
     <button type="button" class="tool" data-rm="${d.id}" title="Remove">✕</button>${d.err?`<div class="err" style="width:100%;padding:0">${esc(d.err)}</div>`:''}</div>`).join('');
   sync();
@@ -83,6 +83,12 @@ async function rebuild(pdf,dpi,q,gray,onPage){
   }
   return pages;
 }
+async function structurePreservingSave(bytes){
+  const {PDFDocument}=await pdfLib();
+  const pdf=await PDFDocument.load(bytes,{updateMetadata:false});
+  const saved=await pdf.save({useObjectStreams:true,updateFieldAppearances:false});
+  return new Blob([saved],{type:'application/pdf'});
+}
 $('[data-go]').onclick=async()=>{
   const btn=$('[data-go]');btn.disabled=true;res.hidden=true;
   let pdfjs;
@@ -92,19 +98,30 @@ $('[data-go]').onclick=async()=>{
   for(const d of docs){
     d.err='';d.out=null;
     try{
+      if(!target){
+        d.status='Structure-preserving re-save';
+        draw();
+        const saved=await structurePreservingSave(d.bytes);
+        d.status='';
+        const name=baseName(d.name)+'_compressed.pdf';
+        if(saved.size<d.size){d.out={blob:saved,name,method:'structure-preserving re-save'};}
+        else{d.out={blob:new Blob([d.bytes],{type:'application/pdf'}),name,kept:true,method:'structure-preserving re-save'};d.err='The structure-preserving re-save could not beat the original size; original retained.';}
+        draw();
+        continue;
+      }
       const pdf=await pdfjs.getDocument({data:d.bytes.slice()}).promise;
-      const tries=target?LADDER.slice(Math.max(0,LADDER.findIndex(([dpi])=>dpi<=LEVELS[S.lv][0]))):[LEVELS[S.lv]];
+      const tries=LADDER.slice(Math.max(0,LADDER.findIndex(([dpi])=>dpi<=LEVELS[S.lv][0])));
       let best=null;
       for(let t=0;t<tries.length;t++){
         const [dpi,q]=tries[t];
         const pages=await rebuild(pdf,dpi,q,S.gray,i=>{d.status=`page ${i}/${pdf.numPages}${tries.length>1?` · try ${t+1}`:''}`;draw();});
         const blob=buildPDF(pages,baseName(d.name));
         if(!best||blob.size<best.size)best=blob;
-        if(!target||blob.size<=target)break;
+        if(blob.size<=target)break;
       }
       pdf.destroy();
       const name=baseName(d.name)+'_compressed.pdf';
-      if(best.size>=d.size){d.out={blob:new Blob([d.bytes],{type:'application/pdf'}),name,kept:true};d.err=target&&d.size>target?'Couldn\'t get it under the limit; it\'s already as small as this method can make it.':'Already well compressed, kept the original.';}
+      if(best.size>=d.size){d.out={blob:new Blob([d.bytes],{type:'application/pdf'}),name,kept:true,method:'rasterized compression'};d.err=target&&d.size>target?'Rasterized compression could not beat or fit the original; original retained.':'Rasterized compression could not beat the original; original retained.';}
       else{d.out={blob:best,name};if(target&&best.size>target)d.err=`Smallest possible was ${fmt(best.size)}, still over the limit.`;}
     }catch(e){d.err=e?.name==='PasswordException'?'Password-protected. Unlock it first.':'Couldn\'t read this PDF.';}
     d.status='';draw();
