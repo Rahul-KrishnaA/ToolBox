@@ -52,8 +52,10 @@ async function addFiles(files){
   const ok=files.filter(isPdf);if(!ok.length){toast('Those aren\'t PDFs');return;}
   for(const f of ok)docs.push({id:++uid,file:f,name:f.name,size:f.size,bytes:new Uint8Array(await f.arrayBuffer())});
   res.hidden=true;draw();
-  tvMessage(res,'Loading PDF engine…','This happens once per visit.');
-  getPdfJs().then(()=>{$('[data-note]').hidden=true;if(res.textContent.includes('Loading PDF engine'))res.hidden=true;},()=>{$('[data-note]').hidden=false;res.hidden=true;});
+  if(S.useT){
+    tvMessage(res,'Loading PDF engine…','This happens once per visit.');
+    getPdfJs().then(()=>{$('[data-note]').hidden=true;if(res.textContent.includes('Loading PDF engine'))res.hidden=true;},()=>{$('[data-note]').hidden=false;res.hidden=true;});
+  }
 }
 function draw(){
   $('.drop').classList.toggle('compact',docs.length>0);
@@ -92,9 +94,11 @@ async function structurePreservingSave(bytes){
 $('[data-go]').onclick=async()=>{
   const btn=$('[data-go]');btn.disabled=true;res.hidden=true;
   let pdfjs;
-  tvMessage(res,'Loading PDF engine…','This happens once per visit.');
-  try{pdfjs=await getPdfJs();$('[data-note]').hidden=true;res.hidden=true;}catch(e){$('[data-note]').hidden=false;res.hidden=true;btn.disabled=false;return;}
   const target=S.useT?Math.max(1,(+S.tval||1)*(S.tunit==='MB'?1048576:1024)):0;
+  if(target){
+    tvMessage(res,'Loading PDF engine…','This happens once per visit.');
+    try{pdfjs=await getPdfJs();$('[data-note]').hidden=true;res.hidden=true;}catch(e){$('[data-note]').hidden=false;res.hidden=true;btn.disabled=false;return;}
+  }
   for(const d of docs){
     d.err='';d.out=null;
     try{
