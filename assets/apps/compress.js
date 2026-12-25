@@ -24,7 +24,7 @@ root.innerHTML=tvShell({
     <div class="go"><button type="button" class="btn primary" data-go disabled>Compress PDF</button></div>`,
   workTitle:'PDFs',
   work:tvDropHTML('Drop PDFs here','or click to choose · several at once is fine','application/pdf,.pdf')+
-    `<div class="notice" data-note hidden><b>Couldn't load the PDF engine.</b> Check your internet connection and try again.</div>
+    `<div class="notice" data-note hidden><b>Couldn't load the PDF engine.</b></div>
      <div class="rows" data-rows></div><div class="result" data-result hidden></div>`
 });
 const LEVELS={extreme:[72,.45],recommended:[110,.62],less:[150,.78]};

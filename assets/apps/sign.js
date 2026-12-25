@@ -20,7 +20,7 @@ root.innerHTML=tvShell({
     <div class="go"><button type="button" class="btn primary" data-go disabled>Download signed PDF</button></div>`,
   workTitle:'Document',
   work:tvDropHTML('Drop a PDF here','or click to choose · one file','application/pdf,.pdf',false)+
-    `<div class="notice" data-note hidden><b>Couldn't load the PDF engine.</b> Check your internet connection and try again.</div>
+    `<div class="notice" data-note hidden><b>Couldn't load the PDF engine.</b></div>
      <div class="pages" data-pages></div><div class="result" data-result hidden></div>`
 });
 let S=loadSettings('toolbox_sign',{sm:'draw',pen:'#111111',name:'',fi:0,white:true});

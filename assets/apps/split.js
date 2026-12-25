@@ -26,7 +26,7 @@ root.innerHTML=tvShell({
     <div class="go"><button type="button" class="btn primary" data-go disabled>Split PDF</button></div>`,
   workTitle:'Pages',
   work:tvDropHTML('Drop a PDF here','or click to choose · one file at a time','application/pdf,.pdf',false)+
-    `<div class="notice" data-note hidden><b>Couldn't load the PDF engine.</b> Check your internet connection and try again.</div>
+    `<div class="notice" data-note hidden><b>Couldn't load the PDF engine.</b></div>
      <div class="bar" data-bar hidden><div class="stat" data-stat></div><div class="tools"><button type="button" class="tool" data-clear>Remove</button></div></div>
      <div class="cards" data-cards></div><div class="result" data-result hidden></div>`
 });
@@ -92,7 +92,7 @@ async function load(f){
   }catch(e){
     doc=null;cards.innerHTML='';$('[data-bar]').hidden=true;
     if(/could not load/i.test(e.message))$('[data-note]').hidden=false;
-    tvMessage(res,'Couldn\'t open this PDF',/encrypt/i.test(e.message)?'It is password-protected. Unlock it first.':/could not load/i.test(e.message)?'Check your internet connection and try again.':'The file may be damaged.');
+    tvMessage(res,'Couldn\'t open this PDF',/encrypt/i.test(e.message)?'It is password-protected. Unlock it first.':/could not load/i.test(e.message)?'Couldn\'t load the PDF engine.':'The file may be damaged.');
     return;
   }
   $('[data-bar]').hidden=false;$('.drop').classList.add('compact');

@@ -20,7 +20,7 @@ root.innerHTML=tvShell({
     <div class="go"><button type="button" class="btn primary" data-go disabled>Convert to JPG</button></div>`,
   workTitle:'HEIC Photos',
   work:tvDropHTML('Drop HEIC photos here','or click to choose · .heic / .heif · batch supported','.heic,.heif,image/heic,image/heif')+
-    `<div class="notice" data-note hidden><b>Couldn't load the HEIC converter.</b> Check your internet connection and try again.</div>
+    `<div class="notice" data-note hidden><b>Couldn't load the HEIC converter.</b></div>
      <div class="bar" data-bar hidden><div class="stat" data-stat></div><div class="tools"><button type="button" class="tool" data-clear>Clear all</button></div></div>
      <div class="cards" data-cards></div><div class="result" data-result hidden></div>`
 });

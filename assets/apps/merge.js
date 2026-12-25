@@ -12,7 +12,7 @@ root.innerHTML=tvShell({
     <div class="go"><button type="button" class="btn primary" data-go disabled>Merge PDFs</button></div>`,
   workTitle:'Files',
   work:tvDropHTML('Drop PDFs here','or click to choose · images become pages too','application/pdf,.pdf,image/*')+
-    `<div class="notice" data-note hidden><b>Couldn't load the PDF engine.</b> Check your internet connection and try again.</div>
+    `<div class="notice" data-note hidden><b>Couldn't load the PDF engine.</b></div>
      <div class="bar" data-bar hidden><div class="stat" data-stat></div><div class="tools"><button type="button" class="tool" data-clear>Clear</button></div></div>
      <div class="cards" data-cards></div><div class="result" data-result hidden></div>`
 });

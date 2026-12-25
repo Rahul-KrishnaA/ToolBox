@@ -30,7 +30,7 @@ root.innerHTML=tvShell({
       <p class="hint">Higher survives scratches and smudges, but makes a denser code.</p></div></details>
     <div class="go"><button type="button" class="btn primary" data-png disabled>Download PNG</button><button type="button" class="btn ghost" data-svg disabled style="width:100%">Download SVG</button><button type="button" class="btn ghost" data-copy disabled style="width:100%;margin-top:8px">Copy image</button></div>`,
   workTitle:'Preview',
-  work:`<div class="notice" data-note hidden><b>Couldn't load the QR engine.</b> Check your internet connection and try again.</div>
+  work:`<div class="notice" data-note hidden><b>Couldn't load the QR engine.</b></div>
     <div class="stage" style="background:#fff;min-height:380px;flex-direction:column;gap:12px;padding:20px"><canvas data-cv style="max-width:100%;image-rendering:pixelated"></canvas><div class="mono" data-info></div></div>`
 });
 const DEF={t:'url',fg:'#000000',bg:'#ffffff',size:1024,margin:4,dots:false,ec:'M',v:{}};
