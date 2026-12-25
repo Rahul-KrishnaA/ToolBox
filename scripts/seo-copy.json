@@ -1,0 +1,2038 @@
+{
+  "site": "Toolbox (toolboxxes.vercel.app)",
+  "baseUrl": "https://toolboxxes.vercel.app",
+  "generated": "2026-12-25",
+  "sourceOfTruth": "Tool inventory taken from the live site's own app registry and nav on 25 Dec 2026. Every claim about behaviour was checked against each app's shipped source and the 24 Dec end-to-end audit.",
+  "volumeSource": "Volume figures are estimates from kwstrends.com (12-month averages) and seodata.dev (Google Ads API), gathered 25 Dec 2026. They are estimates, not measured traffic.",
+  "count": 15,
+  "tools": [
+    {
+      "id": "compress",
+      "name": "Compress PDF",
+      "url": "/compress-pdf",
+      "status": "publish-last",
+      "statusNote": "Compress PDF currently returns the original file unchanged on tight and text PDFs, and reports it as already compressed. Do not publish this page until the tool is fixed. After the fix, re-check the first FAQ answer: a structure-preserving re-save keeps text, so the 'text does not survive' line may need rewording.",
+      "primaryKeyword": "compress pdf",
+      "secondaryKeywords": [
+        "compress pdf to 100kb",
+        "pdf compressor",
+        "reduce pdf file size"
+      ],
+      "title": "Compress a PDF to an exact size, in your browser",
+      "titleLength": 48,
+      "description": "Shrink a PDF toward 200 KB, 500 KB or 1 MB without uploading it. Pages are redrawn on your own device. Best for scans and photo-heavy PDFs.",
+      "descriptionLength": 139,
+      "h1": "Compress a PDF without uploading it",
+      "intro": "Compress PDF redraws each page at a lower resolution and, if you set a size limit, keeps stepping down until the file fits or the settings run out. It all happens in this tab. Because pages become images, the text stops being selectable, so this suits scans, photos and export-heavy PDFs rather than documents you still need to search.",
+      "howto": [
+        "Drop one or more PDFs.",
+        "Pick a level: Extreme, Recommended or Less.",
+        "Optionally tick \"Keep each PDF under a size\" and type a limit, or tap 200 KB, 500 KB, 1 MB, 2 MB or 5 MB.",
+        "Press Compress PDF.",
+        "Download each file, or all of them as a zip."
+      ],
+      "limits": [
+        "Pages are redrawn as images. Text, links and form fields do not survive.",
+        "A PDF that is already tightly compressed may not shrink at all. The app then keeps your original and says so.",
+        "Text-only PDFs, the kind exported from Word, usually get bigger rather than smaller.",
+        "Password-protected PDFs have to be unlocked first.",
+        "Black and white mode makes scans smaller and colour documents ugly."
+      ],
+      "faqs": [
+        {
+          "q": "Does compressing remove the text from my PDF?",
+          "a": "Yes. Each page is redrawn as an image, so afterwards you cannot select, search or copy the text. Keep the original if you need it searchable."
+        },
+        {
+          "q": "How small can a PDF get?",
+          "a": "It depends on what is inside. Scans and photo-heavy PDFs often drop a lot. A text document exported from Word has little to give without losing its text."
+        },
+        {
+          "q": "Why does it say my file was already compressed?",
+          "a": "The app tried its lower settings and none produced a smaller file, so it kept your original rather than hand you a worse copy."
+        },
+        {
+          "q": "Can I compress to exactly 100 KB?",
+          "a": "You can set 100 KB as the limit. The app steps down through its settings until the file is under it, and stops at the lowest setting if that still does not fit."
+        },
+        {
+          "q": "Is my PDF uploaded anywhere?",
+          "a": "No. It is opened and rewritten in your browser."
+        }
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Toolbox Compress PDF",
+          "url": "https://toolboxxes.vercel.app/compress-pdf",
+          "description": "Shrink a PDF toward 200 KB, 500 KB or 1 MB without uploading it. Pages are redrawn on your own device. Best for scans and photo-heavy PDFs.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs in the browser, no installation.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Toolbox",
+            "url": "https://toolboxxes.vercel.app/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does compressing remove the text from my PDF?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Each page is redrawn as an image, so afterwards you cannot select, search or copy the text. Keep the original if you need it searchable."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How small can a PDF get?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It depends on what is inside. Scans and photo-heavy PDFs often drop a lot. A text document exported from Word has little to give without losing its text."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does it say my file was already compressed?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The app tried its lower settings and none produced a smaller file, so it kept your original rather than hand you a worse copy."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I compress to exactly 100 KB?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can set 100 KB as the limit. The app steps down through its settings until the file is under it, and stops at the lowest setting if that still does not fit."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my PDF uploaded anywhere?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. It is opened and rewritten in your browser."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "merge",
+      "name": "Merge PDF",
+      "url": "/merge-pdf",
+      "status": "live",
+      "statusNote": "",
+      "primaryKeyword": "merge pdf",
+      "secondaryKeywords": [
+        "combine pdf",
+        "join pdf files",
+        "merge pdf online free"
+      ],
+      "title": "Merge PDF files in your browser, no upload",
+      "titleLength": 42,
+      "description": "Join several PDFs into one, drag them into order and download. Images become pages too. Nothing is uploaded, so contracts never leave your laptop.",
+      "descriptionLength": 146,
+      "h1": "Merge PDFs into one file",
+      "intro": "Merge PDF takes any number of PDFs, plus JPG and PNG images, and joins them into a single document in the order you set. Drag the cards to reorder, or sort by name. Pages are copied as they are, so nothing is re-compressed and each page keeps its original size.",
+      "howto": [
+        "Drop your PDFs, or images, or both.",
+        "Drag the cards into the order you want, or use A to Z, Z to A or Reverse.",
+        "Type a file name if you want something other than merged.pdf.",
+        "Press Merge PDFs.",
+        "Download the single file."
+      ],
+      "limits": [
+        "Password-protected PDFs have to be unlocked first.",
+        "Images become full pages, one per image.",
+        "Mixed page sizes stay mixed. A4 next to Letter looks uneven, by design.",
+        "There is no page limit, but a merge of hundreds of pages needs the memory to match, so a phone will stall sooner than a laptop.",
+        "You cannot delete or reorder pages after merging. Split the result instead."
+      ],
+      "faqs": [
+        {
+          "q": "Does merging reduce quality?",
+          "a": "No. Pages are copied into the new file, not re-rendered or re-compressed."
+        },
+        {
+          "q": "Can I merge images with PDFs?",
+          "a": "Yes. JPG and PNG files are turned into pages and can sit anywhere in the order."
+        },
+        {
+          "q": "What order do the pages come out in?",
+          "a": "The order of the cards, first card first. Drag them, or sort by file name."
+        },
+        {
+          "q": "Will my scanned PDFs keep their text layer?",
+          "a": "Yes. Each page is copied exactly as it was, including any text or OCR layer inside it."
+        },
+        {
+          "q": "Does it work on a phone?",
+          "a": "Yes, it is the same page. Large merges are slower there because there is less memory."
+        },
+        {
+          "q": "Is there a file size limit?",
+          "a": "No fixed limit. Your device's memory is the real ceiling."
+        }
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Toolbox Merge PDF",
+          "url": "https://toolboxxes.vercel.app/merge-pdf",
+          "description": "Join several PDFs into one, drag them into order and download. Images become pages too. Nothing is uploaded, so contracts never leave your laptop.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs in the browser, no installation.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Toolbox",
+            "url": "https://toolboxxes.vercel.app/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does merging reduce quality?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Pages are copied into the new file, not re-rendered or re-compressed."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I merge images with PDFs?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. JPG and PNG files are turned into pages and can sit anywhere in the order."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What order do the pages come out in?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The order of the cards, first card first. Drag them, or sort by file name."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will my scanned PDFs keep their text layer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Each page is copied exactly as it was, including any text or OCR layer inside it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it work on a phone?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, it is the same page. Large merges are slower there because there is less memory."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is there a file size limit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No fixed limit. Your device's memory is the real ceiling."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "name": "Split PDF",
+      "url": "/split-pdf",
+      "status": "live",
+      "statusNote": "",
+      "primaryKeyword": "split pdf",
+      "secondaryKeywords": [
+        "split pdf by page range",
+        "extract pages from pdf",
+        "separate pdf pages"
+      ],
+      "title": "Split a PDF by page range, in your browser",
+      "titleLength": 42,
+      "description": "Cut a PDF into separate files, or keep only the pages you need. Type ranges like 1-3, 4-8, 9- and download. Nothing is uploaded.",
+      "descriptionLength": 128,
+      "h1": "Split a PDF into the pages you need",
+      "intro": "Split PDF cuts one document into several, or keeps only the pages you pick. Split by range types page groups like 1-3, 4-8, 9- and makes one file per group. Extract pages keeps the pages you select and drops the rest.",
+      "howto": [
+        "Drop one PDF.",
+        "Choose Split by range or Extract pages.",
+        "For ranges, type them in the Ranges box, for example 1-3, 4-8, 9- . Or switch to Every N pages, or Every page.",
+        "For extract, click the page thumbnails, or type 1, 3, 5-7.",
+        "Press the button. It reads \"Split into 3 PDFs\" or \"Save 4 pages as a PDF\" once your selection makes sense."
+      ],
+      "limits": [
+        "One PDF at a time.",
+        "In range mode the button stays disabled until you type a range. Type 1- to keep everything, or 1-3, 4-8 to cut.",
+        "A range past the last page is rejected rather than clamped.",
+        "Password-protected PDFs have to be unlocked first.",
+        "More than one output file downloads as a zip."
+      ],
+      "faqs": [
+        {
+          "q": "The button is greyed out. Why?",
+          "a": "In range mode it stays disabled until there is a range to work with. Type 1- for the whole document, or 1-3, 4-8 for two files, and it comes alive."
+        },
+        {
+          "q": "Can I split every page into its own file?",
+          "a": "Yes. Choose Every page in range mode, or tick \"Save each page as its own PDF\" in extract mode."
+        },
+        {
+          "q": "Does splitting keep the quality?",
+          "a": "Yes. Pages are copied, not re-rendered."
+        },
+        {
+          "q": "Can I keep the ranges in one file instead of several?",
+          "a": "Yes. Tick \"Merge all ranges into one PDF\" and the groups are joined back together in your chosen order."
+        },
+        {
+          "q": "Is there a page limit?",
+          "a": "No fixed limit. Very large documents are limited by the memory of the device."
+        },
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. It is read and rewritten in your browser."
+        }
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Toolbox Split PDF",
+          "url": "https://toolboxxes.vercel.app/split-pdf",
+          "description": "Cut a PDF into separate files, or keep only the pages you need. Type ranges like 1-3, 4-8, 9- and download. Nothing is uploaded.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs in the browser, no installation.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Toolbox",
+            "url": "https://toolboxxes.vercel.app/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "The button is greyed out. Why?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In range mode it stays disabled until there is a range to work with. Type 1- for the whole document, or 1-3, 4-8 for two files, and it comes alive."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I split every page into its own file?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Choose Every page in range mode, or tick \"Save each page as its own PDF\" in extract mode."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does splitting keep the quality?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Pages are copied, not re-rendered."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I keep the ranges in one file instead of several?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Tick \"Merge all ranges into one PDF\" and the groups are joined back together in your chosen order."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is there a page limit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No fixed limit. Very large documents are limited by the memory of the device."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my PDF uploaded?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. It is read and rewritten in your browser."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdf2img",
+      "name": "PDF to Image",
+      "url": "/pdf-to-jpg",
+      "status": "live",
+      "statusNote": "",
+      "primaryKeyword": "pdf to jpg",
+      "secondaryKeywords": [
+        "pdf to image",
+        "pdf to png",
+        "pdf to jpg 300 dpi"
+      ],
+      "title": "PDF to JPG: every page as an image, offline",
+      "titleLength": 43,
+      "description": "Turn PDF pages into JPG, PNG or WebP at 150 or 300 DPI, or pull out the photos already inside the PDF. Nothing is uploaded.",
+      "descriptionLength": 123,
+      "h1": "Turn PDF pages into JPG or PNG images",
+      "intro": "PDF to Image renders each page at the resolution you choose and gives you one image per page, or extracts the photos already embedded in the file. Defaults are JPG at 150 DPI, all pages, which suits reading and sharing. Choose 300 DPI when the images are going to print.",
+      "howto": [
+        "Drop one or more PDFs.",
+        "Choose Page to image, or Extract images.",
+        "Pick JPG, PNG or WebP, then Normal at 150 DPI, High at 300 DPI, or a custom DPI.",
+        "Limit the pages if you only need some of them.",
+        "Convert and download. Several pages or several PDFs arrive as a zip."
+      ],
+      "limits": [
+        "A 10-page A4 PDF at 300 DPI PNG easily passes 30 MB. JPG is the sane default for email.",
+        "Extract images only finds images stored as images. A scanned page is one big picture, so you get the page, not the things on it.",
+        "Text becomes pixels. There is no OCR, so nothing is searchable afterwards.",
+        "Password-protected PDFs ask for the password after you add them.",
+        "There is no size preview before the zip is built, so a 300 DPI run can surprise you."
+      ],
+      "faqs": [
+        {
+          "q": "What DPI should I use?",
+          "a": "150 for screens, email and chat. 300 for print, or when someone is going to zoom in."
+        },
+        {
+          "q": "Why is my zip so large?",
+          "a": "PNG at 300 DPI is lossless, so it keeps every pixel. Switch to JPG or lower the DPI if size matters."
+        },
+        {
+          "q": "Can it read the text in my PDF?",
+          "a": "No. It makes pictures of pages. There is no text recognition."
+        },
+        {
+          "q": "What is Extract images for?",
+          "a": "It saves the photos embedded in the PDF at their own size, which is useful for slide decks and catalogues full of pictures."
+        },
+        {
+          "q": "Does it work with password-protected PDFs?",
+          "a": "Yes. It asks for the password after you add the file."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The PDF is read in your browser."
+        }
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Toolbox PDF to Image",
+          "url": "https://toolboxxes.vercel.app/pdf-to-jpg",
+          "description": "Turn PDF pages into JPG, PNG or WebP at 150 or 300 DPI, or pull out the photos already inside the PDF. Nothing is uploaded.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs in the browser, no installation.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Toolbox",
+            "url": "https://toolboxxes.vercel.app/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What DPI should I use?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "150 for screens, email and chat. 300 for print, or when someone is going to zoom in."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why is my zip so large?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "PNG at 300 DPI is lossless, so it keeps every pixel. Switch to JPG or lower the DPI if size matters."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can it read the text in my PDF?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. It makes pictures of pages. There is no text recognition."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is Extract images for?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It saves the photos embedded in the PDF at their own size, which is useful for slide decks and catalogues full of pictures."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it work with password-protected PDFs?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It asks for the password after you add the file."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is anything uploaded?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The PDF is read in your browser."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "img2pdf",
+      "name": "Image to PDF",
+      "url": "/jpg-to-pdf",
+      "status": "live",
+      "statusNote": "",
+      "primaryKeyword": "jpg to pdf",
+      "secondaryKeywords": [
+        "image to pdf",
+        "png to pdf",
+        "combine images into one pdf"
+      ],
+      "title": "JPG to PDF: photos into one PDF, no upload",
+      "titleLength": 42,
+      "description": "Turn JPG, PNG, WebP, GIF or BMP photos into one PDF, or one PDF per image. A4, Letter or fit to image, in the order you set.",
+      "descriptionLength": 124,
+      "h1": "Turn photos into a PDF",
+      "intro": "Image to PDF puts photos and scans into a single document with the page size, margin and placement you control. A4, small margin, fit whole image and one merged file are the defaults, which is what most form uploads want.",
+      "howto": [
+        "Drop the images, or paste them with Ctrl V.",
+        "Drag them into order, or use A to Z, Z to A, Reverse, or Rotate all.",
+        "Pick a page size, an orientation and a margin.",
+        "Under More options, choose quality and whether images fit the page or fill it.",
+        "Convert to PDF and download. Untick the merge box to get one PDF per image, in a zip."
+      ],
+      "limits": [
+        "JPG, PNG, WebP, GIF and BMP only. HEIC from an iPhone is not accepted here.",
+        "Transparent areas become white.",
+        "Fill page crops the edges of your image. Fit whole image adds bars instead.",
+        "Small file re-encodes the photos, which softens fine print in scans.",
+        "One merged PDF or one PDF per image. There is no page-per-two-images layout."
+      ],
+      "faqs": [
+        {
+          "q": "Can I put HEIC photos in?",
+          "a": "Not here. Convert them to JPG first with the HEIC to JPG tool, then drop the JPGs."
+        },
+        {
+          "q": "One PDF or many?",
+          "a": "Tick \"Merge all images into one PDF\" for a single file. Untick it and each image becomes its own PDF, delivered as a zip."
+        },
+        {
+          "q": "Can I choose the page size?",
+          "a": "Yes. A4, US Letter, Legal, A3, A5, or Fit, where the page takes the image's own proportions."
+        },
+        {
+          "q": "Will my scans stay readable?",
+          "a": "At Best quality, yes. Small re-encodes them and softens small text."
+        },
+        {
+          "q": "Do the pages come out in the order I see?",
+          "a": "Yes. The first card is the first page."
+        },
+        {
+          "q": "Is my photo uploaded?",
+          "a": "No. The PDF is built on your device."
+        }
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Toolbox Image to PDF",
+          "url": "https://toolboxxes.vercel.app/jpg-to-pdf",
+          "description": "Turn JPG, PNG, WebP, GIF or BMP photos into one PDF, or one PDF per image. A4, Letter or fit to image, in the order you set.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs in the browser, no installation.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Toolbox",
+            "url": "https://toolboxxes.vercel.app/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can I put HEIC photos in?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not here. Convert them to JPG first with the HEIC to JPG tool, then drop the JPGs."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "One PDF or many?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tick \"Merge all images into one PDF\" for a single file. Untick it and each image becomes its own PDF, delivered as a zip."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I choose the page size?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. A4, US Letter, Legal, A3, A5, or Fit, where the page takes the image's own proportions."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will my scans stay readable?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "At Best quality, yes. Small re-encodes them and softens small text."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do the pages come out in the order I see?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The first card is the first page."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my photo uploaded?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The PDF is built on your device."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sign",
+      "name": "Sign PDF",
+      "url": "/sign-pdf",
+      "status": "live",
+      "statusNote": "",
+      "primaryKeyword": "sign pdf",
+      "secondaryKeywords": [
+        "add signature to pdf",
+        "sign pdf without printing",
+        "initials on pdf"
+      ],
+      "title": "Sign a PDF without printing it",
+      "titleLength": 30,
+      "description": "Draw, type or upload your signature and place it on any page. Add the date and initials too. Everything stays on your device.",
+      "descriptionLength": 125,
+      "h1": "Add your signature to a PDF",
+      "intro": "Sign PDF puts your signature on a document without a printer or a scanner. Draw it with a mouse or a finger, type it in one of the fonts, or upload a photo of it with the white background removed. Drag it into place, resize from the corner, then add text, today's date or your initials.",
+      "howto": [
+        "Drop one PDF.",
+        "Choose Draw, Type or Upload for your signature.",
+        "Press \"Place signature on page\", then drag it where it belongs.",
+        "Add text, today's date or initials if the document needs them.",
+        "Download signed PDF."
+      ],
+      "limits": [
+        "This is a visual signature drawn onto the page, not a certificate-based digital signature. A portal that verifies signature integrity will not accept it.",
+        "One PDF at a time.",
+        "Password-protected PDFs have to be unlocked first.",
+        "An uploaded signature photo with a busy background cleans up badly. A phone photo of black ink on white paper works best.",
+        "You cannot remove a placed signature. Keep the original and start again."
+      ],
+      "faqs": [
+        {
+          "q": "Is this a legally valid signature?",
+          "a": "It is an ordinary electronic signature, a picture of your signature placed on the page, which is accepted for most everyday documents. It is not a digital signature with a certificate, so it will not satisfy a system that checks integrity."
+        },
+        {
+          "q": "Can I sign on my phone?",
+          "a": "Yes. Draw with your finger, then place it on the page."
+        },
+        {
+          "q": "Can I add initials and a date?",
+          "a": "Yes. Add initials, text and today's date, and drag each one into place."
+        },
+        {
+          "q": "Does it work on a scanned PDF?",
+          "a": "Yes, on any PDF that opens. A scan is just a page with an image on it."
+        },
+        {
+          "q": "Can I undo a signature I placed?",
+          "a": "Not in this tool. Select it and press Delete before you download, or start again from the original."
+        },
+        {
+          "q": "Is my signature uploaded?",
+          "a": "No. The PDF and the signature stay in the tab."
+        }
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Toolbox Sign PDF",
+          "url": "https://toolboxxes.vercel.app/sign-pdf",
+          "description": "Draw, type or upload your signature and place it on any page. Add the date and initials too. Everything stays on your device.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs in the browser, no installation.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Toolbox",
+            "url": "https://toolboxxes.vercel.app/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is this a legally valid signature?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is an ordinary electronic signature, a picture of your signature placed on the page, which is accepted for most everyday documents. It is not a digital signature with a certificate, so it will not satisfy a system that checks integrity."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I sign on my phone?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Draw with your finger, then place it on the page."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I add initials and a date?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Add initials, text and today's date, and drag each one into place."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it work on a scanned PDF?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, on any PDF that opens. A scan is just a page with an image on it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I undo a signature I placed?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not in this tool. Select it and press Delete before you download, or start again from the original."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my signature uploaded?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The PDF and the signature stay in the tab."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resize",
+      "name": "Photo Resizer",
+      "url": "/resize-image",
+      "status": "live",
+      "statusNote": "",
+      "primaryKeyword": "resize image",
+      "secondaryKeywords": [
+        "compress image to 50kb",
+        "resize photo to 200x230",
+        "image resizer"
+      ],
+      "title": "Resize a photo to exact pixels or an exact size",
+      "titleLength": 47,
+      "description": "Hit an exact KB or an exact pixel size, or both at once, for exam and visa forms. Batch, with crop to fill. Nothing is uploaded.",
+      "descriptionLength": 128,
+      "h1": "Resize a photo to an exact size",
+      "intro": "Photo Resizer takes the two numbers upload forms actually ask for: a maximum file size and a pixel size. Set either one or both, and it tunes quality, and pixels if you allow it, until the file lands under the limit. Presets cover the usual ones: passport 35 by 45 mm, 200 by 230 for forms, 140 by 60 for signatures.",
+      "howto": [
+        "Drop your photos, paste them, or add as many as you like.",
+        "Choose File size, Pixels or Both.",
+        "Type the limit, such as 50 KB or 200 by 230, or tap a preset.",
+        "Decide how it should give way: more pixels and lower quality, balanced, or sharper with fewer pixels.",
+        "Resize and download, or download all of them as a zip."
+      ],
+      "limits": [
+        "The default is 50 KB with balanced settings, and a 4000 by 3000 photo comes out around 426 by 319. Set the limit you actually need before you start.",
+        "\"Don't enlarge images that are already smaller\" is on by default, so small images are not stretched.",
+        "Crop to fill cuts the edges. Fit and pad adds bars. Stretch distorts.",
+        "PNG at a small size limit looks worse than JPG, because PNG cannot trade quality for size the same way.",
+        "Quality 88 and JPG output are the defaults. Raise quality if a form rejects a soft photo."
+      ],
+      "faqs": [
+        {
+          "q": "Why did my 12 megapixel photo come out 426 by 319?",
+          "a": "Because the target was 50 KB and the app spent pixels to reach it. Pick \"More pixels, lower quality\", untick \"Allow fewer pixels\", and raise the KB limit to keep the resolution."
+        },
+        {
+          "q": "Can I resize to exactly 200 by 230?",
+          "a": "Yes. Choose Pixels, type 200 and 230, and pick crop, pad or stretch."
+        },
+        {
+          "q": "What is Both for?",
+          "a": "Forms that demand a pixel size and a maximum file size at once, such as 200 by 230 and under 50 KB. It does both in one pass."
+        },
+        {
+          "q": "Will it make my photo bigger?",
+          "a": "Only if you ask. Small images are left alone by default."
+        },
+        {
+          "q": "Which format should I pick?",
+          "a": "JPG for photos, WebP for smaller files on the web, PNG only when you need lossless or transparency."
+        },
+        {
+          "q": "Can I do a whole batch?",
+          "a": "Yes. Drop as many photos as you like, and they all get the same settings and download as a zip."
+        }
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Toolbox Photo Resizer",
+          "url": "https://toolboxxes.vercel.app/resize-image",
+          "description": "Hit an exact KB or an exact pixel size, or both at once, for exam and visa forms. Batch, with crop to fill. Nothing is uploaded.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs in the browser, no installation.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Toolbox",
+            "url": "https://toolboxxes.vercel.app/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why did my 12 megapixel photo come out 426 by 319?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Because the target was 50 KB and the app spent pixels to reach it. Pick \"More pixels, lower quality\", untick \"Allow fewer pixels\", and raise the KB limit to keep the resolution."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I resize to exactly 200 by 230?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Choose Pixels, type 200 and 230, and pick crop, pad or stretch."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is Both for?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Forms that demand a pixel size and a maximum file size at once, such as 200 by 230 and under 50 KB. It does both in one pass."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will it make my photo bigger?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Only if you ask. Small images are left alone by default."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which format should I pick?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "JPG for photos, WebP for smaller files on the web, PNG only when you need lossless or transparency."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I do a whole batch?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Drop as many photos as you like, and they all get the same settings and download as a zip."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heic",
+      "name": "HEIC to JPG",
+      "url": "/heic-to-jpg",
+      "status": "live",
+      "statusNote": "",
+      "primaryKeyword": "heic to jpg",
+      "secondaryKeywords": [
+        "convert heic to jpg",
+        "heif to jpg",
+        "iphone photo to jpg"
+      ],
+      "title": "HEIC to JPG: convert iPhone photos offline",
+      "titleLength": 42,
+      "description": "Turn iPhone HEIC and HEIF photos into JPG, PNG or WebP, in a batch, without uploading them anywhere. Free, no account.",
+      "descriptionLength": 118,
+      "h1": "Convert HEIC photos to JPG",
+      "intro": "HEIC to JPG converts Apple's HEIC and HEIF photos into formats everything else opens. Drop a batch, choose JPG, PNG or WebP, set the quality once, and download them all as a zip. The photos are decoded in your browser, so nothing is sent to a server.",
+      "howto": [
+        "Drop your .heic or .heif photos.",
+        "Pick JPG, PNG or WebP.",
+        "Set the quality. 90 percent is a good default for photos.",
+        "Add a suffix if you want the converted files to be easy to tell apart.",
+        "Convert and download the zip."
+      ],
+      "limits": [
+        "Only .heic and .heif files. A JPG renamed to .heic will not convert.",
+        "PNG ignores the quality slider because it is lossless.",
+        "A big batch of 12 megapixel photos on an older phone takes a while. The work happens on the device.",
+        "Output names come from the original file plus your suffix.",
+        "The still image converts. The video half of a Live Photo is not included."
+      ],
+      "faqs": [
+        {
+          "q": "Why won't my files load?",
+          "a": "They have to be .heic or .heif. Check the extension, not just the thumbnail."
+        },
+        {
+          "q": "Does converting lose quality?",
+          "a": "A JPG at 90 percent is visually identical for photos. WebP and PNG at high quality are near lossless."
+        },
+        {
+          "q": "Can I convert a whole album?",
+          "a": "Yes, batch is the point. Very large batches are limited by the memory of the device."
+        },
+        {
+          "q": "Are my photos uploaded?",
+          "a": "No. They are decoded on your device."
+        },
+        {
+          "q": "Can I convert back to HEIC?",
+          "a": "No. Browsers cannot write HEIC. JPG, PNG and WebP only."
+        },
+        {
+          "q": "Does it keep the date taken?",
+          "a": "The picture is converted. Metadata such as date and location is not carried into the new file."
+        }
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Toolbox HEIC to JPG",
+          "url": "https://toolboxxes.vercel.app/heic-to-jpg",
+          "description": "Turn iPhone HEIC and HEIF photos into JPG, PNG or WebP, in a batch, without uploading them anywhere. Free, no account.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs in the browser, no installation.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Toolbox",
+            "url": "https://toolboxxes.vercel.app/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why won't my files load?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "They have to be .heic or .heif. Check the extension, not just the thumbnail."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does converting lose quality?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A JPG at 90 percent is visually identical for photos. WebP and PNG at high quality are near lossless."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I convert a whole album?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, batch is the point. Very large batches are limited by the memory of the device."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my photos uploaded?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. They are decoded on your device."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I convert back to HEIC?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Browsers cannot write HEIC. JPG, PNG and WebP only."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it keep the date taken?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The picture is converted. Metadata such as date and location is not carried into the new file."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crop",
+      "name": "Crop & Rotate",
+      "url": "/crop-image",
+      "status": "live",
+      "statusNote": "",
+      "primaryKeyword": "crop image",
+      "secondaryKeywords": [
+        "crop photo online",
+        "rotate image",
+        "straighten a photo"
+      ],
+      "title": "Crop, rotate and straighten a photo online",
+      "titleLength": 42,
+      "description": "Drag a crop box, lock a ratio, rotate, flip, or straighten by a fraction of a degree. Batch it. Nothing is uploaded.",
+      "descriptionLength": 116,
+      "h1": "Crop and rotate a photo",
+      "intro": "Crop & Rotate handles the small fixes: trim to a shape, straighten a crooked scan, turn a sideways phone photo the right way up, flip a mirror image. Ratios include 1:1, 4:3, 16:9, 4:5 and passport 35:45, or type an exact crop size in pixels.",
+      "howto": [
+        "Drop one or more images.",
+        "Pick a shape, or type a crop size in pixels, then drag the box.",
+        "Rotate 90 degrees either way, flip, or straighten with the slider.",
+        "Choose to save as the original format, JPG, PNG or WebP.",
+        "Download, or download all of them as a zip."
+      ],
+      "limits": [
+        "Straighten runs from 45 degrees left to 45 degrees right.",
+        "Cropping is only applied when you download. The original file is never touched.",
+        "Batch output is a zip.",
+        "PNG keeps transparency, JPG does not, so a transparent crop saved as JPG gets a background.",
+        "There is no perspective correction for photos taken at an angle."
+      ],
+      "faqs": [
+        {
+          "q": "Can I crop to a passport photo ratio?",
+          "a": "Yes. Pick Passport for 35:45, or type an exact pixel size such as 413 by 531."
+        },
+        {
+          "q": "Does cropping lower the quality?",
+          "a": "The crop is redrawn on a canvas, so the image is re-encoded once at 92 percent. PNG stays lossless. Keep the original if you need it untouched."
+        },
+        {
+          "q": "Can I straighten a scan?",
+          "a": "Yes, with the straighten slider. Small corrections of a degree or two are what it is for."
+        },
+        {
+          "q": "Can I do several photos at once?",
+          "a": "Yes. Drop as many as you like, crop each one, then download a zip."
+        },
+        {
+          "q": "Will the rotated photo keep its metadata?",
+          "a": "Rotating and re-saving writes a new file. Do not count on the original's metadata surviving."
+        },
+        {
+          "q": "Is my photo uploaded?",
+          "a": "No. Everything happens on your device."
+        }
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Toolbox Crop & Rotate",
+          "url": "https://toolboxxes.vercel.app/crop-image",
+          "description": "Drag a crop box, lock a ratio, rotate, flip, or straighten by a fraction of a degree. Batch it. Nothing is uploaded.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs in the browser, no installation.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Toolbox",
+            "url": "https://toolboxxes.vercel.app/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can I crop to a passport photo ratio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Pick Passport for 35:45, or type an exact pixel size such as 413 by 531."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does cropping lower the quality?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The crop is redrawn on a canvas, so the image is re-encoded once at 92 percent. PNG stays lossless. Keep the original if you need it untouched."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I straighten a scan?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, with the straighten slider. Small corrections of a degree or two are what it is for."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I do several photos at once?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Drop as many as you like, crop each one, then download a zip."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will the rotated photo keep its metadata?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Rotating and re-saving writes a new file. Do not count on the original's metadata surviving."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my photo uploaded?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Everything happens on your device."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mark",
+      "name": "Watermark",
+      "url": "/watermark-image",
+      "status": "live",
+      "statusNote": "",
+      "primaryKeyword": "watermark photo",
+      "secondaryKeywords": [
+        "add watermark to image",
+        "watermark images online",
+        "add logo to photos"
+      ],
+      "title": "Add a watermark to photos, in a batch",
+      "titleLength": 37,
+      "description": "Stamp text or your logo on a whole folder of photos at once. Position, size, opacity and rotation. Nothing is uploaded.",
+      "descriptionLength": 119,
+      "h1": "Watermark your photos",
+      "intro": "Watermark puts text or a logo on your images, one at a time or in a batch. Place it in any of nine positions, or repeat it across the whole frame for proofs and previews. Text gets five fonts, a colour and an optional outline so it stays readable on both light and dark photos.",
+      "howto": [
+        "Drop your photos.",
+        "Choose Text or Logo image.",
+        "Type the text, or pick a PNG logo.",
+        "Set the position, size, opacity and rotation, and watch the preview.",
+        "Add watermark, then download the zip."
+      ],
+      "limits": [
+        "Images only. There is no PDF watermarking here.",
+        "Text and a single logo image. No per-photo different text.",
+        "Repeating the text across the frame is a proof-style watermark. It can be cropped or edited out, so it is not DRM.",
+        "A logo with a white box instead of transparency shows that box on the photo.",
+        "The output follows the source: JPG stays JPG, and is re-encoded once."
+      ],
+      "faqs": [
+        {
+          "q": "Can I watermark a PDF?",
+          "a": "Not in this tool. Convert the PDF pages to JPG first, then watermark the images."
+        },
+        {
+          "q": "Will this stop people stealing my photos?",
+          "a": "It discourages casual reuse. Any visible watermark can be cropped or edited out by someone determined, so treat it as a deterrent, not protection."
+        },
+        {
+          "q": "Can I use my logo?",
+          "a": "Yes. A PNG with a transparent background looks best."
+        },
+        {
+          "q": "Can I batch it?",
+          "a": "Yes. Drop as many photos as you like and they all get the same watermark."
+        },
+        {
+          "q": "Does it lower the quality?",
+          "a": "JPG output is re-encoded once. Keep your originals if you need them untouched."
+        },
+        {
+          "q": "Can I put the watermark in a corner only?",
+          "a": "Yes, pick any of the nine positions, or tick Repeat to cover the whole photo."
+        }
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Toolbox Watermark",
+          "url": "https://toolboxxes.vercel.app/watermark-image",
+          "description": "Stamp text or your logo on a whole folder of photos at once. Position, size, opacity and rotation. Nothing is uploaded.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs in the browser, no installation.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Toolbox",
+            "url": "https://toolboxxes.vercel.app/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can I watermark a PDF?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not in this tool. Convert the PDF pages to JPG first, then watermark the images."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will this stop people stealing my photos?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It discourages casual reuse. Any visible watermark can be cropped or edited out by someone determined, so treat it as a deterrent, not protection."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use my logo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. A PNG with a transparent background looks best."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I batch it?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Drop as many photos as you like and they all get the same watermark."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it lower the quality?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "JPG output is re-encoded once. Keep your originals if you need them untouched."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I put the watermark in a corner only?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, pick any of the nine positions, or tick Repeat to cover the whole photo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "name": "Metadata Cleaner",
+      "url": "/remove-metadata",
+      "status": "live",
+      "statusNote": "",
+      "primaryKeyword": "remove exif data",
+      "secondaryKeywords": [
+        "remove gps from photo",
+        "strip metadata from image",
+        "remove metadata from photo"
+      ],
+      "title": "Remove EXIF and GPS data from photos",
+      "titleLength": 36,
+      "description": "See the GPS, camera and date data hidden in a photo, then strip it. JPG and PNG are cleaned without re-saving, so the picture is untouched.",
+      "descriptionLength": 139,
+      "h1": "Remove hidden data from your photos",
+      "intro": "Metadata Cleaner shows what a photo is carrying: where it was taken, which phone took it, the date, the software that edited it, even a thumbnail of the original. Then it removes all of it. JPG and PNG files are rewritten without re-encoding, so the image itself is unchanged.",
+      "howto": [
+        "Drop your photos.",
+        "Read the list of what each one was carrying.",
+        "Leave \"Keep colour profile\" on unless you want the smallest possible file.",
+        "Press Clean photos.",
+        "Download each file, or all of them as a zip."
+      ],
+      "limits": [
+        "JPG and PNG are cleaned without re-saving, so quality is identical.",
+        "Other formats, and photos that rely on a rotation tag, are re-saved at high quality.",
+        "Keeping the colour profile keeps colours accurate on modern screens, but leaves a small identifying block behind.",
+        "This removes metadata. It does not remove watermarks or visible marks.",
+        "Photos only. There is no PDF metadata cleaning here."
+      ],
+      "faqs": [
+        {
+          "q": "Does removing metadata change the picture?",
+          "a": "No. For JPG and PNG the pixels and the compression are left exactly as they were."
+        },
+        {
+          "q": "What gets removed?",
+          "a": "GPS coordinates, camera make and model, lens, capture date, software, artist, copyright, comments and the embedded thumbnail."
+        },
+        {
+          "q": "Why keep the colour profile?",
+          "a": "Without it, photos from phones and wide-gamut cameras can look washed out or oversaturated in other apps. Keep it unless file size is the priority."
+        },
+        {
+          "q": "Can I see what was in the file?",
+          "a": "Yes. Each photo is listed with what it carried before you clean it."
+        },
+        {
+          "q": "Does this remove watermarks?",
+          "a": "No. Metadata and visible marks are different things. Metadata removal cannot touch pixels."
+        },
+        {
+          "q": "Can I clean a whole folder?",
+          "a": "Drop as many photos as you like and download them all as a zip."
+        }
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Toolbox Metadata Cleaner",
+          "url": "https://toolboxxes.vercel.app/remove-metadata",
+          "description": "See the GPS, camera and date data hidden in a photo, then strip it. JPG and PNG are cleaned without re-saving, so the picture is untouched.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs in the browser, no installation.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Toolbox",
+            "url": "https://toolboxxes.vercel.app/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does removing metadata change the picture?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. For JPG and PNG the pixels and the compression are left exactly as they were."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What gets removed?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "GPS coordinates, camera make and model, lens, capture date, software, artist, copyright, comments and the embedded thumbnail."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why keep the colour profile?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Without it, photos from phones and wide-gamut cameras can look washed out or oversaturated in other apps. Keep it unless file size is the priority."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I see what was in the file?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Each photo is listed with what it carried before you clean it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does this remove watermarks?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Metadata and visible marks are different things. Metadata removal cannot touch pixels."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I clean a whole folder?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Drop as many photos as you like and download them all as a zip."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qr",
+      "name": "QR Maker",
+      "url": "/qr-code-generator",
+      "status": "live",
+      "statusNote": "",
+      "primaryKeyword": "qr code generator",
+      "secondaryKeywords": [
+        "wifi qr code generator",
+        "upi qr code",
+        "free qr code no expiry"
+      ],
+      "title": "Free QR code generator, no expiry",
+      "titleLength": 33,
+      "description": "Make QR codes for links, Wi-Fi, UPI payments, contacts and email. PNG or SVG, up to 2048 px, no account and no expiry.",
+      "descriptionLength": 118,
+      "h1": "Make a QR code that never expires",
+      "intro": "QR Maker writes a code for a link, plain text, a Wi-Fi network, a UPI payment, a contact card, an email or a phone number. The code is generated in the browser and holds your data directly, so there is no redirect in the middle that can expire or start charging.",
+      "howto": [
+        "Pick what goes in the code: Link, Text, Wi-Fi, UPI, Contact, Email or Phone.",
+        "Fill in the fields.",
+        "Choose colours, size and border width.",
+        "Set error correction higher if the code will be printed small or handled roughly.",
+        "Download PNG or SVG, or copy the image."
+      ],
+      "limits": [
+        "Codes are static. Changing the data means generating a new code, and reprinting anything that used the old one.",
+        "No logo in the middle. A logo covers modules and needs a generator that compensates for it.",
+        "A long URL with Low error correction makes a dense code that cheap scanners miss.",
+        "The QR engine is a script that loads on first use, so the page needs a connection once.",
+        "PNG output goes up to 2048 pixels. Anything printed large should be SVG."
+      ],
+      "faqs": [
+        {
+          "q": "Do these codes expire?",
+          "a": "No. The data lives inside the code and nothing points at a service of ours."
+        },
+        {
+          "q": "What is error correction?",
+          "a": "Redundancy. High or Max survives scratches, smudges and cheap printing, at the cost of a denser pattern."
+        },
+        {
+          "q": "Can I put my logo in the middle?",
+          "a": "Not here. A logo covers modules, and doing it well needs a generator built for it."
+        },
+        {
+          "q": "PNG or SVG?",
+          "a": "SVG for print and anything that has to stay sharp at any size. PNG for screens and chat."
+        },
+        {
+          "q": "Does the UPI code work with Indian payment apps?",
+          "a": "Yes. It encodes the standard UPI string with payee, name, and an optional amount and note, which apps like GPay, PhonePe and Paytm read."
+        },
+        {
+          "q": "Is the Wi-Fi password visible?",
+          "a": "It is inside the code, which is the point. Anyone who scans it gets the password, so only print it for people you would tell anyway."
+        }
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Toolbox QR Maker",
+          "url": "https://toolboxxes.vercel.app/qr-code-generator",
+          "description": "Make QR codes for links, Wi-Fi, UPI payments, contacts and email. PNG or SVG, up to 2048 px, no account and no expiry.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs in the browser, no installation.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Toolbox",
+            "url": "https://toolboxxes.vercel.app/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do these codes expire?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The data lives inside the code and nothing points at a service of ours."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is error correction?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Redundancy. High or Max survives scratches, smudges and cheap printing, at the cost of a denser pattern."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I put my logo in the middle?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not here. A logo covers modules, and doing it well needs a generator built for it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "PNG or SVG?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "SVG for print and anything that has to stay sharp at any size. PNG for screens and chat."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does the UPI code work with Indian payment apps?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It encodes the standard UPI string with payee, name, and an optional amount and note, which apps like GPay, PhonePe and Paytm read."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the Wi-Fi password visible?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is inside the code, which is the point. Anyone who scans it gets the password, so only print it for people you would tell anyway."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palette",
+      "name": "Colour Picker",
+      "url": "/color-picker",
+      "status": "live",
+      "statusNote": "",
+      "primaryKeyword": "color picker from image",
+      "secondaryKeywords": [
+        "image color picker",
+        "hex code from image",
+        "color palette generator"
+      ],
+      "title": "Pick colours from an image, get HEX and RGB",
+      "titleLength": 43,
+      "description": "Click any pixel for its HEX, RGB or HSL code, and pull the main colours out of a photo as a palette. Copy it as CSS. Nothing is uploaded.",
+      "descriptionLength": 137,
+      "h1": "Get the colour out of any image",
+      "intro": "Colour Picker does two jobs. It reads the exact colour under your cursor, with a magnified view so you can hit the right pixel, and it pulls the dominant colours out of the whole image so you can see what a photo is actually made of.",
+      "howto": [
+        "Drop an image, or paste one with Ctrl V.",
+        "Click a pixel to pick its colour. The magnifier helps you land on the right one.",
+        "Choose HEX, RGB or HSL for the format you need.",
+        "Set how many main colours to pull out, from 3 to 12.",
+        "Copy as CSS, or download the palette as an image."
+      ],
+      "limits": [
+        "The screen eyedropper button only appears in browsers that support it, which today means Chrome and Edge.",
+        "No CMYK values. HEX, RGB and HSL only.",
+        "Transparent pixels have no colour to report.",
+        "The values are the pixel's own numbers. A screen with a strong colour profile can make them look different from what you see.",
+        "One image at a time."
+      ],
+      "faqs": [
+        {
+          "q": "Can I pick a colour from anywhere on my screen?",
+          "a": "In Chrome and Edge, yes, with the screen eyedropper button. Elsewhere, take a screenshot and drop it in."
+        },
+        {
+          "q": "How do I get the colour of a website?",
+          "a": "Screenshot it, then drop the screenshot into this tool."
+        },
+        {
+          "q": "What is the difference between the picked colour and the main colours?",
+          "a": "One is the exact pixel you clicked. The other is a summary of the whole image, which is what you want for a palette."
+        },
+        {
+          "q": "Can I copy the whole palette as CSS?",
+          "a": "Yes. Copy as CSS gives you custom properties you can paste straight into a stylesheet."
+        },
+        {
+          "q": "Does it work with transparent PNGs?",
+          "a": "Yes, though transparent areas have nothing to report."
+        },
+        {
+          "q": "Is my image uploaded?",
+          "a": "No. It is read in your browser."
+        }
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Toolbox Colour Picker",
+          "url": "https://toolboxxes.vercel.app/color-picker",
+          "description": "Click any pixel for its HEX, RGB or HSL code, and pull the main colours out of a photo as a palette. Copy it as CSS. Nothing is uploaded.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs in the browser, no installation.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Toolbox",
+            "url": "https://toolboxxes.vercel.app/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can I pick a colour from anywhere on my screen?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In Chrome and Edge, yes, with the screen eyedropper button. Elsewhere, take a screenshot and drop it in."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I get the colour of a website?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Screenshot it, then drop the screenshot into this tool."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between the picked colour and the main colours?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "One is the exact pixel you clicked. The other is a summary of the whole image, which is what you want for a palette."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I copy the whole palette as CSS?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Copy as CSS gives you custom properties you can paste straight into a stylesheet."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it work with transparent PNGs?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, though transparent areas have nothing to report."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my image uploaded?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. It is read in your browser."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anything",
+      "name": "Convert Anything",
+      "url": "/convert-anything",
+      "status": "live",
+      "statusNote": "",
+      "primaryKeyword": "file converter",
+      "secondaryKeywords": [
+        "csv to json",
+        "json to csv",
+        "heic to png"
+      ],
+      "title": "Convert CSV, JSON, images and PDFs offline",
+      "titleLength": 42,
+      "description": "One page for CSV to JSON, JSON to YAML, images to PDF, HEIC to PNG and audio to WAV. Runs in your browser, nothing uploaded.",
+      "descriptionLength": 124,
+      "h1": "Convert almost any file in the browser",
+      "intro": "Convert Anything is the catch-all. Images between JPG, PNG, WebP, BMP and ICO; CSV, TSV, JSON, YAML, XML and Markdown between each other; text and HTML; images into PDF; PDF pages into images; audio into WAV. It is built on the open-source convert engine, compiled into the site.",
+      "howto": [
+        "Drop a file, or browse the format list and pick the pair you need.",
+        "Only compatible output formats are offered once a file is in.",
+        "Set quality, DPI or sample rate if that pair has options.",
+        "Convert.",
+        "Download the result."
+      ],
+      "limits": [
+        "No video. Video conversion needs a much bigger engine.",
+        "No PDF to Word or Word to PDF. Rebuilding an editable document is a different kind of program.",
+        "Audio comes out as WAV only.",
+        "HEIC works as input. Browsers cannot write HEIC, so it is not an output.",
+        "Large files are limited by the memory of the device."
+      ],
+      "faqs": [
+        {
+          "q": "Can it convert PDF to Word?",
+          "a": "No. It can turn PDF pages into images, but it cannot rebuild an editable Word document from them."
+        },
+        {
+          "q": "Which data formats are supported?",
+          "a": "CSV, TSV, JSON, YAML, XML, Markdown, HTML, plain text and Base64, converted between each other."
+        },
+        {
+          "q": "Can I turn several images into one PDF?",
+          "a": "Yes. Add the images and leave \"Combine multiple images into one PDF\" ticked."
+        },
+        {
+          "q": "Does it handle HEIC?",
+          "a": "Yes as input, to JPG, PNG or WebP."
+        },
+        {
+          "q": "Is there a file size limit?",
+          "a": "No fixed one. The browser's memory is the limit."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. The conversion runs on your device."
+        }
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Toolbox Convert Anything",
+          "url": "https://toolboxxes.vercel.app/convert-anything",
+          "description": "One page for CSV to JSON, JSON to YAML, images to PDF, HEIC to PNG and audio to WAV. Runs in your browser, nothing uploaded.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs in the browser, no installation.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Toolbox",
+            "url": "https://toolboxxes.vercel.app/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can it convert PDF to Word?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. It can turn PDF pages into images, but it cannot rebuild an editable Word document from them."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which data formats are supported?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "CSV, TSV, JSON, YAML, XML, Markdown, HTML, plain text and Base64, converted between each other."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I turn several images into one PDF?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Add the images and leave \"Combine multiple images into one PDF\" ticked."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it handle HEIC?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes as input, to JPG, PNG or WebP."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is there a file size limit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No fixed one. The browser's memory is the limit."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my files uploaded?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The conversion runs on your device."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synthid",
+      "name": "SynthID & Metadata Cleaner",
+      "url": "/ai-metadata-cleaner",
+      "status": "verify-first",
+      "statusNote": "The 24 Dec audit could not get an output file out of this tool in two attempts: the file was accepted and the add button clicked, but no download appeared. Click through it yourself before publishing this page. The copy below deliberately promises no watermark removal, and must stay that way.",
+      "primaryKeyword": "remove ai metadata",
+      "secondaryKeywords": [
+        "strip c2pa metadata",
+        "remove synthid watermark",
+        "ai image metadata cleaner"
+      ],
+      "title": "Strip metadata from AI images",
+      "titleLength": 29,
+      "description": "Clear EXIF, XMP and C2PA provenance from AI-generated images and re-encode them. Watermarks may remain, and no tool can honestly promise otherwise.",
+      "descriptionLength": 147,
+      "h1": "Clear the metadata from AI images",
+      "intro": "This tool clears the metadata AI image generators attach, including EXIF, XMP and C2PA provenance blocks, and re-encodes the image with light noise so grid-aligned patterns are disturbed. It does not remove watermarks with any guarantee, and the page says so.",
+      "howto": [
+        "Drop your images.",
+        "Choose Light, Balanced or Strong.",
+        "Pick the output format: JPEG, PNG or WebP.",
+        "Add a suffix if you want the new files to be easy to tell apart.",
+        "Convert and download."
+      ],
+      "limits": [
+        "Metadata is removed. Watermarks may survive, including invisible ones designed to survive editing.",
+        "Re-encoding changes pixels slightly, so keep the original if you might need it.",
+        "PNG output is lossless but larger. JPEG at 92 percent is the default.",
+        "This is not a way to pass a provenance check. Treating it as one would be a mistake.",
+        "Images only."
+      ],
+      "faqs": [
+        {
+          "q": "Does this remove the SynthID watermark?",
+          "a": "Not reliably. It clears metadata and disturbs grid-aligned patterns. SynthID is built to survive edits like these, and no tool can promise to strip it."
+        },
+        {
+          "q": "What metadata does it remove?",
+          "a": "EXIF, XMP, IPTC and C2PA provenance, plus thumbnails and software tags."
+        },
+        {
+          "q": "Which strength should I use?",
+          "a": "Balanced for photos. Light when you want the file to stay close to the original. Strong when the pattern is dense."
+        },
+        {
+          "q": "Does it change how the image looks?",
+          "a": "Slightly. Re-encoding and noise shift pixels, though at Balanced most people cannot see it."
+        },
+        {
+          "q": "Can I do a batch?",
+          "a": "Yes, drop as many images as you like."
+        },
+        {
+          "q": "Is it uploaded?",
+          "a": "No. It runs on your device."
+        }
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Toolbox SynthID & Metadata Cleaner",
+          "url": "https://toolboxxes.vercel.app/ai-metadata-cleaner",
+          "description": "Clear EXIF, XMP and C2PA provenance from AI-generated images and re-encode them. Watermarks may remain, and no tool can honestly promise otherwise.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs in the browser, no installation.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Toolbox",
+            "url": "https://toolboxxes.vercel.app/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does this remove the SynthID watermark?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not reliably. It clears metadata and disturbs grid-aligned patterns. SynthID is built to survive edits like these, and no tool can promise to strip it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What metadata does it remove?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "EXIF, XMP, IPTC and C2PA provenance, plus thumbnails and software tags."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which strength should I use?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Balanced for photos. Light when you want the file to stay close to the original. Strong when the pattern is dense."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it change how the image looks?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Slightly. Re-encoding and noise shift pixels, though at Balanced most people cannot see it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I do a batch?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, drop as many images as you like."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is it uploaded?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. It runs on your device."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
