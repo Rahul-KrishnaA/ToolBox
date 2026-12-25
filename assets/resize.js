@@ -65,7 +65,7 @@ async function addFiles(list){
   const files=[...list].filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp|gif|bmp|avif|heic)$/i.test(f.name));
   if(!files.length){toast('No images found');return;}
   for(const f of files){
-    const it={id:++uid,file:f,name:f.name||('pasted-'+uid+'.png'),size:f.size,status:'loading',srcUrl:URL.createObjectURL(f)};
+    const it={id:++uid,file:f,name:f.name||('pasted-'+uid+'.png'),size:f.size,status:'loading',srcUrl:URL.createObjectURL(f),panX:0,panY:0};
     items.push(it);
     try{it.bmp=await createImageBitmap(f,{imageOrientation:'from-image'});it.w=it.bmp.width;it.h=it.bmp.height;it.status='queued';}
     catch(e){it.status='error';it.err='Your browser can\'t read this format (try JPG/PNG/WebP).';}
@@ -102,7 +102,8 @@ function render(it,s,type,scale=1){
   if(type==='image/jpeg'||!s.transparent){x.fillStyle=s.bg||'#fff';x.fillRect(0,0,cw,ch);}
   x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
   if(s.gray)x.filter='grayscale(1)';
-  x.translate(cw/2,ch/2);x.scale(s.flipH?-1:1,s.flipV?-1:1);x.rotate(s.rotate*Math.PI/180);
+  const ox=(it.panX||0)*Math.max(0,dw-cw)/2, oy=(it.panY||0)*Math.max(0,dh-ch)/2;
+  x.translate(cw/2+ox,ch/2+oy);x.scale(s.flipH?-1:1,s.flipV?-1:1);x.rotate(s.rotate*Math.PI/180);
   const iw=swap?dh:dw, ih=swap?dw:dh;
   let src=it.bmp;
   if(it.w/iw>2.5){let tw=it.w,th=it.h;while(tw/iw>2){tw=Math.round(tw/2);th=Math.round(th/2);const t=document.createElement('canvas');t.width=tw;t.height=th;const tx=t.getContext('2d');tx.imageSmoothingQuality='high';tx.drawImage(src,0,0,tw,th);src=t;}}
@@ -192,7 +193,7 @@ function cardHTML(it){
   <div class="body"><div class="fname" title="${esc(it.name)}">${esc(it.name)}</div>
     <div class="kv"><span>Before</span><span>${before}</span><span>After</span><span class="${working?'working':''}">${done?after:working?'working':'—'}</span></div>
     ${meter}${note}</div>
-  <div class="actions"><button data-act="cmp" ${done?'':'disabled'}>Compare</button><button data-act="dl" ${done?'':'disabled'}>Download</button><button data-act="rm">Remove</button></div>`;
+  <div class="actions"><button data-act="cmp" ${done?'':'disabled'}>Compare</button><button data-act="pos" ${it.bmp?'':'disabled'}>Edit</button><button data-act="dl" ${done?'':'disabled'}>Download</button><button data-act="rm">Remove</button></div>`;
 }
 function renderList(){
   const L=$('#list');L.innerHTML='';
@@ -220,6 +221,7 @@ $('#list').addEventListener('click',e=>{
   if(act==='rm'){items.splice(items.indexOf(it),1);URL.revokeObjectURL(it.srcUrl);if(it.result)URL.revokeObjectURL(it.result.url);it.bmp?.close?.();renderList();}
   if(act==='dl'&&it.result)download(it.result.blob,outName(it));
   if(act==='cmp'&&it.result)openCmp(it);
+  if(act==='pos'&&it.bmp)openPos(it);
 });
 $('#clear').onclick=()=>{items.forEach(i=>{URL.revokeObjectURL(i.srcUrl);if(i.result)URL.revokeObjectURL(i.result.url);});items.length=0;runId++;renderList();};
 $('#dlAll').onclick=async()=>{
@@ -246,6 +248,50 @@ $('#modal').onclick=e=>{if(e.target===$('#modal'))closeM();};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden){e.stopImmediatePropagation();closeM();}},true);
 $('#zoomBtn').onclick=()=>{const z=$('#cA').classList.toggle('zoom');$('#cB').classList.toggle('zoom',z);$('#zoomBtn').classList.toggle('on',z);};
 $('#mDl').onclick=()=>{if(cmpItem?.result)download(cmpItem.result.blob,outName(cmpItem));};
+
+/* ---------- position editor ---------- */
+let posItem=null,posState={fw:0,fh:0,iw:0,ih:0,px:0,py:0},posDrag=null;
+function renderPosFrame(){
+  const {fw,fh,iw,ih,px,py}=posState,img=$('#posImg');
+  const ox=px*Math.max(0,iw-fw)/2,oy=py*Math.max(0,ih-fh)/2;
+  img.style.width=iw+'px';img.style.height=ih+'px';
+  img.style.left=(fw-iw)/2+ox+'px';img.style.top=(fh-ih)/2+oy+'px';
+}
+function openPos(it){
+  posItem=it;
+  const swap=S.rotate%180!==0,effW=swap?it.h:it.w,effH=swap?it.w:it.h;
+  const {cw,ch,dw,dh}=layout(effW,effH,S);
+  const stage=$('#posStage'),maxW=Math.max(180,(stage.clientWidth||520)-48),maxH=Math.max(180,(stage.clientHeight||360)-48);
+  const k=Math.min(maxW/cw,maxH/ch);
+  const fw=Math.round(cw*k),fh=Math.round(ch*k),iw=dw*k,ih=dh*k;
+  posState={fw,fh,iw,ih,px:it.panX||0,py:it.panY||0};
+  const frame=$('#posFrame'),img=$('#posImg');
+  frame.style.width=fw+'px';frame.style.height=fh+'px';
+  img.src=it.srcUrl;
+  img.style.transform=`scale(${S.flipH?-1:1},${S.flipV?-1:1}) rotate(${S.rotate}deg)`;
+  $('#pName').textContent='Position · '+it.name;
+  $('#pInfo').textContent=`${cw}×${ch} px${iw>fw+1||ih>fh+1?' · drag to pan':' · fits frame (no crop)'}`;
+  renderPosFrame();
+  $('#posModal').hidden=false;
+}
+const closePos=()=>{$('#posModal').hidden=true;posItem=null;};
+$('#posFrame').addEventListener('pointerdown',e=>{
+  e.preventDefault();$('#posFrame').setPointerCapture(e.pointerId);
+  posDrag={x:e.clientX,y:e.clientY,px:posState.px,py:posState.py};
+});
+$('#posFrame').addEventListener('pointermove',e=>{
+  if(!posDrag)return;
+  const mx=Math.max(0,posState.iw-posState.fw)/2,my=Math.max(0,posState.ih-posState.fh)/2;
+  if(mx>0)posState.px=Math.max(-1,Math.min(1,posDrag.px+(e.clientX-posDrag.x)/mx));
+  if(my>0)posState.py=Math.max(-1,Math.min(1,posDrag.py+(e.clientY-posDrag.y)/my));
+  renderPosFrame();
+});
+['pointerup','pointercancel'].forEach(ev=>$('#posFrame').addEventListener(ev,()=>{posDrag=null;}));
+$('#pCenter').onclick=()=>{posState.px=0;posState.py=0;renderPosFrame();};
+$('#pClose').onclick=closePos;$('#pX').onclick=closePos;
+$('#posModal').onclick=e=>{if(e.target===$('#posModal'))closePos();};
+$('#pApply').onclick=()=>{if(!posItem)return;posItem.panX=posState.px;posItem.panY=posState.py;closePos();schedule();toast('Position updated');};
+$('#editPosBtn').onclick=()=>{const it=items.find(i=>i.bmp);if(!it){toast('Add a photo first');return;}openPos(it);};
 
 fillInputs();syncUI();renderList();
 })();

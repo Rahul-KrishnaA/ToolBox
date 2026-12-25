@@ -103,26 +103,15 @@ $('[data-go]').onclick=async()=>{
   for(const d of docs){
     d.err='';d.out=null;
     try{
-      if(!target){
-        d.status='Structure-preserving re-save';
-        draw();
-        let saved;
-        try{saved=await structurePreservingSave(d.bytes);}
-        catch(e){d.status='';d.out={blob:new Blob([d.bytes],{type:'application/pdf'}),name:baseName(d.name)+'_compressed.pdf',kept:true,method:'structure-preserving re-save'};d.err='The structure-preserving re-save could not read or process this PDF; original retained.';draw();continue;}
-        d.status='';
-        const name=baseName(d.name)+'_compressed.pdf';
-        if(saved.size<d.size){d.out={blob:saved,name,method:'structure-preserving re-save'};}
-        else{d.out={blob:new Blob([d.bytes],{type:'application/pdf'}),name,kept:true,method:'structure-preserving re-save'};d.err='The structure-preserving re-save could not beat the original size; original retained.';}
-        draw();
-        continue;
-      }
-      d.status='Structure-preserving re-save';
+      d.status='Optimizing structure…';
       draw();
       let structure=null;
       try{
         const saved=await structurePreservingSave(d.bytes);
         if(saved.size<d.size)structure=saved;
-        if(structure&&structure.size<=target){d.status='';d.out={blob:structure,name:baseName(d.name)+'_compressed.pdf',method:'structure-preserving re-save'};draw();continue;}
+        if(structure&&((!target&&structure.size<d.size*0.9)||(target&&structure.size<=target))){
+          d.status='';d.out={blob:structure,name:baseName(d.name)+'_compressed.pdf',method:'structure-preserving re-save'};draw();continue;
+        }
       }catch(e){}
       d.status='';
       if(!pdfjs){

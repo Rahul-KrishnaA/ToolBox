@@ -16,7 +16,7 @@ root.innerHTML=tvShell({
   p:'',
   badge:'Made on this computer. Nothing is sent anywhere, and the codes never expire.',
   panelTitle:'QR code',
-  panel:`<div class="sec"><div class="lab"><span class="n">01</span> What's in it?</div>
+  panel:`<div class="sec"><div class="lab"><span class="n">01</span> Enter what you want to make QR</div>
       <div class="seg wrap4" data-types>${TYPES.map(([k,l])=>`<button type="button" data-t="${k}">${l}</button>`).join('')}</div>
       <div data-fields></div></div>
     <div class="sec"><div class="lab"><span class="n">02</span> Look</div>

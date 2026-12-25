@@ -195,6 +195,9 @@
                 <button type="button" data-fit="stretch"><i class="f-stretch"></i>Stretch</button>
               </div>
               <p class="hint" id="fitHint"></p>
+          <div class="row" id="editPosRow" style="margin-top:8px">
+            <button type="button" class="btn ghost" id="editPosBtn" style="width:100%;padding:6px 10px;font-size:13px">Edit position</button>
+          </div>
             </div>
             <div id="pctBox">
               <div class="row" style="margin-top:0"><span>Scale</span><input type="range" min="5" max="200" step="1"
@@ -297,6 +300,20 @@
         </div>
         <div class="mbar"><span class="mono" id="mInfo"></span><button type="button" class="btn primary"
             id="mDl">Download</button></div>
+      </div>
+    </div>
+    <div class="modal" id="posModal" hidden>
+      <div class="win mbox" style="width:min(680px,100%)">
+        <div class="titlebar"><i id="pX" style="cursor:pointer" title="Close"></i><span id="pName">Adjust position</span></div>
+        <div class="mtools">
+          <span class="mono" style="margin-right:auto;align-self:center">Drag image to reframe</span>
+          <button type="button" class="tool" id="pCenter">Center</button>
+          <button type="button" class="tool" id="pClose">Cancel</button>
+        </div>
+        <div class="pos-stage" id="posStage">
+          <div class="pos-frame" id="posFrame"><img id="posImg" alt="" draggable="false"></div>
+        </div>
+        <div class="mbar"><span class="mono" id="pInfo"></span><button type="button" class="btn primary" id="pApply">Apply</button></div>
       </div>
     </div>
   </section>
