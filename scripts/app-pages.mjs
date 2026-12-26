@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+const SITE = 'https://pdfcompress.tech';
 const distDir = path.resolve(process.argv[2] || 'dist');
 const seoPath = path.resolve('scripts/seo-copy.json');
 const seo = JSON.parse(fs.readFileSync(seoPath, 'utf8'));
-const baseUrl = seo.baseUrl.replace(/\/$/, '');
+const baseUrl = SITE.replace(/\/$/, '');
+const oldBase = (seo.baseUrl || '').replace(/\/$/, '');
 const indexPath = path.join(distDir, 'index.html');
 const indexHtml = fs.readFileSync(indexPath, 'utf8');
 
@@ -65,11 +67,22 @@ function withMeta(prefix, { title, description, canonical, jsonld, noindex }) {
   out = out.replace(/<meta name="description"[\s\S]*?>/, `<meta name="description" content="${esc(description)}">`);
   out = out.replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(title)}">`);
   out = out.replace(/<meta property="og:description"[\s\S]*?>/, `<meta property="og:description" content="${esc(description)}">`);
+  out = out.replace(/<meta property="og:url"[^>]*>/g, '');
+  out = out.replace(/<meta property="og:image"[^>]*>/g, '');
+  out = out.replace(/<meta name="twitter:image"[^>]*>/g, '');
   out = out.replace(/<link rel="canonical"[^>]*>/g, '');
-  const extras = [`  <link rel="canonical" href="${esc(canonical)}">`];
+  const ogImage = `${SITE}/patch-hero-1200x630.png`;
+  const extras = [
+    `  <link rel="canonical" href="${esc(canonical)}">`,
+    `  <meta property="og:url" content="${esc(canonical)}">`,
+    `  <meta property="og:image" content="${esc(ogImage)}">`,
+    `  <meta name="twitter:image" content="${esc(ogImage)}">`,
+  ];
   if (noindex) extras.push('  <meta name="robots" content="noindex, follow">');
   for (const block of (jsonld || [])) {
-    extras.push(`  <script type="application/ld+json">${JSON.stringify(block)}</script>`);
+    const raw = JSON.stringify(block);
+    const rewritten = oldBase ? raw.replaceAll(oldBase, SITE) : raw;
+    extras.push(`  <script type="application/ld+json">${rewritten}</script>`);
   }
   out = out.replace('</head>', `${extras.join('\n')}\n</head>`);
   return out;
@@ -77,9 +90,22 @@ function withMeta(prefix, { title, description, canonical, jsonld, noindex }) {
 
 const liveTools = seo.tools.filter((t) => t.status === 'live');
 
-// 1. Prerender each tool at /p/<slug>.html with ONLY its own view + unique SEO copy
-const pDir = path.join(distDir, 'p');
-fs.mkdirSync(pDir, { recursive: true });
+// Update dist/index.html canonical + og tags to use SITE
+const updatedHome = withMeta(indexHtml, {
+  title: 'Toolbox · Every little app in one place',
+  description: 'Free, private file tools that run entirely in your browser: resize photos to exact KB or pixels, convert images and PDFs, merge, split, compress, sign, crop, watermark, clean metadata, and make QR codes. Nothing is uploaded.',
+  canonical: `${SITE}/`,
+  jsonld: [{
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Toolbox',
+    url: `${SITE}/`,
+  }],
+  noindex: false,
+});
+fs.writeFileSync(indexPath, updatedHome, 'utf8');
+
+// 1. Prerender each tool at dist/<slug>.html (served cleanly at /<slug> with cleanUrls: true)
 for (const tool of seo.tools) {
   const slug = tool.url.replace(/^\//, '');
 
@@ -113,27 +139,27 @@ for (const tool of seo.tools) {
   const head = withMeta(headPrefix, {
     title: `${tool.title} · Toolbox`,
     description: tool.description,
-    canonical: `${baseUrl}${tool.url}`,
+    canonical: `${SITE}${tool.url}`,
     jsonld: tool.jsonld,
     noindex,
   });
 
   const boot = `<script>window.TOOLBOX_INITIAL_VIEW=${JSON.stringify(tool.id)};</script>\n`;
-  fs.writeFileSync(path.join(pDir, `${slug}.html`), `${head}${viewHtml}\n${seoSection}\n${boot}${bodySuffix}`, 'utf8');
+  fs.writeFileSync(path.join(distDir, `${slug}.html`), `${head}${viewHtml}\n${seoSection}\n${boot}${bodySuffix}`, 'utf8');
 }
 
-// 2. Generate /p/tools.html index page (browseable parent hierarchy)
+// 2. Generate dist/tools.html index page (served cleanly at /tools)
 const toolsTitle = 'All Tools · Toolbox';
 const toolsDesc = 'Browse every free, private browser tool in Toolbox: PDF tools, image resizers, HEIC converter, metadata cleaner, QR maker and more.';
 const toolsHead = withMeta(headPrefix, {
   title: toolsTitle,
   description: toolsDesc,
-  canonical: `${baseUrl}/tools`,
+  canonical: `${SITE}/tools`,
   jsonld: [{
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Toolbox — All Tools',
-    url: `${baseUrl}/tools`,
+    url: `${SITE}/tools`,
     description: toolsDesc,
   }],
   noindex: false,
@@ -148,7 +174,7 @@ const toolsBody = `
     ${liveTools.map((t) => `<a class="tools-card" href="${esc(t.url)}"><b>${esc(t.name)}</b><span>${esc(t.description)}</span><small>${esc(t.url)} ↗</small></a>`).join('\n    ')}
   </div>
 </main>`;
-fs.writeFileSync(path.join(pDir, 'tools.html'), `${toolsHead}${toolsBody}\n${bodySuffix}`, 'utf8');
+fs.writeFileSync(path.join(distDir, 'tools.html'), `${toolsHead}${toolsBody}\n${bodySuffix}`, 'utf8');
 
 // 3. Generate sitemap.xml containing /, /tools, and only live keyword URLs
 const urls = ['/', '/tools', ...liveTools.map((t) => t.url)];

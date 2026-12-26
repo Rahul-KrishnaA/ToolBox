@@ -4,7 +4,14 @@
   "installCommand": "echo 'no install step needed'",
   "buildCommand": "bash scripts/build.sh",
   "outputDirectory": "dist",
+  "cleanUrls": true,
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "toolboxxes.vercel.app" }],
+      "destination": "https://pdfcompress.tech/:path*",
+      "permanent": true
+    },
     { "source": "/resize", "destination": "/resize-image", "permanent": true },
     { "source": "/img2pdf", "destination": "/jpg-to-pdf", "permanent": true },
     { "source": "/pdf2img", "destination": "/pdf-to-jpg", "permanent": true },
@@ -20,24 +27,6 @@
     { "source": "/heic", "destination": "/heic-to-jpg", "permanent": true },
     { "source": "/anything", "destination": "/convert-anything", "permanent": true },
     { "source": "/synthid", "destination": "/ai-metadata-cleaner", "permanent": true }
-  ],
-  "rewrites": [
-    { "source": "/tools", "destination": "/p/tools.html" },
-    { "source": "/resize-image", "destination": "/p/resize-image.html" },
-    { "source": "/jpg-to-pdf", "destination": "/p/jpg-to-pdf.html" },
-    { "source": "/pdf-to-jpg", "destination": "/p/pdf-to-jpg.html" },
-    { "source": "/merge-pdf", "destination": "/p/merge-pdf.html" },
-    { "source": "/split-pdf", "destination": "/p/split-pdf.html" },
-    { "source": "/compress-pdf", "destination": "/p/compress-pdf.html" },
-    { "source": "/sign-pdf", "destination": "/p/sign-pdf.html" },
-    { "source": "/crop-image", "destination": "/p/crop-image.html" },
-    { "source": "/watermark-image", "destination": "/p/watermark-image.html" },
-    { "source": "/remove-metadata", "destination": "/p/remove-metadata.html" },
-    { "source": "/qr-code-generator", "destination": "/p/qr-code-generator.html" },
-    { "source": "/color-picker", "destination": "/p/color-picker.html" },
-    { "source": "/heic-to-jpg", "destination": "/p/heic-to-jpg.html" },
-    { "source": "/convert-anything", "destination": "/p/convert-anything.html" },
-    { "source": "/ai-metadata-cleaner", "destination": "/p/ai-metadata-cleaner.html" }
   ],
   "headers": [
     {
