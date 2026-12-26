@@ -77,11 +77,11 @@ function withMeta(prefix, { title, description, canonical, jsonld, noindex }) {
 
 const liveTools = seo.tools.filter((t) => t.status === 'live');
 
-// 1. Prerender each tool at its keyword slug with ONLY its own view + unique SEO copy
+// 1. Prerender each tool at /p/<slug>.html with ONLY its own view + unique SEO copy
+const pDir = path.join(distDir, 'p');
+fs.mkdirSync(pDir, { recursive: true });
 for (const tool of seo.tools) {
   const slug = tool.url.replace(/^\//, '');
-  const outDir = path.join(distDir, slug);
-  fs.mkdirSync(outDir, { recursive: true });
 
   let viewHtml = extractViewSection(indexHtml, tool.id);
   viewHtml = viewHtml.replace(/\shidden(?=\s|>)/, '');
@@ -119,12 +119,10 @@ for (const tool of seo.tools) {
   });
 
   const boot = `<script>window.TOOLBOX_INITIAL_VIEW=${JSON.stringify(tool.id)};</script>\n`;
-  fs.writeFileSync(path.join(outDir, 'index.html'), `${head}${viewHtml}\n${seoSection}\n${boot}${bodySuffix}`, 'utf8');
+  fs.writeFileSync(path.join(pDir, `${slug}.html`), `${head}${viewHtml}\n${seoSection}\n${boot}${bodySuffix}`, 'utf8');
 }
 
-// 2. Generate /tools index page (browseable parent hierarchy)
-const toolsDir = path.join(distDir, 'tools');
-fs.mkdirSync(toolsDir, { recursive: true });
+// 2. Generate /p/tools.html index page (browseable parent hierarchy)
 const toolsTitle = 'All Tools · Toolbox';
 const toolsDesc = 'Browse every free, private browser tool in Toolbox: PDF tools, image resizers, HEIC converter, metadata cleaner, QR maker and more.';
 const toolsHead = withMeta(headPrefix, {
@@ -150,7 +148,7 @@ const toolsBody = `
     ${liveTools.map((t) => `<a class="tools-card" href="${esc(t.url)}"><b>${esc(t.name)}</b><span>${esc(t.description)}</span><small>${esc(t.url)} ↗</small></a>`).join('\n    ')}
   </div>
 </main>`;
-fs.writeFileSync(path.join(toolsDir, 'index.html'), `${toolsHead}${toolsBody}\n${bodySuffix}`, 'utf8');
+fs.writeFileSync(path.join(pDir, 'tools.html'), `${toolsHead}${toolsBody}\n${bodySuffix}`, 'utf8');
 
 // 3. Generate sitemap.xml containing /, /tools, and only live keyword URLs
 const urls = ['/', '/tools', ...liveTools.map((t) => t.url)];

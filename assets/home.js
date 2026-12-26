@@ -123,19 +123,22 @@ function setCat(c){
   $$('#topnav [data-jump]').forEach(x=>x.classList.toggle('on',current==='home'&&x.dataset.jump===c));
   draw();
 }
-const scrollToEl=el=>window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-60,behavior:'smooth'});
-$('#q').addEventListener('input',draw);
+const SLUG_MAP={resize:'resize-image',img2pdf:'jpg-to-pdf',pdf2img:'pdf-to-jpg',merge:'merge-pdf',split:'split-pdf',compress:'compress-pdf',sign:'sign-pdf',crop:'crop-image',mark:'watermark-image',meta:'remove-metadata',qr:'qr-code-generator',palette:'color-picker',heic:'heic-to-jpg',anything:'convert-anything',synthid:'ai-metadata-cleaner'};
+const PATH_TO_ID=Object.fromEntries(Object.entries(SLUG_MAP).map(([id,slug])=>[slug,id]));
+const scrollToEl=el=>{if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-60,behavior:'smooth'});};
+if($('#q'))$('#q').addEventListener('input',draw);
 $$('#filters button').forEach(b=>b.onclick=()=>setCat(b.dataset.cat));
 
 /* ---------- recent + quick links ---------- */
 function renderRecent(){
+  if(!$('#recentWrap')||!$('#recent'))return;
   let r=[];try{r=JSON.parse(localStorage.getItem('toolbox_recent')||'[]');}catch(e){}
   const list=r.map(id=>APPS.find(a=>a.id===id&&a.live)).filter(Boolean);
   $('#recentWrap').hidden=!list.length;
   $('#recent').innerHTML=list.map(a=>`<button type="button" data-open="${a.id}">${a.name} ↗</button>`).join('');
 }
 function remember(id){try{const r=JSON.parse(localStorage.getItem('toolbox_recent')||'[]').filter(x=>x!==id);r.unshift(id);localStorage.setItem('toolbox_recent',JSON.stringify(r.slice(0,4)));}catch(e){}renderRecent();}
-$('#quick').innerHTML=['resize','img2pdf','synthid','pdf2img','heic'].map(id=>APPS.find(a=>a.id===id)).map(a=>{
+if($('#quick'))$('#quick').innerHTML=['resize','img2pdf','synthid','pdf2img','heic'].map(id=>APPS.find(a=>a.id===id)).map(a=>{
   const label=a.id==='resize'?'Photo Resizer (custom)':a.id==='synthid'?'Strip metadata':a.name;
   return a.live?`<button type="button" data-open="${a.id}"><span class="quick-label">${label}</span><span>↗</span></button>`:`<button type="button" data-soon="${a.name}"><span class="quick-label">${label}</span><span>soon</span></button>`;
 }).join('');
@@ -149,33 +152,42 @@ document.addEventListener('click',e=>{if(bar?.classList.contains('nav-open')&&!b
 /* ---------- views ---------- */
 function show(id,push=true){
   if(!VIEWS.includes(id))id='home';
+  const targetEl=document.getElementById('view-'+id);
+  if(!targetEl){
+    location.href=id==='home'?'/':`/${SLUG_MAP[id]||id}`;
+    return;
+  }
   current=id;setNav(false);
   document.body.classList.toggle('in-app',id!=='home');
   const app=APPS.find(a=>a.id===id);
-  $('#back').hidden=id==='home';$('#crumb').hidden=id==='home';
-  if(app)$('#crumb').textContent=app.name;
-  document.title=app?app.name+' · Toolbox':'Toolbox · Every little app in one place';
+  if($('#back'))$('#back').hidden=id==='home';
+  if($('#crumb')){$('#crumb').hidden=id==='home';if(app)$('#crumb').textContent=app.name;}
+  if(app&&!window.TOOLBOX_INITIAL_VIEW)document.title=app.name+' · Toolbox';
   const reveal=()=>{
     if(current!==id)return;
-    VIEWS.forEach(v=>{document.getElementById('view-'+v).hidden=v!==id;});
-    setCat(cat);
+    VIEWS.forEach(v=>{const n=document.getElementById('view-'+v);if(n)n.hidden=v!==id;});
+    if($('#q')&&$('#appsGrid'))setCat(cat);
     window.scrollTo(0,0);
   };
   if(APP_ASSETS[id]&&!_loadedApps[id]){
-    VIEWS.forEach(v=>{document.getElementById('view-'+v).hidden=v!==id;});
-    const el=document.getElementById('view-'+id);
-    if(el&&!el.classList.contains('tv'))el.style.visibility='hidden';
-    ensureApp(id).then(()=>{if(el)el.style.visibility='';reveal();},()=>{if(el)el.style.visibility='';});
+    VIEWS.forEach(v=>{const n=document.getElementById('view-'+v);if(n)n.hidden=v!==id;});
+    if(!targetEl.classList.contains('tv'))targetEl.style.visibility='hidden';
+    ensureApp(id).then(()=>{targetEl.style.visibility='';reveal();},()=>{targetEl.style.visibility='';});
   }else{
     reveal();
   }
-  if(push){try{history.pushState({v:id},'',id==='home'?'/':`/${id}`);}catch(e){}}
+  if(push){try{history.pushState({v:id},'',id==='home'?'/':`/${SLUG_MAP[id]||id}`);}catch(e){}}
   if(app&&app.live)remember(id);
 }
 function route(){
+  if(window.TOOLBOX_INITIAL_VIEW&&document.getElementById('view-'+window.TOOLBOX_INITIAL_VIEW)){
+    show(window.TOOLBOX_INITIAL_VIEW,false);
+    return;
+  }
   const hash=location.hash.match(/^#\/([\w-]+)/);
   const path=location.pathname.match(/^\/([a-z0-9-]+)\/?$/i);
-  const id=hash?hash[1]:path&&VIEWS.includes(path[1])?path[1]: 'home';
+  const slug=path?path[1].toLowerCase():'';
+  const id=hash?(PATH_TO_ID[hash[1]]||hash[1]):(PATH_TO_ID[slug]||(VIEWS.includes(slug)?slug:'home'));
   show(id,false);
 }
 window.addEventListener('popstate',route);

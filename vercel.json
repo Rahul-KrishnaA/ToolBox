@@ -22,22 +22,22 @@
     { "source": "/synthid", "destination": "/ai-metadata-cleaner", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/tools", "destination": "/tools/index.html" },
-    { "source": "/resize-image", "destination": "/resize-image/index.html" },
-    { "source": "/jpg-to-pdf", "destination": "/jpg-to-pdf/index.html" },
-    { "source": "/pdf-to-jpg", "destination": "/pdf-to-jpg/index.html" },
-    { "source": "/merge-pdf", "destination": "/merge-pdf/index.html" },
-    { "source": "/split-pdf", "destination": "/split-pdf/index.html" },
-    { "source": "/compress-pdf", "destination": "/compress-pdf/index.html" },
-    { "source": "/sign-pdf", "destination": "/sign-pdf/index.html" },
-    { "source": "/crop-image", "destination": "/crop-image/index.html" },
-    { "source": "/watermark-image", "destination": "/watermark-image/index.html" },
-    { "source": "/remove-metadata", "destination": "/remove-metadata/index.html" },
-    { "source": "/qr-code-generator", "destination": "/qr-code-generator/index.html" },
-    { "source": "/color-picker", "destination": "/color-picker/index.html" },
-    { "source": "/heic-to-jpg", "destination": "/heic-to-jpg/index.html" },
-    { "source": "/convert-anything", "destination": "/convert-anything/index.html" },
-    { "source": "/ai-metadata-cleaner", "destination": "/ai-metadata-cleaner/index.html" }
+    { "source": "/tools", "destination": "/p/tools.html" },
+    { "source": "/resize-image", "destination": "/p/resize-image.html" },
+    { "source": "/jpg-to-pdf", "destination": "/p/jpg-to-pdf.html" },
+    { "source": "/pdf-to-jpg", "destination": "/p/pdf-to-jpg.html" },
+    { "source": "/merge-pdf", "destination": "/p/merge-pdf.html" },
+    { "source": "/split-pdf", "destination": "/p/split-pdf.html" },
+    { "source": "/compress-pdf", "destination": "/p/compress-pdf.html" },
+    { "source": "/sign-pdf", "destination": "/p/sign-pdf.html" },
+    { "source": "/crop-image", "destination": "/p/crop-image.html" },
+    { "source": "/watermark-image", "destination": "/p/watermark-image.html" },
+    { "source": "/remove-metadata", "destination": "/p/remove-metadata.html" },
+    { "source": "/qr-code-generator", "destination": "/p/qr-code-generator.html" },
+    { "source": "/color-picker", "destination": "/p/color-picker.html" },
+    { "source": "/heic-to-jpg", "destination": "/p/heic-to-jpg.html" },
+    { "source": "/convert-anything", "destination": "/p/convert-anything.html" },
+    { "source": "/ai-metadata-cleaner", "destination": "/p/ai-metadata-cleaner.html" }
   ],
   "headers": [
     {
