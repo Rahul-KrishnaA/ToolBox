@@ -1,0 +1,24 @@
+# Toolbox
+
+> Free, private file tools that run entirely in your browser. Zero uploads, no accounts, no tracking cookies.
+
+Site: https://pdfcompress.tech/
+Tools Index: https://pdfcompress.tech/tools
+Privacy: https://pdfcompress.tech/privacy
+Terms: https://pdfcompress.tech/terms
+
+## Tools
+
+- [Photo Resizer](https://pdfcompress.tech/resize-image): Resize photos to exact KB, exact pixels, or both. Batch download as ZIP.
+- [Image to PDF](https://pdfcompress.tech/jpg-to-pdf): Convert photos and scans into a PDF with page size, orientation, and margin controls.
+- [PDF to Image](https://pdfcompress.tech/pdf-to-jpg): Render PDF pages to JPG, PNG, or WebP, or extract embedded images.
+- [HEIC to JPG](https://pdfcompress.tech/heic-to-jpg): Convert iPhone HEIC/HEIF photos to JPG, PNG, or WebP locally.
+- [Merge PDF](https://pdfcompress.tech/merge-pdf): Combine PDFs and images into one PDF with drag-and-drop ordering.
+- [Split PDF](https://pdfcompress.tech/split-pdf): Split PDFs by page ranges or extract selected pages.
+- [Sign PDF](https://pdfcompress.tech/sign-pdf): Draw, type, or upload a signature and place it inside a PDF.
+- [Crop & Rotate](https://pdfcompress.tech/crop-image): Crop, rotate, flip, and straighten images.
+- [Watermark](https://pdfcompress.tech/watermark-image): Stamp text or a logo across a batch of photos.
+- [Metadata Cleaner](https://pdfcompress.tech/remove-metadata): Inspect and strip GPS, camera, and date metadata from images.
+- [QR Maker](https://pdfcompress.tech/qr-code-generator): Create QR codes for links, Wi-Fi, UPI, contacts, email, and phone numbers.
+- [Colour Picker](https://pdfcompress.tech/color-picker): Pick any pixel and extract an image's main colours.
+- [Convert Anything](https://pdfcompress.tech/convert-anything): Convert images, HEIC, PDF, audio, JSON, CSV, YAML, XML, Markdown, HTML, and TXT locally.

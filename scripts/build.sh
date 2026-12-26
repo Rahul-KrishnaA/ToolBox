@@ -15,7 +15,7 @@ rm -rf "$OUT" "$WORK"
 mkdir -p "$OUT" "$WORK"
 
 echo "==> Copying Toolbox apps"
-for item in index.html 404.html favicon.png favicon.svg favicon-32.png favicon-16.png apple-touch-icon.png patch-hero-1200x630.png robots.txt sitemap.xml assets resize img2pdf synthid convert; do
+for item in index.html 404.html privacy.html terms.html llms.txt favicon.png favicon.svg favicon-32.png favicon-16.png apple-touch-icon.png patch-hero-1200x630.png robots.txt sitemap.xml assets resize img2pdf synthid convert; do
   cp -R "$ROOT/$item" "$OUT/"
 done
 echo 'window.TOOLBOX_BUILT=false;' > "$OUT/assets/build.js"
