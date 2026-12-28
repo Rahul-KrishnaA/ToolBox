@@ -93,7 +93,7 @@ const liveTools = seo.tools.filter((t) => t.status === 'live');
 // Update dist/index.html canonical + og tags to use SITE
 const updatedHome = withMeta(indexHtml, {
   title: 'Toolbox · Every little app in one place',
-  description: 'Free, private file tools that run entirely in your browser: resize photos to exact KB or pixels, convert images and PDFs, merge, split, compress, sign, crop, watermark, clean metadata, and make QR codes. Nothing is uploaded.',
+  description: 'Free, private browser tools to resize photos to exact KB, convert HEIC and PDFs, merge, split, sign, crop, and make QR codes. Zero uploads.',
   canonical: `${SITE}/`,
   jsonld: [{
     '@context': 'https://schema.org',
@@ -111,6 +111,7 @@ for (const tool of seo.tools) {
 
   let viewHtml = extractViewSection(indexHtml, tool.id);
   viewHtml = viewHtml.replace(/\shidden(?=\s|>)/, '');
+  viewHtml = viewHtml.replace(/<h2 class="tool-title">([\s\S]*?)<\/h2>/, '<h1>$1</h1>');
 
   const related = seo.tools
     .filter((t) => t.id !== tool.id && t.status === 'live')

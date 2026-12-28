@@ -9,7 +9,7 @@
         margin-bottom: 26px
     }
 
-    .hero h1 {
+    .hero h1, .hero h2.tool-title {
         font-family: var(--sys);
         font-weight: 800;
         font-size: clamp(42px, 6.5vw, 76px);
