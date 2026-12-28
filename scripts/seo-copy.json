@@ -10,8 +10,8 @@
       "id": "compress",
       "name": "Compress PDF",
       "url": "/compress-pdf",
-      "status": "publish-last",
-      "statusNote": "Compress PDF currently returns the original file unchanged on tight and text PDFs, and reports it as already compressed. Do not publish this page until the tool is fixed. After the fix, re-check the first FAQ answer: a structure-preserving re-save keeps text, so the 'text does not survive' line may need rewording.",
+      "status": "live",
+      "statusNote": "",
       "primaryKeyword": "compress pdf",
       "secondaryKeywords": [
         "compress pdf to 100kb",
@@ -23,7 +23,7 @@
       "description": "Shrink a PDF toward 200 KB, 500 KB or 1 MB without uploading it. Pages are redrawn on your own device. Best for scans and photo-heavy PDFs.",
       "descriptionLength": 139,
       "h1": "Compress a PDF without uploading it",
-      "intro": "Compress PDF redraws each page at a lower resolution and, if you set a size limit, keeps stepping down until the file fits or the settings run out. It all happens in this tab. Because pages become images, the text stops being selectable, so this suits scans, photos and export-heavy PDFs rather than documents you still need to search.",
+      "intro": "Compress PDF first tries a structure-preserving save that keeps selectable text. If that is not enough, it redraws pages at lower resolution; rasterized pages are images, so text is no longer selectable. With a size limit, it steps through lower settings and keeps the best result.",
       "howto": [
         "Drop one or more PDFs.",
         "Pick a level: Extreme, Recommended or Less.",
@@ -32,24 +32,24 @@
         "Download each file, or all of them as a zip."
       ],
       "limits": [
-        "Pages are redrawn as images. Text, links and form fields do not survive.",
+        "When rasterized compression is needed, pages become images and text, links and form fields are not preserved. A structure-preserving save can keep them when it produces enough reduction.",
         "A PDF that is already tightly compressed may not shrink at all. The app then keeps your original and says so.",
-        "Text-only PDFs, the kind exported from Word, usually get bigger rather than smaller.",
+        "Some text-only or already-optimized PDFs may not shrink. If no smaller result is produced, the original is kept with a warning.",
         "Password-protected PDFs have to be unlocked first.",
         "Black and white mode makes scans smaller and colour documents ugly."
       ],
       "faqs": [
         {
           "q": "Does compressing remove the text from my PDF?",
-          "a": "Yes. Each page is redrawn as an image, so afterwards you cannot select, search or copy the text. Keep the original if you need it searchable."
+          "a": "Not always. A structure-preserving save keeps selectable text when it provides enough reduction. If rasterized compression is needed, each page becomes an image, so text cannot be selected, searched or copied."
         },
         {
           "q": "How small can a PDF get?",
           "a": "It depends on what is inside. Scans and photo-heavy PDFs often drop a lot. A text document exported from Word has little to give without losing its text."
         },
         {
-          "q": "Why does it say my file was already compressed?",
-          "a": "The app tried its lower settings and none produced a smaller file, so it kept your original rather than hand you a worse copy."
+          "q": "Why was my original file kept?",
+          "a": "Compression did not produce a smaller file, so the app kept your original rather than giving you a larger copy."
         },
         {
           "q": "Can I compress to exactly 100 KB?",
@@ -91,7 +91,7 @@
               "name": "Does compressing remove the text from my PDF?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Each page is redrawn as an image, so afterwards you cannot select, search or copy the text. Keep the original if you need it searchable."
+                "text": "Not always. A structure-preserving save keeps selectable text when it provides enough reduction. If rasterized compression is needed, each page becomes an image, so text cannot be selected, searched or copied."
               }
             },
             {
@@ -104,10 +104,10 @@
             },
             {
               "@type": "Question",
-              "name": "Why does it say my file was already compressed?",
+              "name": "Why was my original file kept?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The app tried its lower settings and none produced a smaller file, so it kept your original rather than hand you a worse copy."
+                "text": "Compression did not produce a smaller file, so the app kept your original rather than giving you a larger copy."
               }
             },
             {
