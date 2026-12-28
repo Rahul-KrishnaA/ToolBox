@@ -104,18 +104,20 @@ const svg=k=>`<svg viewBox="0 0 64 64" fill="none" stroke="#000" stroke-width="3
 
 /* ---------- app grid ---------- */
 function draw(){
-  const q=$('#q').value.trim().toLowerCase();
+  const input=$('#q'),count=$('#count'),grid=$('#appsGrid');
+  if(!input||!count||!grid)return;
+  const q=input.value.trim().toLowerCase();
   const list=APPS.filter(a=>(cat==='all'||a.cat===cat)&&(!q||(a.name+' '+a.desc+' '+a.kw+' '+a.cat).toLowerCase().includes(q)))
     .sort((a,b)=>(b.live?1:0)-(a.live?1:0));
   const liveCount=APPS.filter(a=>a.live).length,soonCount=APPS.length-liveCount;
-  $('#count').textContent=(q||cat!=='all')?`${list.length} OF ${APPS.length} SHOWN`:`${liveCount} LIVE${soonCount?` · ${soonCount} SOON`:''} · ${APPS.length} TOTAL`;
+  count.textContent=(q||cat!=='all')?`${list.length} OF ${APPS.length} SHOWN`:`${liveCount} LIVE${soonCount?` · ${soonCount} SOON`:''} · ${APPS.length} TOTAL`;
   const fn=$('#footerNote');if(fn)fn.textContent=soonCount?`${liveCount} tools live · ${soonCount} coming soon`:`All ${liveCount} tools run locally in your browser`;
-  $('#appsGrid').innerHTML=list.length?list.map(a=>{
+  grid.innerHTML=list.length?list.map(a=>{
     const inner=`<div class="titlebar"><i></i><span>${a.cat.toUpperCase()}</span></div><div class="ico">${svg(a.icon)}</div>
       <div class="txt"><b>${a.name}</b><p>${a.desc}</p></div>
       <div class="foot"><span>${a.live?'Open ↗':'Coming soon'}</span><span class="pill ${a.live?'live':''}">${a.live?'LIVE':'SOON'}</span></div>`;
     return a.live?`<button type="button" class="app live" data-open="${a.id}">${inner}</button>`:`<div class="app soon" data-soon="${a.name}">${inner}</div>`;
-  }).join(''):`<div class="none">No apps match “${esc($('#q').value)}”. Maybe that's the next one to build.</div>`;
+  }).join(''):`<div class="none">No apps match “${esc(input.value)}”. Maybe that's the next one to build.</div>`;
 }
 function setCat(c){
   cat=c;
