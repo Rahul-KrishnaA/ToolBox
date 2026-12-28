@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const SITE = 'https://pdfcompress.tech';
 const distDir = path.resolve(process.argv[2] || 'dist');
-const seoPath = path.resolve('scripts/seo-copy.json');
+const seoPath = new URL('./seo-copy.json', import.meta.url);
 const seo = JSON.parse(fs.readFileSync(seoPath, 'utf8'));
 const baseUrl = SITE.replace(/\/$/, '');
 const oldBase = (seo.baseUrl || '').replace(/\/$/, '');
