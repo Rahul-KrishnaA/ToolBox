@@ -106,3 +106,110 @@ input[type=range],input[type=checkbox]{accent-color:#000}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+@media (max-width:700px){
+  body{background:#f3f3f3;padding-bottom:64px}
+  body::before{display:block;opacity:.22}
+  .menubar{height:54px;padding:0 14px;gap:10px;background:var(--g1);border-bottom:1px solid #000}
+  .logo{gap:8px;font-size:15px}
+  .logo svg,.logo img{width:28px;height:28px}
+  .nav-toggle{min-height:44px;padding:0 10px;border:1px solid #000;border-radius:0;box-shadow:none}
+  .menubar nav{top:52px;background:var(--g1);border:1px solid #000;border-top:0;border-radius:0;box-shadow:0 2px 0 #000;overflow:hidden}
+  .menubar nav button,.menubar nav a{min-height:46px;border-top:1px solid #000;padding:11px 16px}
+  body.in-app .logo .logo-txt{display:inline}
+  body.in-app .back,body.in-app .crumb{display:none}
+  .wrap{padding:16px 14px 0}
+  .seo-copy{margin-top:18px;padding:0 14px}
+  .seo-copy .win{padding:14px;border:1px solid #000;border-radius:0;box-shadow:none}
+  .seo-copy h2{font-size:18px;margin:18px 0 6px}
+  .seo-copy p,.seo-copy li{font-size:14px}
+  .seo-copy details{border:1px solid #000;border-radius:0}
+  .seo-copy summary{padding:11px 12px}
+  .seo-links a{border:1px solid #000;border-radius:0;box-shadow:1px 1px 0 #000;padding:8px 10px}
+  body.in-app .app-loading{margin:24px auto;padding:16px}
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .hero{
+    align-items:stretch;flex-direction:column;gap:8px;margin-bottom:14px
+  }
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .hero > :first-child{
+    width:100%;min-width:0
+  }
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .hero h1,
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .hero h2.tool-title{
+    font-size:clamp(30px,8vw,38px);line-height:1.04
+  }
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .hero p{
+    margin-top:6px;font-size:14px;line-height:1.45;max-width:100%;min-width:0;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+  }
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .badge{
+    max-width:100%;padding:7px 10px;border:1px solid #000;border-radius:0;box-shadow:none;background:var(--g1);font-size:11px
+  }
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .layout{gap:12px}
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .win{
+    border:1px solid #000;border-radius:0;box-shadow:none;overflow:hidden
+  }
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .titlebar{
+    height:34px;justify-content:flex-start;padding:0 11px;background:var(--g1);border-bottom:1px solid #000
+  }
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .titlebar::before,
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .titlebar i{display:none}
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .titlebar span{
+    padding:0;background:none;font-size:12px;color:#555
+  }
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .workbody{padding:10px}
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .sec{
+    padding:10px;border-top:1px solid #000
+  }
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) details{border-top:1px solid #000}
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) details summary{min-height:44px}
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .go{
+    padding:10px;border-top:1px solid #000;background:var(--g1)
+  }
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .go .btn{
+    min-height:46px;border:1px solid #000;border-radius:0;box-shadow:none;font-size:16px
+  }
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .drop{
+    padding:16px 12px;border:1px dashed #000;border-radius:0;background:#fff
+  }
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .drop:hover,
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .drop.over{background:var(--dither),var(--g0)}
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .modes button{
+    min-height:50px;padding:8px 10px;border:1px solid #000;border-radius:0;box-shadow:none
+  }
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .modes button.on{
+    border-color:#000
+  }
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .line,
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .result,
+  body.in-app :is(.tv,#view-resize,#view-img2pdf,#view-pdf2img,#view-synthid) .summary{
+    border:1px solid #000;border-radius:0;box-shadow:none
+  }
+  body.in-app .tv .cards,
+  body.in-app #view-resize .list,
+  body.in-app #view-img2pdf .grid,
+  body.in-app #view-pdf2img .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body.in-app .tv .card,
+  body.in-app #view-resize .card,
+  body.in-app #view-img2pdf .pg,
+  body.in-app #view-pdf2img .card{
+    border:1px solid #000;border-radius:0;box-shadow:none
+  }
+  body.in-app .tv .card .pic{height:112px;border-bottom:1px solid #000}
+  body.in-app #view-img2pdf .pg .stage{height:132px;border-bottom:1px solid #000}
+  body.in-app #view-resize .thumb{border-bottom:1px solid #000}
+  body.in-app #view-resize .empty{gap:6px;margin-top:12px;border:0}
+  body.in-app #view-resize .empty div{
+    padding:8px 10px;border:1px solid #000;border-radius:0;background:#fff
+  }
+  body.in-app #view-resize .empty div:first-child{border-left:1px solid #000}
+  body.in-app #view-resize .empty b{font-size:14px;margin-bottom:3px}
+  body.in-app #view-resize .empty p{display:none}
+  body.in-app .tv .add{min-height:132px;border:1px dashed #000;border-radius:0}
+}
+
+@media (max-width:360px){
+  body.in-app .tv .cards,
+  body.in-app #view-resize .list,
+  body.in-app #view-img2pdf .grid,
+  body.in-app #view-pdf2img .grid{grid-template-columns:1fr}
+}

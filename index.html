@@ -16,12 +16,19 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://pdfcompress.tech/patch-hero-1200x630.png">
+  <script>
+    try {
+      const theme = localStorage.getItem('toolbox_theme');
+      if (['classic', 'minimal', 'dark'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32">
   <link rel="icon" href="favicon-16.png" sizes="16x16">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="assets/retro.css">
-  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/home.css?v=2">
+  <link rel="stylesheet" href="assets/themes.css?v=2" id="themeStyles">
 </head>
 
 <body>
@@ -32,6 +39,13 @@
     </button>
     <button type="button" class="back" id="back" data-open="home" hidden>◂ All apps</button>
     <span class="crumb" id="crumb" hidden></span>
+    <label class="theme-picker"><span>Theme</span>
+      <select id="themeSelect" aria-label="Theme">
+        <option value="classic">Classic</option>
+        <option value="minimal">Minimal</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="topnav"
       aria-label="Toggle menu">Menu ▾</button>
     <nav id="topnav">

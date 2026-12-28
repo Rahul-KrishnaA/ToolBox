@@ -11,9 +11,16 @@
 <meta property="og:url" content="https://pdfcompress.tech/privacy">
 <meta property="og:image" content="https://pdfcompress.tech/patch-hero-1200x630.png">
 <meta property="og:type" content="website">
+<script>
+  try {
+    const theme = localStorage.getItem('toolbox_theme');
+    if (['classic', 'minimal', 'dark'].includes(theme)) document.documentElement.dataset.theme = theme;
+  } catch {}
+</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/retro.css">
+<link rel="stylesheet" href="/assets/themes.css">
 </head>
 <body>
 <div class="menubar">
@@ -36,7 +43,7 @@
     <p>Every tool on Toolbox runs inside your browser using standard Web APIs and open-source client-side libraries (pdf.js, pdf-lib, qrcode-generator, and heic2any). Files you select or drop are not uploaded to any server.</p>
 
     <h2>Local storage</h2>
-    <p>Toolbox stores tool preferences and your recently used list in your browser's <code>localStorage</code>. This data stays on your device and you can clear it anytime in your browser settings.</p>
+    <p>Toolbox stores tool preferences, your theme, and your recently used list in your browser's <code>localStorage</code>. This data stays on your device and you can clear it anytime in your browser settings.</p>
 
     <h2>Cookies, accounts, and ads</h2>
     <p>Toolbox does not require accounts, does not display third-party ads, and does not set advertising or tracking cookies.</p>
