@@ -1,0 +1,34 @@
+name: Release on deploy
+
+on:
+  repository_dispatch:
+    types: [vercel.deployment.success]
+
+permissions:
+  contents: write
+  deployments: write
+
+jobs:
+  release:
+    if: github.event.client_payload.environment == 'production'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SHA: ${{ github.event.client_payload.git.sha }}
+    steps:
+      - name: Create release
+        run: |
+          TAG="deploy-${SHA::7}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" \
+            --target "$SHA" \
+            --title "Deploy ${SHA::7}" \
+            --notes "Live at https://pdfcompress.tech"
+
+      - name: Add deployment
+        run: |
+          ID=$(echo "{\"ref\":\"$SHA\",\"environment\":\"pdfcompress.tech\",\"auto_merge\":false,\"required_contexts\":[],\"production_environment\":true}" \
+            | gh api "repos/$GH_REPO/deployments" --input - --jq .id)
+          gh api "repos/$GH_REPO/deployments/$ID/statuses" \
+            -f state=success \
+            -f environment_url=https://pdfcompress.tech
